@@ -4956,6 +4956,218 @@ body::after {
 /* sem número de slide na tela */
 .slide-counter { display: none !important; }
 .calc-k-sub { display: block; font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: none; color: var(--text-muted); opacity: .8; margin-top: 2px; }
+
+/* ===== Padrão tipográfico único =====
+   Títulos: Anton em caixa alta, um só tamanho e um só respiro.
+   Destaque: Instrument Serif itálico dourado (o <em> dos títulos).
+   Texto e rótulos: Poppins. Rótulos pequenos sempre no mesmo estilo do eyebrow. */
+:root {
+  --font-body: 'Poppins', sans-serif;
+  --font-accent: 'Instrument Serif', Georgia, serif;
+  --title-size: 44px;
+  --title-lh: 1.08;
+  --title-ls: 0.01em;
+  --title-gap: 24px;
+  --statement-size: 72px;
+  --eyebrow-gap: 14px;
+}
+.eyebrow,
+.slide .slide-inner .eyebrow,
+.flow-layout .eyebrow {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--eyebrow-gap);
+}
+.slide .section-title,
+.slide .flow-title,
+.slide .paths-title,
+.slide .objection-title,
+.slide .anchor-title,
+.slide .plan-name,
+.slide .impl-title {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: var(--title-size) !important;
+  line-height: var(--title-lh) !important;
+  letter-spacing: var(--title-ls) !important;
+  text-transform: uppercase;
+  margin-bottom: var(--title-gap) !important;
+}
+/* slides de afirmação (Quanto vale? / Início da implementação): mesmo estilo, maior */
+.slide .impl-title { font-size: var(--statement-size) !important; line-height: 1 !important; }
+/* nome do plano é título de destaque: mesmo tamanho dos afirmativos */
+#slide-24 .plan-name { font-size: 64px !important; line-height: 1 !important; }
+/* casos: o nome do cliente fica colado ao rótulo e à descrição */
+.slide .cs-id .section-title { margin: 0 0 8px !important; }
+#slide-2 .section-title { margin-bottom: 0 !important; }
+.slide .section-title em, .slide .flow-title em, .slide .paths-title em, .slide .objection-title em,
+.slide .plan-name em, .slide .impl-title em, .flow-copy-title em, .icp-quote em, .hero-heading-sub em {
+  font-family: var(--font-accent) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.slide .section-title em, .slide .flow-title em, .slide .paths-title em, .slide .objection-title em,
+.slide .plan-name em, .slide .impl-title em, .flow-copy-title em { font-size: 1.1em !important; }
+/* rótulos pequenos (etapas, chaves de cards, kicker da capa) seguem o eyebrow */
+.cs-k, .flow-copy-num, .hero-heading-kicker {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+/* subtítulos de cards em Poppins 600, sem 800/900 misturados */
+.path-card h3, .flow-copy-title + p { font-family: var(--font-body); }
+.path-card h3 { font-size: 20px; font-weight: 600; }
+
+/* ===== Depoimentos em mosaico: todos à vista, aproxima no hover, abre grande no clique ===== */
+#slide-31 .case-mosaic {
+  --tile-w: min(calc((100vh - 300px) / 2 * 9 / 16), calc((min(1360px, 94vw) - 6 * 14px) / 7));
+  display: block; margin-top: 18px;
+}
+#slide-31 .case-mosaic .case-carousel-nav { display: none; }
+#slide-31 .case-mosaic .case-carousel-track {
+  position: static; width: auto; height: auto;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+  width: calc(7 * var(--tile-w) + 6 * 14px); max-width: 94vw; margin: 0 auto;
+  position: relative; left: 50%; transform: translateX(-50%);
+}
+#slide-31 .case-mosaic .case-carousel-item,
+#slide-31 .case-mosaic .case-carousel-item.active,
+#slide-31 .case-mosaic .case-carousel-item.prev,
+#slide-31 .case-mosaic .case-carousel-item.next,
+#slide-31 .case-mosaic .case-carousel-item.hidden {
+  position: relative; top: auto; left: auto;
+  width: var(--tile-w); flex: none;
+  transform: none; opacity: 1; filter: none; pointer-events: auto;
+  z-index: 1; cursor: zoom-in; border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  transition: transform .35s cubic-bezier(.2,.85,.2,1), box-shadow .35s ease, border-color .35s ease, filter .35s ease;
+}
+/* primeira linha cresce para baixo, segunda para cima; pontas crescem para dentro */
+#slide-31 .case-mosaic .case-carousel-item:nth-child(-n+7) { transform-origin: center top; }
+#slide-31 .case-mosaic .case-carousel-item:nth-child(n+8) { transform-origin: center bottom; }
+#slide-31 .case-mosaic .case-carousel-item:nth-child(1) { transform-origin: left top; }
+#slide-31 .case-mosaic .case-carousel-item:nth-child(7) { transform-origin: right top; }
+#slide-31 .case-mosaic .case-carousel-item:nth-child(8) { transform-origin: left bottom; }
+#slide-31 .case-mosaic .case-carousel-item:nth-child(13) { transform-origin: right bottom; }
+#slide-31 .case-mosaic .case-carousel-track:hover .case-carousel-item { filter: brightness(0.55); }
+#slide-31 .case-mosaic .case-carousel-track .case-carousel-item:hover {
+  transform: scale(1.6); z-index: 5; filter: none;
+  border-color: rgba(238,204,17,0.7);
+  box-shadow: 0 0 0 3px rgba(238,204,17,0.25), 0 40px 90px rgba(0,0,0,0.75);
+}
+#slide-31 .case-mosaic .case-vid-play,
+#slide-31 .case-mosaic .case-carousel-item:not(.active) .case-vid-play { width: 40px; height: 40px; opacity: 1; }
+#slide-31 .case-mosaic .case-vid-play svg { width: 18px; height: 18px; }
+#slide-31 .case-mosaic ~ .case-carousel-client,
+#slide-31 .case-mosaic ~ .case-carousel-dots { display: none; }
+#slide-31 .case-mosaic ~ .case-carousel-caption { text-align: center; margin-top: 18px; font-size: 13px; color: var(--text-muted); letter-spacing: 0.04em; }
+#slide-31 .case-mosaic.play .case-carousel-item { animation: mosaic-in .6s cubic-bezier(.2,.85,.2,1) both; animation-delay: calc(var(--i) * 55ms + 250ms); }
+@keyframes mosaic-in { from { opacity: 0; translate: 0 22px; scale: .94; } }
+@media (prefers-reduced-motion: reduce) {
+  #slide-31 .case-mosaic.play .case-carousel-item { animation: none; }
+  #slide-31 .case-mosaic .case-carousel-track .case-carousel-item:hover { transform: none; }
+}
+
+/* ===== Sem barra de rolagem, sem pontinhos laterais, sem linha de progresso ===== */
+#track { scrollbar-width: none; -ms-overflow-style: none; }
+#track::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.dots, .progress-bar { display: none !important; }
+
+/* ===== Logo abre a calculadora por cima da apresentação ===== */
+.brand-btn { position: fixed; top: 32px; left: 40px; z-index: 50; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; transition: opacity .2s ease, transform .2s ease; }
+.brand-btn .brand { position: static; display: block; }
+.brand-btn:hover { opacity: .8; transform: translateY(-1px); }
+.brand-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.calc-modal { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; padding: 3vh 3vw; }
+.calc-modal.open { display: flex; }
+.calc-modal-backdrop { position: absolute; inset: 0; background: rgba(5,5,6,0.86); backdrop-filter: blur(8px); }
+.calc-modal-box { position: relative; z-index: 1; width: min(1320px, 100%); max-height: 94vh; overflow: auto; scrollbar-width: none; background: #0f0f10; border: 1px solid rgba(255,255,255,0.1); border-radius: 26px; padding: 30px 36px 34px; box-shadow: 0 50px 120px rgba(0,0,0,0.7); animation: calc-modal-in .3s cubic-bezier(.2,.85,.2,1); }
+.calc-modal-box::-webkit-scrollbar { display: none; }
+@keyframes calc-modal-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.calc-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.calc-modal-head .eyebrow { margin-bottom: 10px; }
+.calc-modal-title { font-family: var(--font-display); font-weight: 400; font-size: var(--title-size); line-height: var(--title-lh); letter-spacing: var(--title-ls); text-transform: uppercase; }
+.calc-modal-title em { font-family: var(--font-accent); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 1.1em; background: linear-gradient(120deg, var(--accent-light), var(--accent) 55%, #F5D63A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.calc-modal-close { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); color: var(--white); font-size: 26px; line-height: 1; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.calc-modal-close:hover { background: rgba(238,204,17,0.15); border-color: rgba(238,204,17,0.5); }
+.calc-modal-slot .calc-grid { margin-top: 22px; }
+
+/* ===== Quanto vale pra você: 1º mês e depois 6 meses ===== */
+.vv-layout { max-width: 1280px; }
+.slide .vv-layout .section-title { margin-bottom: 10px !important; }
+.vv-base { color: var(--text-muted); font-size: 16px; margin-bottom: 26px; }
+.vv-base b { color: var(--white); font-weight: 600; }
+.vv-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 22px; align-items: stretch; cursor: pointer; }
+.vv-col { display: flex; flex-direction: column; gap: 14px; }
+.vv-col-k { font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+.vv-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
+.vv-card { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 140px; }
+.vv-k { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
+.vv-card b { font-family: var(--font-display); font-weight: 400; font-size: 46px; line-height: 1.02; color: var(--white); white-space: nowrap; }
+.vv-sub { font-size: 14px; color: var(--text-muted); }
+.vv-hi { border-color: rgba(238,204,17,0.55); background: linear-gradient(160deg, rgba(238,204,17,0.18), rgba(238,204,17,0.04)); }
+.vv-hi .vv-k { color: rgba(255,255,255,0.85); }
+.vv-hi b { color: var(--accent); }
+.vv-hero { box-shadow: 0 20px 60px rgba(238,204,17,0.14); }
+.vv-hero b { font-size: 54px; text-shadow: 0 0 40px rgba(238,204,17,0.35); }
+.vv-arrow { align-self: center; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--accent); background: rgba(238,204,17,0.12); }
+.vv-arrow svg { width: 20px; height: 20px; }
+.vv-hint { text-align: center; margin-top: 22px; font-size: 13px; color: var(--text-muted); letter-spacing: .04em; transition: opacity .4s ease; }
+.vv-grid.m6 ~ .vv-hint { opacity: 0; }
+/* revelação: cartões do 1º mês em sequência, 6 meses só no clique */
+.vv-anim .vv-m1 .vv-card, .vv-anim .vv-m6, .vv-anim .vv-arrow { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.vv-anim.s1 .vv-card[data-s="1"], .vv-anim.s2 .vv-card[data-s="2"], .vv-anim.s3 .vv-card[data-s="3"], .vv-anim.s4 .vv-card[data-s="4"],
+.vv-anim.m6 .vv-m6, .vv-anim.m6 .vv-arrow { opacity: 1; transform: none; }
+@media (max-width: 1100px) { .vv-grid { grid-template-columns: 1fr; } .vv-arrow { display: none; } .vv-card b { font-size: 36px; } }
+
+/* ===== Próximos 6 meses: sozinho × com a Manure ===== */
+.gc-layout { max-width: 1280px; }
+.gc-grid { display: grid; grid-template-columns: 1fr 320px; gap: 22px; align-items: stretch; }
+.gc-chart { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); border-radius: 20px; padding: 22px 24px 14px; display: flex; flex-direction: column; gap: 10px; }
+.gc-legend { display: flex; gap: 28px; flex-wrap: wrap; }
+.gc-legend span { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--white); }
+.gc-legend small { font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+.gc-legend span::before { content: ""; width: 22px; height: 4px; border-radius: 4px; }
+.gc-l-us::before { background: var(--accent); box-shadow: 0 0 10px rgba(238,204,17,.6); }
+.gc-l-alone::before { background: repeating-linear-gradient(90deg, #8a8a8a 0 6px, transparent 6px 10px); }
+.gc-svg { width: 100%; height: auto; display: block; overflow: visible; font-family: var(--font-body); }
+.gc-svg .gc-grid-l { stroke: rgba(255,255,255,0.07); stroke-width: 1; }
+.gc-svg .gc-month { fill: var(--text-muted); font-size: 14px; text-anchor: middle; }
+.gc-svg .gc-month.now { fill: var(--accent); font-weight: 700; }
+.gc-svg .gc-alone { fill: none; stroke: #8a8a8a; stroke-width: 3; stroke-dasharray: 8 7; }
+.gc-svg .gc-us { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; filter: drop-shadow(0 0 8px rgba(238,204,17,.55)); transition: stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1); }
+.gc-svg.pre .gc-us { stroke-dashoffset: 1; }
+.gc-svg .gc-dot { fill: #0f0f10; stroke: var(--accent); stroke-width: 3; }
+.gc-svg .gc-dot-a { fill: #0f0f10; stroke: #8a8a8a; stroke-width: 2.5; }
+.gc-svg .gc-val { fill: var(--white); font-family: var(--font-display); font-size: 22px; text-anchor: middle; }
+.gc-svg .gc-val-a { fill: #a3a19c; font-family: var(--font-display); font-size: 18px; text-anchor: middle; }
+.gc-svg .gc-flag-l { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.gc-svg .gc-flag-b { fill: var(--accent); }
+.gc-svg .gc-flag-t { fill: #111; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.gc-svg .gc-pop { transition: opacity .5s ease .9s; }
+.gc-svg.pre .gc-pop { opacity: 0; transition: none; }
+.gc-side { display: flex; flex-direction: column; gap: 12px; }
+.gc-card { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); border-radius: 18px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
+.gc-k { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
+.gc-k small { display: block; font-size: 11px; letter-spacing: 0; text-transform: none; font-weight: 400; margin-top: 2px; }
+.gc-card b { font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1.05; color: var(--white); white-space: nowrap; }
+.gc-sub { font-size: 13px; color: var(--text-muted); }
+.gc-hi { border-color: rgba(238,204,17,0.55); background: linear-gradient(160deg, rgba(238,204,17,0.18), rgba(238,204,17,0.04)); }
+.gc-hi b { color: var(--accent); }
+.gc-num { display: flex; align-items: baseline; gap: 6px; margin: 2px 0 8px; }
+.gc-num input { background: transparent; border: 0; border-bottom: 1px dashed rgba(255,255,255,0.25); color: var(--accent); font-family: var(--font-display); font-size: 40px; width: 2.4ch; padding: 0; outline: none; -moz-appearance: textfield; }
+.gc-num input::-webkit-outer-spin-button, .gc-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.gc-num small { font-size: 22px; color: var(--accent); font-weight: 700; }
+@media (max-width: 1100px) { .gc-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -4986,7 +5198,17 @@ body::after {
   }
 </script>
 
-<img class="brand" src="logo-manure.svg" alt="Manure Marketing">
+<button type="button" class="brand-btn" id="brand-calc" title="Abrir a calculadora" aria-label="Abrir a calculadora"><img class="brand" src="logo-manure.svg" alt="Manure Marketing"></button>
+<div class="calc-modal" id="calc-modal" aria-hidden="true">
+  <div class="calc-modal-backdrop"></div>
+  <div class="calc-modal-box" role="dialog" aria-label="Calculadora">
+    <div class="calc-modal-head">
+      <div><p class="eyebrow">Calculadora</p><h2 class="calc-modal-title">A conta <em>do seu escritório</em></h2></div>
+      <button type="button" class="calc-modal-close" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="calc-modal-slot"></div>
+  </div>
+</div>
 
 <div class="slide-counter"><span id="counter-current">01</span> / <span id="counter-total">25</span></div>
 <button id="track-reset-btn" class="fullscreen-btn track-reset-btn" type="button" title="Trocar apresentação" aria-label="Trocar apresentação"></button>
@@ -6123,6 +6345,87 @@ body::after {
     </div>
   </section>
 
+  <section class="slide" id="slide-15" data-label="Quanto vale?">
+    <div class="glow glow-orange top-right"></div>
+    <div class="slide-inner impl-layout">
+      <div class="impl-text-col">
+        <h2 class="impl-title">Quanto<br><em>vale?</em></h2>
+      </div>
+      <div class="impl-steps reveal-steps">
+        <div class="impl-step"><span class="impl-tab"></span><span class="impl-label">Quanto vale ter uma equipe especializada em advocacia?</span></div>
+        <div class="impl-step"><span class="impl-tab"></span><span class="impl-label">Quanto vale parar de perder tempo trocando de agência?</span></div>
+        <div class="impl-step"><span class="impl-tab"></span><span class="impl-label">Quanto vale saber quantos contratos entram no próximo mês?</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-29" data-label="A conta do seu escritório">
+    <div class="glow glow-orange top-right"></div>
+    <div class="slide-inner calc-layout">
+      <p class="eyebrow">Previsibilidade matemática</p>
+      <h2 class="section-title">A conta <em>do seu escritório</em></h2>
+      <div class="calc-grid" id="calc">
+        <div class="calc-card calc-inputs">
+          <div class="calc-in"><span class="calc-k">Honorário médio recebido <small class="calc-k-sub">por contrato</small></span><label class="calc-num"><small>R$</small><input type="number" data-sim="ticket" min="1000" step="500"></label><input type="range" class="calc-rng" data-sim="ticket" min="1000" max="50000" step="500"></div>
+          <div class="calc-in"><span class="calc-k">Anúncios por mês</span><label class="calc-num"><small>R$</small><input type="number" data-sim="verba" min="300" step="100"></label><input type="range" class="calc-rng" data-sim="verba" min="300" max="10000" step="100"></div>
+          <div class="calc-in"><span class="calc-k">Custo por lead</span><label class="calc-num"><small>R$</small><input type="number" data-sim="cpl" min="3" step="1"></label><input type="range" class="calc-rng" data-sim="cpl" min="3" max="150" step="1"></div>
+          <div class="calc-in calc-in-q"><span class="calc-k">Quantos contratos fecha hoje? <small class="calc-k-sub">por mês, sem a Manure</small></span><label class="calc-num"><input type="number" data-sim="atual" min="0" step="1"></label><input type="range" class="calc-rng" data-sim="atual" min="0" max="60" step="1"></div>
+        </div>
+        <div class="calc-card calc-funnel">
+          <div class="calc-row">
+            <div class="calc-row-top"><span>Leads <small>anúncios ÷ custo por lead</small></span><b id="calc-leads">0</b></div>
+            <div class="calc-bar"><i style="width:100%"></i></div>
+          </div>
+          <div class="calc-row" data-k="agend">
+            <div class="calc-row-top"><span>Agendam <em><input type="number" data-rate="agend" min="0" max="100">%</em></span><b data-ratec="agend">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="agend"></i></div><input type="range" class="calc-rng" data-rate="agend" min="0" max="100" step="1"></div>
+          </div>
+          <div class="calc-row" data-k="pres">
+            <div class="calc-row-top"><span>Comparecem <em><input type="number" data-rate="pres" min="0" max="100">%</em></span><b data-ratec="pres">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="pres"></i></div><input type="range" class="calc-rng" data-rate="pres" min="0" max="100" step="1"></div>
+          </div>
+          <div class="calc-row" data-k="fech">
+            <div class="calc-row-top"><span>Fecham <em><input type="number" data-rate="fech" min="0" max="100">%</em></span><b data-ratec="fech">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="fech"></i></div><input type="range" class="calc-rng" data-rate="fech" min="0" max="100" step="1"></div>
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="calc-card calc-hero"><span class="calc-k">Contratos por mês</span><b id="calc-ct">0</b></div>
+          <div class="calc-card"><span class="calc-k">Faturamento por mês</span><b class="calc-fat" id="calc-fat">R$ 0</b></div>
+          <div class="calc-card"><span class="calc-k">Custo por contrato</span><b id="calc-cac">R$ 0</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="slide gc-slide" id="slide-34" data-label="Próximos 6 meses">
+    <div class="glow glow-orange bottom-right"></div>
+    <div class="slide-inner gc-layout">
+      <p class="eyebrow">Os próximos 6 meses</p>
+      <h2 class="section-title">Sozinho × <em>com a Manure</em></h2>
+      <div class="gc-grid">
+        <div class="gc-chart">
+          <div class="gc-legend">
+            <span class="gc-l-us">Com a Manure <small>seus contratos de hoje + os da Manure</small></span>
+            <span class="gc-l-alone">Sozinho <small>a média que fecha hoje</small></span>
+          </div>
+          <svg class="gc-svg" id="gc-svg" viewBox="0 0 820 380" role="img" aria-label="Contratos por mês nos próximos 6 meses"></svg>
+        </div>
+        <div class="gc-side">
+          <div class="gc-card gc-ctl">
+            <span class="gc-k">Investimento em anúncios <small>a mais a cada mês</small></span>
+            <label class="gc-num"><input type="number" id="gc-cresc-n" min="0" max="50" step="1"><small>%</small></label>
+            <input type="range" class="calc-rng" id="gc-cresc" min="0" max="50" step="1">
+            <span class="gc-sub" id="gc-verba"></span>
+          </div>
+          <div class="gc-card"><span class="gc-k">Sozinho em 6 meses</span><b id="gc-alone"></b><span class="gc-sub" id="gc-alone-r"></span></div>
+          <div class="gc-card gc-hi"><span class="gc-k">Com a Manure em 6 meses</span><b id="gc-us"></b><span class="gc-sub" id="gc-us-r"></span></div>
+          <div class="gc-card"><span class="gc-k">A diferença</span><b id="gc-diff"></b><span class="gc-sub" id="gc-diff-r"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="slide case-slide cs-slide" id="slide-7" data-label="Case 03">
     <div class="glow glow-orange top-left"></div>
     <div class="slide-inner cs-layout">
@@ -6166,20 +6469,6 @@ body::after {
         <span>Cada <b>R$ 1</b> investido em anúncio virou</span>
         <strong>R$ <em data-n="28">28</em></strong>
         <span>em honorários</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" id="slide-15" data-label="Quanto vale?">
-    <div class="glow glow-orange top-right"></div>
-    <div class="slide-inner impl-layout">
-      <div class="impl-text-col">
-        <h2 class="impl-title">Quanto<br><em>vale?</em></h2>
-      </div>
-      <div class="impl-steps reveal-steps">
-        <div class="impl-step"><span class="impl-tab"></span><span class="impl-label">Quanto vale ter uma equipe especializada em advocacia?</span></div>
-        <div class="impl-step"><span class="impl-tab"></span><span class="impl-label">Quanto vale parar de perder tempo trocando de agência?</span></div>
-        <div class="impl-step"><span class="impl-tab"></span><span class="impl-label">Quanto vale saber quantos contratos entram no próximo mês?</span></div>
       </div>
     </div>
   </section>
@@ -6281,7 +6570,7 @@ body::after {
     <div class="slide-inner">
       <p class="eyebrow">Prova ao vivo · depoimentos e resultados</p>
       <h2 class="section-title">Quem já vive <em>esses resultados</em></h2>
-      <div class="case-carousel">
+      <div class="case-carousel case-mosaic">
         <button class="case-carousel-nav case-carousel-prev" id="case-carousel-prev" aria-label="Case anterior">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
@@ -6676,46 +6965,39 @@ body::after {
         </button>
       </div>
       <p class="case-carousel-client" id="case-carousel-client"></p>
-      <p class="case-carousel-caption" id="case-carousel-caption"></p>
+      <p class="case-carousel-caption" id="case-carousel-caption">Passe o mouse para aproximar · clique para abrir em tela cheia</p>
       <div class="case-carousel-dots" id="case-carousel-dots"></div>
     </div>
   </section>
 
-  <section class="slide" id="slide-29" data-label="A conta do seu escritório">
+  <section class="slide vv-slide" id="slide-33" data-label="Quanto vale pra você">
     <div class="glow glow-orange top-right"></div>
-    <div class="slide-inner calc-layout">
-      <p class="eyebrow">Previsibilidade matemática</p>
-      <h2 class="section-title">A conta <em>do seu escritório</em></h2>
-      <div class="calc-grid" id="calc">
-        <div class="calc-card calc-inputs">
-          <div class="calc-in"><span class="calc-k">Honorário médio recebido <small class="calc-k-sub">por contrato</small></span><label class="calc-num"><small>R$</small><input type="number" data-sim="ticket" min="1000" step="500"></label><input type="range" class="calc-rng" data-sim="ticket" min="1000" max="50000" step="500"></div>
-          <div class="calc-in"><span class="calc-k">Anúncios por mês</span><label class="calc-num"><small>R$</small><input type="number" data-sim="verba" min="300" step="100"></label><input type="range" class="calc-rng" data-sim="verba" min="300" max="10000" step="100"></div>
-          <div class="calc-in"><span class="calc-k">Custo por lead</span><label class="calc-num"><small>R$</small><input type="number" data-sim="cpl" min="3" step="1"></label><input type="range" class="calc-rng" data-sim="cpl" min="3" max="150" step="1"></div>
-        </div>
-        <div class="calc-card calc-funnel">
-          <div class="calc-row">
-            <div class="calc-row-top"><span>Leads <small>anúncios ÷ custo por lead</small></span><b id="calc-leads">0</b></div>
-            <div class="calc-bar"><i style="width:100%"></i></div>
-          </div>
-          <div class="calc-row" data-k="agend">
-            <div class="calc-row-top"><span>Agendam <em><input type="number" data-rate="agend" min="0" max="100">%</em></span><b data-ratec="agend">0</b></div>
-            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="agend"></i></div><input type="range" class="calc-rng" data-rate="agend" min="0" max="100" step="1"></div>
-          </div>
-          <div class="calc-row" data-k="pres">
-            <div class="calc-row-top"><span>Comparecem <em><input type="number" data-rate="pres" min="0" max="100">%</em></span><b data-ratec="pres">0</b></div>
-            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="pres"></i></div><input type="range" class="calc-rng" data-rate="pres" min="0" max="100" step="1"></div>
-          </div>
-          <div class="calc-row" data-k="fech">
-            <div class="calc-row-top"><span>Fecham <em><input type="number" data-rate="fech" min="0" max="100">%</em></span><b data-ratec="fech">0</b></div>
-            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="fech"></i></div><input type="range" class="calc-rng" data-rate="fech" min="0" max="100" step="1"></div>
+    <div class="slide-inner vv-layout">
+      <p class="eyebrow">Quanto vale para o seu escritório</p>
+      <h2 class="section-title">O que a nossa implementação <em>vale pra você</em></h2>
+      <p class="vv-base" id="vv-base"></p>
+      <div class="vv-grid" id="vv">
+        <div class="vv-col vv-m1">
+          <span class="vv-col-k">Primeiro mês</span>
+          <div class="vv-cards">
+            <div class="vv-card" data-s="1"><span class="vv-k">Contratos fechados</span><b data-vv="ct1"></b></div>
+            <div class="vv-card vv-hi" data-s="2"><span class="vv-k">Honorários no mês</span><b data-vv="fat1"></b></div>
+            <div class="vv-card" data-s="3"><span class="vv-k">Custo por contrato fechado</span><b data-vv="cac"></b></div>
+            <div class="vv-card" data-s="4"><span class="vv-k">Retorno do investimento</span><b data-vv="roi"></b><span class="vv-sub" data-vv="roi-sub"></span></div>
           </div>
         </div>
-        <div class="calc-out">
-          <div class="calc-card calc-hero"><span class="calc-k">Contratos por mês</span><b id="calc-ct">0</b></div>
-          <div class="calc-card"><span class="calc-k">Faturamento por mês</span><b class="calc-fat" id="calc-fat">R$ 0</b></div>
-          <div class="calc-card"><span class="calc-k">Custo por contrato</span><b id="calc-cac">R$ 0</b></div>
+        <span class="vv-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
+        <div class="vv-col vv-m6">
+          <span class="vv-col-k">Em 6 meses</span>
+          <div class="vv-cards">
+            <div class="vv-card"><span class="vv-k">Contratos fechados</span><b data-vv="ct6"></b></div>
+            <div class="vv-card vv-hi vv-hero"><span class="vv-k">Honorários em 6 meses</span><b data-vv="fat6"></b></div>
+            <div class="vv-card"><span class="vv-k">Investido em anúncios</span><b data-vv="inv6"></b><span class="vv-sub" data-vv="inv6-sub"></span></div>
+            <div class="vv-card"><span class="vv-k">Retorno do investimento</span><b data-vv="roi6"></b><span class="vv-sub" data-vv="roi6-sub"></span></div>
+          </div>
         </div>
       </div>
+      <p class="vv-hint">Clique para projetar 6 meses</p>
     </div>
   </section>
 
@@ -6781,6 +7063,7 @@ body::after {
       </div>
     </div>
   </section>
+
 
 </main>
 
@@ -6927,7 +7210,7 @@ if (revealMotionOk) {
       if (slide.dataset.revealed || slide.id === 'slide-1') return;
       slide.dataset.revealed = '1';
       const parts = Array.from(slide.querySelectorAll(':scope > .slide-inner > *'))
-        .filter((el) => el.offsetParent !== null);
+        .filter((el) => el.offsetParent !== null && !el.matches('.cs-roi'));
       parts.forEach((el, i) => {
         el.animate(
           [{ opacity: 0, translate: '0 28px' }, { opacity: 1, translate: '0 0' }],
@@ -7606,7 +7889,7 @@ document.querySelectorAll('.case-slide').forEach((slide) => {
 
 // Carrossel de cases em imagem: 1 case em destaque na frente, os demais empilhados atrás.
 const caseCarouselTrack = document.getElementById('case-carousel-track');
-if (caseCarouselTrack) {
+if (caseCarouselTrack && !caseCarouselTrack.closest('.case-mosaic')) {
   const caseItems = Array.from(caseCarouselTrack.querySelectorAll('.case-carousel-item'));
   const caseDotsWrap = document.getElementById('case-carousel-dots');
   const caseCaptionEl = document.getElementById('case-carousel-caption');
@@ -8331,7 +8614,7 @@ if (caseLightbox && caseCarouselTrack) {
     // Só abre se o print já estava na frente antes do clique (clicar num de trás só traz ele pra frente).
     let wasActive = false;
     item.addEventListener('pointerdown', () => { wasActive = item.classList.contains('active'); });
-    item.addEventListener('click', () => { if (wasActive) open(i); });
+    item.addEventListener('click', () => { if (wasActive || item.closest('.case-mosaic')) open(i); });
   });
   caseLightbox.querySelector('.case-lightbox-prev').addEventListener('click', () => show(index - 1));
   caseLightbox.querySelector('.case-lightbox-next').addEventListener('click', () => show(index + 1));
@@ -8502,7 +8785,7 @@ if (caseLightbox && caseCarouselTrack) {
 (function () {
   const root = document.getElementById('calc');
   if (!root) return;
-  const D = { ticket: 7000, verba: 1200, cpl: 12 };
+  const D = { ticket: 7000, verba: 1200, cpl: 12, atual: 3, cresc: 10 };
   const R = { agend: 25, pres: 55, fech: 50 };
   const brl = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
   const num = (n) => Math.round(n).toLocaleString('pt-BR');
@@ -8527,6 +8810,8 @@ if (caseLightbox && caseCarouselTrack) {
     root.querySelector('#calc-ct').textContent = one(r.ct);
     root.querySelector('#calc-fat').textContent = brl(r.fat);
     root.querySelector('#calc-cac').textContent = r.cac ? brl(r.cac) : '—';
+    window.calcResult = { ...r, ticket: D.ticket, verba: D.verba, cpl: D.cpl, atual: D.atual, cresc: D.cresc };
+    document.dispatchEvent(new CustomEvent('calc:change', { detail: window.calcResult }));
   };
   root.addEventListener('input', (e) => {
     const t = e.target, v = Number(t.value);
@@ -8535,6 +8820,7 @@ if (caseLightbox && caseCarouselTrack) {
     if (t.dataset.rate) R[t.dataset.rate] = Math.min(100, Math.max(0, v));
     render();
   });
+  window.calcSet = (k, v) => { D[k] = Math.max(0, v); render(); };
   render();
 })();
 
@@ -8561,6 +8847,174 @@ if (caseLightbox && caseCarouselTrack) {
   window.addEventListener('load', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   fit();
+})();
+
+// Depoimentos em mosaico: as peças entram em sequência toda vez que o slide aparece.
+(function () {
+  const mosaic = document.querySelector('.case-mosaic');
+  if (!mosaic) return;
+  mosaic.querySelectorAll('.case-carousel-item').forEach((el, i) => el.style.setProperty('--i', i));
+  new IntersectionObserver(([e]) => mosaic.classList.toggle('play', e.isIntersecting),
+    { root: document.getElementById('track'), threshold: 0.4 }).observe(mosaic.closest('.slide'));
+})();
+
+// ===== Logo da Manure abre a calculadora por cima; fechar volta pro mesmo slide =====
+(function () {
+  const btn = document.getElementById('brand-calc');
+  const modal = document.getElementById('calc-modal');
+  const calc = document.getElementById('calc');
+  const track = document.getElementById('track');
+  if (!btn || !modal || !calc) return;
+  const slot = modal.querySelector('.calc-modal-slot');
+  const home = calc.parentNode, homeNext = calc.nextSibling;
+  let keep = 0;
+  const open = () => {
+    keep = track.scrollTop;
+    slot.appendChild(calc);
+    track.style.overflowY = 'hidden';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    const z = Math.min(1.35, Math.max(0.75, Math.min(window.innerWidth / 1400, window.innerHeight / 860)));
+    modal.querySelector('.calc-modal-box').style.zoom = z.toFixed(3);
+  };
+  const close = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    home.insertBefore(calc, homeNext);
+    track.style.overflowY = '';
+    track.scrollTop = keep;
+    btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', () => (modal.classList.contains('open') ? close() : open()));
+  modal.querySelector('.calc-modal-close').addEventListener('click', close);
+  modal.querySelector('.calc-modal-backdrop').addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+})();
+
+
+// ===== Próximos 6 meses: sozinho × com a Manure (usa a calculadora; anúncios crescem X% ao mês) =====
+// Mês 0 = mês da reunião (bandeira "início"); depois os 6 meses seguintes.
+// Com a Manure = contratos de hoje + contratos vindos dos anúncios, que crescem junto com o investimento.
+window.calcSeries = (r) => {
+  const g = (r.cresc || 0) / 100;
+  const months = Array.from({ length: 6 }, (_, i) => {
+    const k = Math.pow(1 + g, i);
+    return { verba: r.verba * k, manure: r.ct * k };
+  });
+  const ctM = months.reduce((a, m) => a + m.manure, 0);
+  const inv = months.reduce((a, m) => a + m.verba, 0);
+  return { months, ctM, inv, fatM: ctM * r.ticket };
+};
+(function () {
+  const svg = document.getElementById('gc-svg');
+  if (!svg) return;
+  const slide = svg.closest('.slide');
+  const rng = document.getElementById('gc-cresc'), numIn = document.getElementById('gc-cresc-n');
+  const brl = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+  const one = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const W = 820, H = 380, L = 30, R = 40, T = 70, B = 46;
+  const draw = (r) => {
+    if (!r || r.ticket === undefined) return;
+    const active = document.activeElement;
+    if (rng !== active) rng.value = r.cresc;
+    if (numIn !== active) numIn.value = r.cresc;
+    rng.style.setProperty('--p', (r.cresc / 50) * 100 + '%');
+    const sr = window.calcSeries(r);
+    const now = new Date();
+    const lab = (i) => { const d = new Date(now.getFullYear(), now.getMonth() + i, 1); return MES[d.getMonth()] + (d.getMonth() === 0 || i === 0 ? '/' + String(d.getFullYear()).slice(2) : ''); };
+    const alone = [r.atual, ...sr.months.map(() => r.atual)];
+    const us = [r.atual, ...sr.months.map((m) => r.atual + m.manure)];
+    const max = Math.max(1, ...us, ...alone) * 1.15;
+    const x = (i) => L + (i * (W - L - R)) / 6;
+    const y = (v) => T + (H - T - B) * (1 - v / max);
+    const pts = (arr) => arr.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+    const path = (arr) => 'M' + pts(arr).join('L');
+    let h = '<defs><linearGradient id="gcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EECC11" stop-opacity=".28"/><stop offset="1" stop-color="#EECC11" stop-opacity="0.02"/></linearGradient></defs>';
+    for (let k = 0; k <= 4; k++) { const yy = T + ((H - T - B) * k) / 4; h += `<line class="gc-grid-l" x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}"/>`; }
+    // área entre as duas linhas: o que ele deixa de fechar sozinho
+    h += `<path class="gc-pop" d="M${pts(us).join('L')}L${pts(alone).reverse().join('L')}Z" fill="url(#gcArea)"/>`;
+    h += `<path class="gc-alone" d="${path(alone)}"/>`;
+    h += `<path class="gc-us" d="${path(us)}" pathLength="1"/>`;
+    // bandeira no mês da reunião (início do projeto)
+    const fx = x(0);
+    h += `<line class="gc-flag-l" x1="${fx}" x2="${fx}" y1="${T - 34}" y2="${H - B}"/>`;
+    h += `<path class="gc-flag-b" d="M${fx},${T - 58}h150l-10,12l10,12h-150z"/><text class="gc-flag-t" x="${fx + 10}" y="${T - 41}">INÍCIO DO PROJETO</text>`;
+    for (let i = 0; i <= 6; i++) {
+      h += `<text class="gc-month${i === 0 ? ' now' : ''}" x="${x(i)}" y="${H - 14}">${lab(i)}</text>`;
+      if (i === 0) { h += `<circle class="gc-dot" cx="${x(0)}" cy="${y(us[0])}" r="6"/>`; continue; }
+      h += `<circle class="gc-dot-a gc-pop" cx="${x(i)}" cy="${y(alone[i])}" r="4.5"/>`;
+      h += `<circle class="gc-dot gc-pop" cx="${x(i)}" cy="${y(us[i])}" r="6"/>`;
+      h += `<text class="gc-val gc-pop" x="${x(i)}" y="${y(us[i]) - 16}">${one(us[i])}</text>`;
+      if (i === 6) h += `<text class="gc-val-a gc-pop" x="${x(i)}" y="${y(alone[i]) + 28}">${one(alone[i])}</text>`;
+    }
+    svg.innerHTML = h;
+    const a6 = r.atual * 6, u6 = a6 + sr.ctM;
+    document.getElementById('gc-alone').textContent = one(a6) + ' contratos';
+    document.getElementById('gc-alone-r').textContent = brl(a6 * r.ticket) + ' em honorários';
+    document.getElementById('gc-us').textContent = one(u6) + ' contratos';
+    document.getElementById('gc-us-r').textContent = brl(u6 * r.ticket) + ' em honorários';
+    document.getElementById('gc-diff').textContent = '+' + one(sr.ctM) + ' contratos';
+    document.getElementById('gc-diff-r').textContent = '+' + brl(sr.fatM) + ' que ficariam na mesa';
+    document.getElementById('gc-verba').textContent = `Anúncios: ${brl(sr.months[0].verba)} no 1º mês → ${brl(sr.months[5].verba)} no 6º`;
+  };
+  const onInput = (e) => { const v = Number(e.target.value); if (Number.isFinite(v) && window.calcSet) window.calcSet('cresc', Math.min(50, v)); };
+  rng.addEventListener('input', onInput);
+  numIn.addEventListener('input', onInput);
+  document.addEventListener('calc:change', (e) => draw(e.detail));
+  draw(window.calcResult);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    svg.classList.add('pre');
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) setTimeout(() => svg.classList.remove('pre'), 350);
+      else svg.classList.add('pre');
+    }, { root: document.getElementById('track'), threshold: 0.5 }).observe(slide);
+  }
+})();
+
+// ===== Quanto vale pra você: usa os números da calculadora (1º mês → clique → 6 meses) =====
+(function () {
+  const grid = document.getElementById('vv');
+  if (!grid) return;
+  const slide = grid.closest('.slide');
+  const brl = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+  const one = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  const set = (k, v) => { const el = grid.querySelector(`[data-vv="${k}"]`); if (el) el.textContent = v; };
+  const render = (r) => {
+    if (!r) return;
+    const roi = r.verba > 0 ? r.fat / r.verba : 0;
+    set('ct1', one(r.ct));
+    set('fat1', brl(r.fat));
+    set('cac', r.cac ? brl(r.cac) : '—');
+    set('roi', roi ? one(roi) + '×' : '—');
+    set('roi-sub', roi ? `cada R$ 1 em anúncio vira ${brl(roi)}` : '');
+    const sr = window.calcSeries(r);
+    set('ct6', one(sr.ctM));
+    set('fat6', brl(sr.fatM));
+    set('inv6', brl(sr.inv));
+    set('inv6-sub', r.cresc ? `crescendo ${r.cresc}% ao mês` : '');
+    set('roi6', sr.inv ? one(sr.fatM / sr.inv) + '×' : '—');
+    set('roi6-sub', sr.inv ? `${brl(sr.fatM - sr.inv)} acima do que foi investido` : '');
+    document.getElementById('vv-base').innerHTML =
+      `Com os números da conta: honorário médio de <b>${brl(r.ticket)}</b> · <b>${brl(r.verba)}</b> por mês em anúncios · custo por lead de <b>${brl(r.cpl)}</b>`;
+  };
+  document.addEventListener('calc:change', (e) => render(e.detail));
+  render(window.calcResult);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    grid.addEventListener('click', () => grid.classList.add('m6'));
+    return;
+  }
+  grid.classList.add('vv-anim');
+  let timers = [];
+  const reset = () => { timers.forEach(clearTimeout); timers = []; grid.classList.remove('s1', 's2', 's3', 's4', 'm6'); };
+  const play = () => { reset(); [1, 2, 3, 4].forEach((n) => timers.push(setTimeout(() => grid.classList.add('s' + n), 300 + (n - 1) * 900))); };
+  grid.addEventListener('click', () => {
+    timers.forEach(clearTimeout); timers = [];
+    grid.classList.add('s1', 's2', 's3', 's4');
+    grid.classList.add('m6');
+  });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else reset(); },
+    { root: document.getElementById('track'), threshold: 0.5 }).observe(slide);
 })();
 </script>
 </body>
