@@ -5174,6 +5174,20 @@ body::after {
 #calc.cst3 .calc-out .calc-card:nth-child(3) { animation-delay: .3s; }
 #calc.cst3 .calc-hero { box-shadow: 0 0 0 1px rgba(238,204,17,0.5), 0 0 70px -8px rgba(238,204,17,0.55); }
 @keyframes calc-out-in { from { opacity: 0; transform: translateX(24px); } }
+
+/* ===== O CRM na prática (mesmo clone do CRM da apresentação padrão) ===== */
+.crm-layout { max-width: 1440px; padding: 0 56px; }
+.crm-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.slide .crm-head .section-title { margin-bottom: 18px !important; }
+.crm-live { color: var(--text-muted); font-size: 14px; text-decoration: none; padding-bottom: 22px; transition: color .2s ease; }
+.crm-live:hover { color: var(--accent); }
+.crm-browser { height: calc(100vh - 230px); min-height: 420px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.14); background: #18181b; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 40px 90px -20px rgba(0,0,0,0.85); }
+.crm-bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid #27272a; }
+.crm-bar i { width: 12px; height: 12px; border-radius: 50%; background: #3f3f46; }
+.crm-bar span { margin-left: 12px; font-size: 13px; color: #71717a; }
+/* o clone renderiza a 115% e é reduzido: cabe na janela sem a letra ficar pequena demais */
+.crm-view { flex: 1; position: relative; overflow: hidden; background: #f8fafc; }
+.crm-view iframe { position: absolute; top: 0; left: 0; width: 115%; height: 115%; border: 0; background: #fff; transform: scale(0.8696); transform-origin: 0 0; }
 </style>
 </head>
 <body>
@@ -5410,7 +5424,7 @@ body::after {
           <span class="icp-link" aria-hidden="true"></span>
           <div class="pace-card" style="--i:3">
             <span class="pace-row-badge">E</span>
-            <span class="pace-row-content"><span class="pace-row-label">Engrenagem comercial</span><span class="pace-row-desc">Atendimento em até 5 minutos, script e CRM até o contrato</span></span>
+            <span class="pace-row-content"><span class="pace-row-label">Engrenagem comercial</span><span class="pace-row-desc">Comercial preparado para fechar e dados para reinvestir no que traz contrato</span></span>
           </div>
           <span class="icp-link" aria-hidden="true"></span>
           <div class="pace-card pace-card-result"><span class="pace-row-badge">=</span><span class="pace-row-content"><span class="pace-row-label">Contrato assinado</span><span class="pace-row-desc">Contratos novos todos os meses, de forma previsível</span></span></div>
@@ -6012,6 +6026,23 @@ body::after {
           </div>
           <div class="mx-wa-input"><span>Mensagem</span><i></i></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide crm-slide" id="slide-35" data-label="O CRM na prática">
+    <div class="glow glow-orange top-right"></div>
+    <div class="slide-inner crm-layout">
+      <div class="crm-head">
+        <div>
+          <p class="eyebrow">Engrenagem comercial</p>
+          <h2 class="section-title">O CRM <em>na prática</em></h2>
+        </div>
+        <a class="crm-live" href="https://app.manure.marketing" target="_blank" rel="noopener">ver no sistema real ↗</a>
+      </div>
+      <div class="crm-browser">
+        <div class="crm-bar"><i></i><i></i><i></i><span>app.manure.marketing/ferraz-lima/leads</span></div>
+        <div class="crm-view"><iframe data-src="../crm.html" title="CRM"></iframe></div>
       </div>
     </div>
   </section>
@@ -8999,6 +9030,15 @@ window.calcSeries = (r) => {
     if (t && t.tagName === 'BUTTON' && e.key === 'Enter') return;
     if (fwd ? next() : prev()) { e.preventDefault(); e.stopPropagation(); if (isInput) t.blur(); }
   }, true);
+})();
+
+// ===== O CRM na prática: o clone do sistema só carrega quando o slide chega perto =====
+(function () {
+  const f = document.querySelector('#slide-35 iframe[data-src]');
+  if (!f) return;
+  new IntersectionObserver(([e], obs) => {
+    if (e.isIntersecting) { f.src = f.dataset.src; obs.disconnect(); }
+  }, { root: document.getElementById('track'), rootMargin: '100% 0px' }).observe(f.closest('.slide'));
 })();
 </script>
 </body>
