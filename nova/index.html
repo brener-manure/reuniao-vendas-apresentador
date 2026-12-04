@@ -2125,8 +2125,8 @@ window.calcSeries = (r) => {
     1: { semestral: { x: 6, parcela: 2900, avista: 15650, total: 16500 }, anual: { x: 12, parcela: 2750, avista: 29700, total: 27600 }, cond: { semestral: { parcela: 2610, avista: 14100 }, anual: { parcela: 2480, avista: 26800 } } },
     2: { semestral: { x: 6, parcela: 2250, avista: 12150 }, anual: { x: 12, parcela: 2140, avista: 23100 }, cond: { semestral: { parcela: 2030, avista: 10950 }, anual: { parcela: 1930, avista: 20850 } } },
     3: { semestral: { x: 6, parcela: 1770, avista: 9550 }, anual: { x: 12, parcela: 1680, avista: 18150 }, cond: { semestral: { parcela: 1590, avista: 8600 }, anual: { parcela: 1510, avista: 16300 } } },
-    // Faixa 4: 4 meses e semestral (sem opção de 12 meses).
-    4: { curto: { x: 4, total: 6500 }, semestral: { x: 6, total: 9000 } },
+    // Faixa 4: 3 meses e semestral (sem opção de 12 meses).
+    4: { curto: { x: 3, total: 5500 }, semestral: { x: 6, total: 9000 } },
   };
   const num = (n) => Math.round(n).toLocaleString('pt-BR');
   let tier = 1;
@@ -2143,7 +2143,7 @@ window.calcSeries = (r) => {
   const render = () => {
     const t = TIERS[tier];
     // planos da faixa, do mais curto ao mais longo; o mais longo fica em destaque
-    const list = [[t.curto, '4 meses'], [t.semestral, '6 meses'], [t.anual, '12 meses']].filter(([p]) => p);
+    const list = [[t.curto, `${t.curto ? t.curto.x : ''} meses`], [t.semestral, '6 meses'], [t.anual, '12 meses']].filter(([p]) => p);
     const html = (fn) => list.map(([p, name], i) => card(fn(p), name, i === list.length - 1)).join('');
     plans.innerHTML = html((p) => p);
     plans.classList.toggle('single', list.length === 1);
