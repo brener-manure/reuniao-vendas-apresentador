@@ -4694,6 +4694,14 @@ body::after {
 .wap-pdfmsg .wap-meta { padding-right: 1cqw; }
 .wap-rep-logo { display: flex; align-items: center; gap: .8cqw; font-size: 1.7cqw; font-weight: 800; line-height: 1; color: #111; }
 .wap-rep-logo i { font-style: normal; width: 3cqw; height: 3cqw; border-radius: .5cqw; background: #111; color: #EECC11; display: grid; place-items: center; font-size: 2.2cqw; }
+
+.wap-title b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; font-size: 4.2cqw; }
+.case-carousel-item.case-vid { background: #000; }
+.case-carousel-item.case-vid img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; }
+.case-vid-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; background: #EECC11; color: #111; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.case-vid-play svg { width: 24px; height: 24px; margin-left: 3px; }
+.case-carousel-item:not(.active) .case-vid-play { opacity: .6; }
+.case-lightbox-wa video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; }
 </style>
 </head>
 <body>
@@ -6063,8 +6071,9 @@ body::after {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <div class="case-carousel-track" id="case-carousel-track">
-          <div class="case-carousel-item" data-caption="Depoimento: operação Manure rodando no escritório">
-            <img src="../img/dep-esriel.jpg" alt="Case Esriel Dias Advogados">
+          <div class="case-carousel-item case-vid" data-client="Esriel Dias Advogados" data-caption="Depoimento: operação Manure rodando no escritório" data-video="../depoimentos/depoimento-esriel.mp4">
+            <img src="../depoimentos/depoimento-esriel.webp" alt="Depoimento Esriel Dias Advogados">
+            <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Previdenciário" data-caption="15 contratos fechados no mês">
             <div class="wap">
@@ -6089,16 +6098,35 @@ body::after {
                   <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Rocha Advocacia</span> - 01-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
                 </div>
                 <span class="wap-meta">18:20</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">E aí, como foi o fechamento de vocês esse mês? 👀</span><span class="wap-meta">18:21</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Felipe Rocha</span></b><span class="wap-text">Fechamos o mês aqui com 15 contratos assinados 🙌</span><span class="wap-meta">18:42</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Camila Rocha</span></b><span class="wap-text">E a agenda da semana que vem já tá cheia</span><span class="wap-meta">18:44</span></div>
-                <div class="wap-msg out"><span class="wap-text">Que demais! Bora escalar o investimento 🚀</span><span class="wap-meta">18:47 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg in cont"><span class="wap-text">E aí, como foi o fechamento de vocês esse mês?</span><span class="wap-meta">18:21</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Felipe Rocha</span></b><span class="wap-text">Fechamos o mês aqui com 15 contratos assinados</span><span class="wap-meta">18:42</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Camila Rocha</span></b><span class="wap-text">E a agenda da semana que vem já está cheia</span><span class="wap-meta">18:44</span></div>
+                <div class="wap-msg out"><span class="wap-text">Que resultado! Bora escalar o investimento</span><span class="wap-meta">18:47 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
           </div>
-          <div class="case-carousel-item" data-caption="38 contratos em um mês com R$ 2.280 em anúncios">
-            <img src="../img/dep-pinheiro.jpg" alt="Case Pinheiro & Pinheiro">
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Previdenciário" data-caption="Já tinham investido em marketing, sem esse resultado">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-av"><em class="wap-blur">VM</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Vieira & Matos</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. André Vieira</span>, <span class="wap-blur">Luana Matos</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Pessoal, fechamos o terceiro mês juntos. Como vocês avaliam esse começo?</span><span class="wap-meta">17:02</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. André Vieira</span></b><span class="wap-text">Vou ser sincero: a gente já tinha investido em marketing com duas agências antes e nunca teve esse resultado.<br><br>A diferença é que agora o lead chega e a equipe sabe exatamente o que fazer com ele. Só esse mês foram 22 contratos assinados.</span><span class="wap-meta">17:26</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Luana Matos</span></b><span class="wap-text">E o atendimento ficou muito mais organizado com o CRM</span><span class="wap-meta">17:29</span></div>
+                <div class="wap-msg out"><span class="wap-text">Muito bom ler isso. Obrigado pela confiança!</span><span class="wap-meta">17:35 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
+          </div>
+          <div class="case-carousel-item case-vid" data-client="Pinheiro & Pinheiro" data-caption="38 contratos em um mês com R$ 2.280 em anúncios" data-video="../depoimentos/depoimento-pinheiro.mp4">
+            <img src="../depoimentos/depoimento-pinheiro.webp" alt="Depoimento Pinheiro & Pinheiro">
+            <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Trabalhista" data-caption="5 contratos fechados em um dia">
             <div class="wap">
@@ -6124,18 +6152,67 @@ body::after {
                 </div>
                 <span class="wap-meta">09:04</span></div>
                 <div class="wap-msg in cont"><span class="wap-text">Como foram as consultas de ontem? Teve fechamento?</span><span class="wap-meta">09:05</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Rafael Lima</span></b><span class="wap-text">Hoje foi bom demais</span><span class="wap-meta">10:12</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Fechei 5 contratos só hoje 🔥</span><span class="wap-meta">10:12</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Recepção L&T</span></b><span class="wap-text">E tem mais 3 consultas marcadas pra amanhã</span><span class="wap-meta">10:15</span></div>
-                <div class="wap-msg out"><span class="wap-text">Parabéns, time! 👏👏</span><span class="wap-meta">10:20 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Rafael Lima</span></b><span class="wap-text">Hoje foi muito bom</span><span class="wap-meta">10:12</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Fechei 5 contratos só hoje</span><span class="wap-meta">10:12</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Recepção L&T</span></b><span class="wap-text">E tem mais 3 consultas marcadas para amanhã</span><span class="wap-meta">10:15</span></div>
+                <div class="wap-msg out"><span class="wap-text">Parabéns, time!</span><span class="wap-meta">10:20 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
           </div>
-          <div class="case-carousel-item" data-caption="De R$ 6 mil para R$ 18 mil de faturamento no 1º mês">
-            <img src="../img/dep-janina.jpg" alt="Case Janina Valente">
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Previdenciário" data-caption="75 contratos no mês e 12 em análise">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-av"><em class="wap-blur">CM</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Costa Martins</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Bruno Costa</span>, <span class="wap-blur">Paula Martins</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Boa noite, pessoal!<br>Segue o resumo dos resultados do mês, em PDF.<br><br>Qualquer dúvida, estamos por aqui!</span><span class="wap-meta">18:51</span></div>
+                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#f472b6">Rafaela</b>
+                <div class="wap-pdf">
+                  <div class="wap-rep">
+                    <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Costa Martins</span></span></div>
+                    <b class="wap-rep-t">Seus resultados do mês</b><small>De 01/11 a 30/11, comparado com o período anterior.</small>
+                    <span class="wap-rep-pill">+127 conversas em relação ao mês anterior</span>
+                    <small class="wap-rep-h">Do anúncio ao contrato</small>
+                    <div class="wap-rep-g"><span class="wap-rs"><small>Vezes que seus anúncios apareceram</small><b>312.640</b><i>+34%</i></span><span class="wap-rs"><small>Cliques nos anúncios</small><b>3.981</b><i>+29%</i></span><span class="wap-rs"><small>Conversas iniciadas</small><b>812</b><i>+41%</i></span></div>
+                  </div>
+                  <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Costa Martins</span> - 01-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
+                </div>
+                <span class="wap-meta">18:51</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Mês fechado! Qual foi o fechamento de vocês?</span><span class="wap-meta">18:52</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Bruno Costa</span></b><span class="wap-text">Fechamento do mês: 75 contratos assinados.<br>E ainda temos mais 12 contratos em análise</span><span class="wap-meta">19:05</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Paula Martins</span></b><span class="wap-text">Melhor mês da história do escritório</span><span class="wap-meta">19:07</span></div>
+                <div class="wap-msg out"><span class="wap-text">Que resultado! Orgulho desse time</span><span class="wap-meta">19:10 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Exemplo · Bancário" data-caption="2 contratos já na primeira semana">
+          <div class="case-carousel-item case-vid" data-client="Janina Valente" data-caption="De R$ 6 mil para R$ 18 mil de faturamento no 1º mês" data-video="../depoimentos/depoimento-janina.mp4">
+            <img src="../depoimentos/depoimento-janina.webp" alt="Depoimento Janina Valente">
+            <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Trabalhista" data-caption="Saiu do anúncio que só trazia curioso">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-av"><em class="wap-blur">BA</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Barros Advocacia</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Thiago Barros</span>, <span class="wap-blur">Débora Barros</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia! Passando para saber como está a operação depois dos ajustes no script</span><span class="wap-meta">09:15</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Thiago Barros</span></b><span class="wap-text">Bom dia! Eu estava desacreditado de tráfego pago. Já tinha queimado dinheiro com anúncio que só trazia curioso.<br><br>Hoje a agenda de consultas está cheia e a equipe está fechando seguindo o script de vocês. Fechamos 9 contratos esse mês, com metade do que eu gastava antes.</span><span class="wap-meta">09:48</span></div>
+                <div class="wap-msg out"><span class="wap-text">Esse é o caminho. Vamos para o próximo nível!</span><span class="wap-meta">09:55 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
+          </div>
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Bancário" data-caption="2 contratos nos primeiros 10 dias">
             <div class="wap">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
@@ -6145,63 +6222,30 @@ body::after {
               </div>
               <div class="wap-body">
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde, pessoal!<br>Segue o resumo da primeira semana de campanha, em PDF.</span><span class="wap-meta">16:57</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde, pessoal!<br>Segue o resumo dos 10 primeiros dias de campanha, em PDF.</span><span class="wap-meta">16:57</span></div>
                 <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#a78bfa">Madu</b>
                 <div class="wap-pdf">
                   <div class="wap-rep">
                     <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Andrade Advogados</span></span></div>
-                    <b class="wap-rep-t">Seus resultados da semana</b><small>De 17/11 a 23/11, comparado com o período anterior.</small>
-                    <span class="wap-rep-pill">Primeira semana de campanha no ar</span>
+                    <b class="wap-rep-t">Seus resultados dos 10 primeiros dias</b><small>De 17/11 a 26/11, comparado com o período anterior.</small>
+                    <span class="wap-rep-pill">Primeiros 10 dias de campanha no ar</span>
                     <small class="wap-rep-h">Do anúncio ao contrato</small>
                     <div class="wap-rep-g"><span class="wap-rs"><small>Vezes que seus anúncios apareceram</small><b>14.880</b><i>novo</i></span><span class="wap-rs"><small>Cliques nos anúncios</small><b>206</b><i>novo</i></span><span class="wap-rs"><small>Conversas iniciadas</small><b>47</b><i>novo</i></span></div>
                   </div>
-                  <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Andrade Advogados</span> - 17-11 a 23-11</b><small>1 página • 43 KB • pdf</small></span></div>
+                  <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Andrade Advogados</span> - 17-11 a 26-11</b><small>1 página • 43 KB • pdf</small></span></div>
                 </div>
                 <span class="wap-meta">16:57</span></div>
                 <div class="wap-msg in cont"><span class="wap-text">Como foram os atendimentos por aí? Já saiu algum contrato?</span><span class="wap-meta">16:58</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dra. Juliana Andrade</span></b><span class="wap-text">Gente, primeira semana e já fechei 2 contratos!</span><span class="wap-meta">17:31</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Não esperava tão rápido 😅</span><span class="wap-meta">17:31</span></div>
-                <div class="wap-msg out"><span class="wap-text">É só o começo! 💛</span><span class="wap-meta">17:40 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dra. Juliana Andrade</span></b><span class="wap-text">Gente, nos primeiros 10 dias já fechei 2 contratos!</span><span class="wap-meta">17:31</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Não esperava que fosse tão rápido</span><span class="wap-meta">17:31</span></div>
+                <div class="wap-msg out"><span class="wap-text">E é só o começo!</span><span class="wap-meta">17:40 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
           </div>
-          <div class="case-carousel-item" data-caption="2 holdings de R$ 45 mil fechadas no mês">
-            <img src="../img/dep-guilherme.jpg" alt="Case Guilherme Nunes">
-          </div>
-          <div class="case-carousel-item case-wa" data-client="Exemplo · Previdenciário" data-caption="75 contratos no mês e 12 em análise">
-            <div class="wap">
-              <span class="wap-flag">Exemplo</span>
-              <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">CM</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Costa Martins Adv.</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Bruno Costa</span>, <span class="wap-blur">Paula Martins</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
-              </div>
-              <div class="wap-body">
-                <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Boa noite, pessoal!<br>Segue o resumo dos resultados do mês, em PDF.<br><br>Qualquer dúvida, estamos por aqui!</span><span class="wap-meta">18:51</span></div>
-                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#f472b6">Rafaela</b>
-                <div class="wap-pdf">
-                  <div class="wap-rep">
-                    <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Costa Martins Adv.</span></span></div>
-                    <b class="wap-rep-t">Seus resultados do mês</b><small>De 01/11 a 30/11, comparado com o período anterior.</small>
-                    <span class="wap-rep-pill">+127 conversas em relação ao mês anterior</span>
-                    <small class="wap-rep-h">Do anúncio ao contrato</small>
-                    <div class="wap-rep-g"><span class="wap-rs"><small>Vezes que seus anúncios apareceram</small><b>312.640</b><i>+34%</i></span><span class="wap-rs"><small>Cliques nos anúncios</small><b>3.981</b><i>+29%</i></span><span class="wap-rs"><small>Conversas iniciadas</small><b>812</b><i>+41%</i></span></div>
-                  </div>
-                  <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Costa Martins Adv.</span> - 01-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
-                </div>
-                <span class="wap-meta">18:51</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Mês fechado! Qual foi o fechamento de vocês?</span><span class="wap-meta">18:52</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Bruno Costa</span></b><span class="wap-text">Fechamento do mês: 75 contratos assinados ✅<br>E ainda temos mais 12 contratos em análise</span><span class="wap-meta">19:05</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Paula Martins</span></b><span class="wap-text">Melhor mês da história do escritório 🏆</span><span class="wap-meta">19:07</span></div>
-                <div class="wap-msg out"><span class="wap-text">Que resultado! Orgulho desse time 🔥</span><span class="wap-meta">19:10 <i class="wap-ticks">✓✓</i></span></div>
-              </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
-            </div>
-          </div>
-          <div class="case-carousel-item" data-caption="Perfil que o lead visita antes de chamar no WhatsApp">
-            <img src="../img/feed-pinheiro.jpg" alt="Case Pinheiro & Pinheiro">
+          <div class="case-carousel-item case-vid" data-client="Guilherme Nunes" data-caption="2 holdings de R$ 45 mil fechadas no mês" data-video="../depoimentos/depoimento-guilherme.mp4">
+            <img src="../depoimentos/depoimento-guilherme.webp" alt="Depoimento Guilherme Nunes">
+            <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Empresarial" data-caption="Primeiro contrato da área empresarial">
             <div class="wap">
@@ -6227,9 +6271,27 @@ body::after {
                 </div>
                 <span class="wap-meta">14:39</span></div>
                 <div class="wap-msg in cont"><span class="wap-text">Como estão as reuniões da campanha empresarial? Teve fechamento?</span><span class="wap-meta">14:40</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Gustavo Ferraz</span></b><span class="wap-text">Fechamos nosso primeiro contrato da área empresarial! 🎉</span><span class="wap-meta">15:22</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Lead veio direto do anúncio novo</span><span class="wap-meta">15:23</span></div>
-                <div class="wap-msg out"><span class="wap-text">Isso! Abrindo uma frente nova 👏</span><span class="wap-meta">15:30 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Gustavo Ferraz</span></b><span class="wap-text">Fechamos nosso primeiro contrato da área empresarial!</span><span class="wap-meta">15:22</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">O lead veio direto do anúncio novo</span><span class="wap-meta">15:23</span></div>
+                <div class="wap-msg out"><span class="wap-text">Isso! Uma frente nova abrindo</span><span class="wap-meta">15:30 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
+          </div>
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Família" data-caption="De 4 para 18 contratos por mês em 3 meses">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-av"><em class="wap-blur">PS</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Pereira Sociedade</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dra. Larissa Pereira</span>, <span class="wap-blur">Gabriel Pereira</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde! Como foi o mês por aí?</span><span class="wap-meta">15:10</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dra. Larissa Pereira</span></b><span class="wap-text">Queria agradecer o time de vocês.<br><br>Em 3 meses o escritório mudou de patamar: saímos de 4 para 18 contratos por mês e precisamos contratar mais uma pessoa só para o atendimento.</span><span class="wap-meta">15:41</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Gabriel Pereira</span></b><span class="wap-text">Agora o desafio é dar conta da demanda</span><span class="wap-meta">15:44</span></div>
+                <div class="wap-msg out"><span class="wap-text">Problema bom de resolver! Vamos estruturar isso juntos</span><span class="wap-meta">15:50 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
@@ -6258,9 +6320,26 @@ body::after {
                 </div>
                 <span class="wap-meta">10:01</span></div>
                 <div class="wap-msg in cont"><span class="wap-text">Como foram as reuniões de diagnóstico? Fecharam alguma consultoria?</span><span class="wap-meta">10:02</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dra. Renata Nogueira</span></b><span class="wap-text">Fechamos 2 consultorias tributárias hoje 💼</span><span class="wap-meta">11:48</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dra. Renata Nogueira</span></b><span class="wap-text">Fechamos 2 consultorias tributárias hoje</span><span class="wap-meta">11:48</span></div>
                 <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Caio Prado</span></b><span class="wap-text">E um dos clientes já quer fechar a holding da família também</span><span class="wap-meta">11:52</span></div>
-                <div class="wap-msg out"><span class="wap-text">Ticket alto chegando! 🚀</span><span class="wap-meta">11:55 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg out"><span class="wap-text">Ticket alto chegando!</span><span class="wap-meta">11:55 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
+          </div>
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Holding" data-caption="3 holdings fechadas no mês">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-av"><em class="wap-blur">MP</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Mendes Patrimonial</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Ricardo Mendes</span>, <span class="wap-blur">Sofia Mendes</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Oi, pessoal! O que mais fez diferença para vocês nesse mês?</span><span class="wap-meta">11:20</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Ricardo Mendes</span></b><span class="wap-text">O treinamento do atendimento fez toda a diferença. Antes a gente perdia lead no WhatsApp por demora na resposta.<br><br>Agora respondemos em minutos, a qualificação ficou muito melhor e a conversão subiu. Fechamos 3 holdings esse mês.</span><span class="wap-meta">11:52</span></div>
+                <div class="wap-msg out"><span class="wap-text">Que resultado, Dr. Ricardo!</span><span class="wap-meta">12:01 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
@@ -7951,9 +8030,15 @@ if (caseLightbox && caseCarouselTrack) {
     index = (i + items.length) % items.length;
     const source = items[index].querySelector('img');
     const wa = items[index].querySelector('.wap');
+    const vidSrc = items[index].dataset.video;
     const waBox = caseLightbox.querySelector('.case-lightbox-wa');
-    caseLightbox.classList.toggle('is-wa', !!wa);
-    waBox.innerHTML = wa ? wa.outerHTML : '';
+    caseLightbox.classList.toggle('is-wa', !!(wa || vidSrc));
+    if (vidSrc) {
+      waBox.innerHTML = '<video controls autoplay playsinline></video>';
+      const v = waBox.querySelector('video');
+      v.poster = source ? source.getAttribute('src') : '';
+      v.src = vidSrc;
+    } else waBox.innerHTML = wa ? wa.outerHTML : '';
     if (source) { img.src = source.getAttribute('src'); img.alt = source.alt; }
     clientEl.textContent = items[index].dataset.client || (source ? source.alt.replace(/^Case\s+/, '') : '');
     captionEl.textContent = items[index].dataset.caption || '';
@@ -7962,6 +8047,7 @@ if (caseLightbox && caseCarouselTrack) {
   const close = () => {
     caseLightbox.classList.remove('open');
     caseLightbox.setAttribute('aria-hidden', 'true');
+    caseLightbox.querySelector('.case-lightbox-wa').innerHTML = '';
     // o carrossel fica no print que estava aberto
     const dot = document.querySelectorAll('.case-carousel-dot')[index];
     if (dot) dot.click();
