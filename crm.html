@@ -254,7 +254,7 @@
         let prev = 'Novo lead'
         moves.forEach(s => {
           if (s.id === 'wait' && L.stage !== 'wait') return
-          if (s.id === 'talk') add('pi pi-check', 'Tarefa concluída: 1º dia: ligações + WhatsApp · ligação atendida', TEAM[L.user])
+          if (s.id === 'talk') add(APP_NO_TASKS ? 'pi pi-phone' : 'pi pi-check', APP_NO_TASKS ? 'Primeiro contato: ligação atendida' : 'Tarefa concluída: 1º dia: ligações + WhatsApp · ligação atendida', TEAM[L.user])
           if (s.id === 'meeting') add('pi pi-calendar', `Reunião agendada para ${dateTime(new Date(today.getTime() + L.meetingDay * DAY))}`, null)
           if (s.id === 'closing' || (s.id === 'noshow' && L.stage === 'noshow')) add(s.id === 'noshow' ? 'pi pi-user-minus' : 'pi pi-user-plus', s.id === 'noshow' ? 'Não compareceu à reunião' : 'Compareceu à reunião', null)
           add('pi pi-arrow-right', `Movido de "${prev}" para "${s.name}"`, s.id === 'try' ? null : TEAM[L.user])
@@ -306,7 +306,7 @@
           ${stage.kind === 'lost' ? `<p class="text-xs font-semibold text-red-700 truncate"><i class="pi pi-times-circle text-[10px]"></i> ${lostLabel(L)}</p>` : ''}
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-100 text-[11px]">
             <span class="text-gray-400" title="Tempo nesta etapa"><i class="pi pi-clock text-[9px]"></i> ${elapsed(L.stageMin)}</span>
-            <span class="px-1.5 py-0.5 rounded-md ${STATUS_CLASS[st]}"><i class="${STATUS_ICON[st]} text-[9px]"></i> ${taskLabel(L)}</span>
+            ${APP_NO_TASKS ? '' : `<span class="px-1.5 py-0.5 rounded-md ${STATUS_CLASS[st]}"><i class="${STATUS_ICON[st]} text-[9px]"></i> ${taskLabel(L)}</span>`}
           </div>
         </div>`
       }
@@ -446,11 +446,11 @@
                       </div>`
                     : ''
                 }
-                ${nextStepHTML(L)}
+                ${APP_NO_TASKS ? '' : nextStepHTML(L)}
                 <div class="flex flex-col gap-2 p-3 rounded-xl border border-gray-200">
                   <textarea id="note" rows="2" placeholder="Anotação: o que conversaram, o que combinaram..." class="p-input w-full resize-none"></textarea>
                   <div class="flex items-center justify-between gap-2">
-                    ${['won', 'lost'].includes(L.stage) ? '<span></span>' : '<button class="p-btn p-btn-text"><i class="pi pi-plus"></i>Nova tarefa</button>'}
+                    ${APP_NO_TASKS || ['won', 'lost'].includes(L.stage) ? '<span></span>' : '<button class="p-btn p-btn-text"><i class="pi pi-plus"></i>Nova tarefa</button>'}
                     <button data-note class="p-btn p-btn-primary ml-auto"><i class="pi pi-pencil"></i>Salvar anotação</button>
                   </div>
                 </div>

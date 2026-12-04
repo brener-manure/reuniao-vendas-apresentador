@@ -4,6 +4,10 @@
 // Dentro da apresentação (iframe), app.css aumenta os textos miúdos para quem assiste
 if (window.parent !== window) document.documentElement.classList.add('embed')
 
+// Modo "sem tarefas" (?semtarefas na URL): o CRM aparece só como organização do funil, sem nenhuma tarefa.
+// A Apresentação Nova abre o CRM assim; as outras apresentações continuam com as tarefas.
+const APP_NO_TASKS = new URLSearchParams(location.search).has('semtarefas')
+
 const APP_USER = 'Camila Ferraz'
 const APP_COMPANY = 'Ferraz & Lima Advocacia'
 
@@ -15,7 +19,7 @@ const APP_MENU = [
     children: [
       { name: 'Conversas', icon: 'pi pi-comments', badge: 4 },
       { key: 'leads', name: 'Leads', icon: 'pi pi-filter', href: 'crm.html' },
-      { name: 'Tarefas', icon: 'pi pi-check-square' },
+      ...(APP_NO_TASKS ? [] : [{ name: 'Tarefas', icon: 'pi pi-check-square' }]),
       { key: 'metricas', name: 'Métricas', icon: 'pi pi-chart-line', href: 'metricas.html' }
     ]
   },
@@ -39,7 +43,7 @@ function appLayout(active) {
     const on = it.key === active
     const cls = parentActive ? 'text-primary-500 font-bold hover:bg-slate-100' : on ? 'bg-primary-500 font-bold' : child ? 'text-slate-500 hover:bg-slate-100' : 'hover:bg-slate-100'
     const chevron = it.children || it.closed ? `<i class="pi text-xs ${open ? 'pi-chevron-up' : 'pi-chevron-down'}"></i>` : ''
-    return `<a ${it.href ? `href="${it.href}"` : ''} class="flex items-center justify-between space-x-3 p-4 rounded-xl transition-all text-sm font-semibold w-full cursor-pointer ${cls}">
+    return `<a ${it.href ? `href="${it.href}${APP_NO_TASKS ? '?semtarefas' : ''}"` : ''} class="flex items-center justify-between space-x-3 p-4 rounded-xl transition-all text-sm font-semibold w-full cursor-pointer ${cls}">
       <div class="flex items-center gap-2"><i class="${it.icon} text-lg"></i><span>${it.name}</span></div>${badge(it.badge)}${chevron}</a>`
   }
   const nav = APP_MENU.map(entry => {
