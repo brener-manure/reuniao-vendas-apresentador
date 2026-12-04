@@ -4891,6 +4891,67 @@ body::after {
 .fx-float.fx-train { top: auto; bottom: auto; }
 .fx-float-left.fx-train { left: auto; right: calc(50% + 122px); top: 24%; }
 .fx-float-right.fx-train { right: auto; left: calc(50% + 122px); bottom: 22%; }
+
+/* Etapa 05 · atendimento no WhatsApp do iPhone */
+.fx-script.fx-ios { padding: 0; background: #0b0b0b; overflow: hidden; }
+.fx-script.fx-ios .wap { height: 100%; aspect-ratio: auto; }
+.fx-script.fx-ios .wap-body { justify-content: flex-end; }
+.fx-script.fx-ios .fx-chat-body > * { display: none; }
+.fx-script.fx-ios .fx-chat-body > .wap-row.in { display: flex; }
+.fx-script.fx-ios .fx-chat-body > .wap-day.in { display: block; }
+.fx-script.fx-ios .wap-row.fx-out, .fx-script.fx-ios .wap-row.fx-in { margin-top: 0; background: none !important; align-self: stretch; color: #f2f2f2 !important; border-radius: 0; padding: 0; }
+.fx-script.fx-ios .wap-msg, .fx-script.fx-ios .wap-msg * { color: inherit; }
+.fx-script.fx-ios .wap-msg { color: #f2f2f2 !important; }
+.fx-script.fx-ios .wap-script { color: var(--accent) !important; }
+.fx-script.fx-ios .wap-meta { color: rgba(255,255,255,.55) !important; }
+.fx-script.fx-ios .fx-out::before { content: none; }
+.fx-script.fx-ios .wap-msg { font-size: 5.4cqw; line-height: 1.28; padding: 2cqw 3.6cqw 1.8cqw; }
+.fx-script.fx-ios .wap-meta { font-size: 3.4cqw; }
+.fx-script.fx-ios .wap-sp { width: 15cqw; }
+.fx-script.fx-ios .wap-msg.out .wap-sp { width: 20cqw; }
+.fx-script.fx-ios .wap-title b { font-size: 5cqw; }
+.fx-script.fx-ios .wap-title small { font-size: 3.6cqw; }
+.fx-script.fx-ios .wap-cap { height: 13cqw; }
+.fx-script.fx-ios .wap-back { width: 13cqw; }
+.fx-script.fx-ios .wap-av { width: 10.5cqw; height: 10.5cqw; }
+.fx-script.fx-ios .wap-day { font-size: 4cqw; }
+.fx-script.fx-ios .wap-input span { height: 11cqw; }
+.fx-script.fx-ios .wap-input i { width: 11cqw; height: 11cqw; }
+.fx-script.fx-ios .wap-script { display: block; font-size: 2.8cqw; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: .6cqw; }
+.fx-script.fx-ios .wap-day.fx-call { font-weight: 600; font-size: 3.2cqw; }
+.fx-script.fx-ios .wap-day.fx-booked { background: rgba(46,204,113,0.18); color: #9ff0c1; font-size: 3.2cqw; }
+.fx-script.fx-ios .wap-head { padding-top: 9cqw; }
+
+/* ===== A conta do seu escritório (calculadora da apresentação padrão) ===== */
+.calc-layout { max-width: 1280px; }
+.calc-grid { display: grid; grid-template-columns: 300px 1fr 300px; gap: 22px; margin-top: 26px; }
+.calc-card { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); border-radius: 20px; padding: 22px 24px; }
+.calc-k { display: block; font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-muted); }
+.calc-inputs { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.calc-num { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 12px; }
+.calc-num small { font-size: 20px; color: var(--text-muted); font-weight: 700; }
+.calc-num input, .calc-row em input { background: transparent; border: 0; border-bottom: 1px dashed rgba(255,255,255,0.25); color: var(--white); font-family: 'Anton', sans-serif; font-size: 38px; width: 100%; padding: 0; outline: none; -moz-appearance: textfield; }
+.calc-num input:focus, .calc-row em input:focus { border-bottom: 1px solid var(--accent); }
+.calc-grid input::-webkit-outer-spin-button, .calc-grid input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.calc-rng { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--accent) var(--p, 0%), rgba(255,255,255,0.12) var(--p, 0%)); outline: none; cursor: pointer; }
+.calc-rng::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 4px solid #111; box-shadow: 0 0 0 2px var(--accent); }
+.calc-rng::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 4px solid #111; }
+.calc-funnel { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 26px 30px; }
+.calc-row-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 10px; }
+.calc-row-top span { font-size: 22px; font-weight: 600; color: #d4d4d8; display: flex; align-items: baseline; gap: 10px; }
+.calc-row-top small { font-size: 14px; color: var(--text-muted); font-weight: 400; }
+.calc-row-top em { font-style: normal; color: var(--accent); font-weight: 800; display: inline-flex; align-items: baseline; }
+.calc-row em input { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 22px; color: var(--accent); width: 2.6ch; text-align: right; }
+.calc-row-top b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 40px; color: var(--white); line-height: 1; }
+.calc-row-ctl { display: grid; grid-template-columns: 1fr 180px; gap: 20px; align-items: center; }
+.calc-bar { height: 30px; border-radius: 10px; background: rgba(255,255,255,0.06); overflow: hidden; }
+.calc-bar i { display: block; height: 100%; border-radius: 10px; background: linear-gradient(90deg, rgba(238,204,17,0.55), var(--accent)); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+.calc-out { display: flex; flex-direction: column; gap: 14px; }
+.calc-out .calc-card b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 34px; color: var(--white); margin-top: 6px; line-height: 1.05; }
+.calc-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; border-color: rgba(238,204,17,0.6); background: linear-gradient(160deg, rgba(238,204,17,0.16), rgba(238,204,17,0.03)); }
+.calc-hero .calc-k { color: var(--accent); }
+.calc-out .calc-hero b { font-size: 96px; }
+.calc-out .calc-fat { color: var(--accent) !important; }
 </style>
 </head>
 <body>
@@ -5890,17 +5951,25 @@ body::after {
             </div>
 
             <div class="mock-wrap" data-step="4">
-              <div class="fx-phone fx-script">
-                <div class="fx-status"><span>9:41</span><span class="fx-status-icons"><i></i><i></i><i></i><b></b></span></div>
-                <div class="fx-chat-head"><span class="fx-chat-back">‹</span><span class="fx-avatar">A</span><div><b>Seu Antônio</b><span class="fx-typing-label">online</span></div></div>
-                <div class="fx-chat-body">
-                  <div class="fx-msg fx-in">Oi! Vi o anúncio sobre acidente 👋</div>
-                  <div class="fx-msg fx-out" data-label="Abertura">Oi, seu Antônio! Aqui é a Bia, do escritório. Que bom que chamou!</div>
-                  <div class="fx-msg fx-out" data-label="Diagnóstico">O acidente deixou alguma sequela?</div>
-                  <div class="fx-msg fx-in">Deixou, no braço. Faz uns 2 anos</div>
-                  <div class="fx-msg fx-out" data-label="Agendamento">Vale o Dr. analisar seu caso. Amanhã 10h ou 15h?</div>
-                  <div class="fx-msg fx-in">10h 👍</div>
-                  <div class="fx-sys fx-sys-strong">📅 Consulta agendada · amanhã, 10h</div>
+              <div class="fx-phone fx-script fx-ios">
+                <div class="wap ios">
+                  <div class="wap-head">
+                    <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="wap-cap wap-mid"><span class="wap-av"><em>A</em></span><span class="wap-title"><b>Seu Antônio</b><small class="fx-typing-label">online</small></span></span>
+                    <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                  </div>
+                  <div class="wap-body fx-chat-body">
+                    <span class="wap-day">Hoje</span>
+                    <div class="wap-row fx-in"><span class="wap-mav sp"></span><div class="wap-msg in tail"><span class="wap-text">Oi! Vi o anúncio sobre acidente e queria entender se tenho direito<span class="wap-sp"></span></span><span class="wap-meta">09:41</span></div></div>
+                    <div class="wap-row out fx-out"><div class="wap-msg out tail"><b class="wap-script">Script · Abertura</b><span class="wap-text">Oi, seu Antônio! Aqui é a Bia, do escritório. Que bom que chamou!<span class="wap-sp"></span></span><span class="wap-meta">09:42 <i class="wap-ticks">✓✓</i></span></div></div>
+                    <div class="wap-row out fx-out"><div class="wap-msg out tail"><b class="wap-script">Script · Diagnóstico</b><span class="wap-text">Pra eu te ajudar: o acidente deixou alguma sequela?<span class="wap-sp"></span></span><span class="wap-meta">09:42 <i class="wap-ticks">✓✓</i></span></div></div>
+                    <div class="wap-row fx-in"><span class="wap-mav sp"></span><div class="wap-msg in tail"><span class="wap-text">Deixou, no braço. Faz uns 2 anos<span class="wap-sp"></span></span><span class="wap-meta">09:44</span></div></div>
+                    <span class="wap-day fx-call">Chamada de voz · 6 min</span>
+                    <div class="wap-row out fx-out"><div class="wap-msg out tail"><b class="wap-script">Script · Agendamento</b><span class="wap-text">Vale o Dr. Rafael analisar seu caso. Amanhã às 10h ou às 15h?<span class="wap-sp"></span></span><span class="wap-meta">09:51 <i class="wap-ticks">✓✓</i></span></div></div>
+                    <div class="wap-row fx-in"><span class="wap-mav sp"></span><div class="wap-msg in tail"><span class="wap-text">10h, pode ser<span class="wap-sp"></span></span><span class="wap-meta">09:52</span></div></div>
+                    <span class="wap-day fx-booked">Consulta agendada · amanhã, 10h</span>
+                  </div>
+                  <div class="wap-input"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i></div>
                 </div>
               </div>
               <div class="fx-float fx-float-left fx-train"><b>Treinamento ao vivo</b> com advogado e secretária</div>
@@ -6000,7 +6069,7 @@ body::after {
           <p class="cs-about">Escritório trabalhista com contratos de ticket alto, em média R$ 17 mil cada.</p>
         </div>
       </div>
-      <div class="cs-story" data-inv="1800" data-leads="150" data-reun="38" data-contr="8" data-tk="17000" data-fat="136000">
+      <div class="cs-story" data-inv="1800" data-leads="95" data-reun="38" data-contr="8" data-tk="17000" data-fat="136000">
         <div class="cs-card cs-s1" data-s="1">
           <span class="cs-k">1 · Investiu em anúncios</span>
           <b class="cs-big" data-n="1800" data-f="brl">R$ 1.800</b>
@@ -6010,9 +6079,9 @@ body::after {
         <div class="cs-card cs-s2" data-s="2">
           <span class="cs-k">2 · O que esse valor gerou</span>
           <div class="cs-fun">
-            <div class="cs-fun-row"><span>Leads</span><i style="--w:100%"></i><b data-n="150">150</b></div>
-            <div class="cs-fun-row"><span>Consultas</span><i style="--w:25%"></i><b data-n="38">38</b></div>
-            <div class="cs-fun-row hi"><span>Contratos</span><i style="--w:8%"></i><b data-n="8">8</b></div>
+            <div class="cs-fun-row"><span>Leads</span><i style="--w:100%"></i><b data-n="95">95</b></div>
+            <div class="cs-fun-row"><span>Consultas</span><i style="--w:40%"></i><b data-n="38">38</b></div>
+            <div class="cs-fun-row hi"><span>Contratos</span><i style="--w:9%"></i><b data-n="8">8</b></div>
           </div>
         </div>
         <span class="cs-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
@@ -6202,60 +6271,12 @@ body::after {
     </div>
   </section>
 
-  <section class="slide" id="slide-18" data-label="Depoimentos em vídeo">
-    <div class="glow glow-orange top-left"></div>
-    <div class="slide-inner">
-      <p class="eyebrow">Depoimentos em vídeo</p>
-      <h2 class="section-title">Quem já vive <em>esses resultados</em></h2>
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <a class="testimonial-cover" href="https://youtube.com/shorts/0Rxmya80-XA" target="_blank" rel="noopener noreferrer" style="--poster:url('../img/dep-pinheiro.jpg')" aria-label="Assistir depoimento Pinheiro &amp; Pinheiro">
-            <span class="testimonial-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="testimonial-result"><span class="testimonial-result-label">Em um mês</span><span class="testimonial-result-value">38 contratos<small> · R$ 60 por contrato</small></span></span>
-          </a>
-          <div class="testimonial-caption">
-            <span class="testimonial-arrow">❯</span>
-            <div class="testimonial-text">
-              <span class="testimonial-name">Pinheiro &amp; Pinheiro</span>
-              <span class="testimonial-company">Trabalhista e Previdenciário</span>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <a class="testimonial-cover" href="https://youtube.com/shorts/7LUM9rcDHBM" target="_blank" rel="noopener noreferrer" style="--poster:url('../img/dep-janina.jpg')" aria-label="Assistir depoimento Janina Valente">
-            <span class="testimonial-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="testimonial-result"><span class="testimonial-result-label">No 1º mês</span><span class="testimonial-result-value">R$ 6 mil → R$ 18 mil<small>/mês</small></span></span>
-          </a>
-          <div class="testimonial-caption">
-            <span class="testimonial-arrow">❯</span>
-            <div class="testimonial-text">
-              <span class="testimonial-name">Janina Valente</span>
-              <span class="testimonial-company">Advogada</span>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <a class="testimonial-cover" href="https://youtube.com/shorts/1wI2m49pXpI" target="_blank" rel="noopener noreferrer" style="--poster:url('../img/dep-guilherme.jpg')" aria-label="Assistir depoimento Guilherme Nunes">
-            <span class="testimonial-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="testimonial-result"><span class="testimonial-result-label">Holding</span><span class="testimonial-result-value">R$ 90 mil<small> em contratos no mês</small></span></span>
-          </a>
-          <div class="testimonial-caption">
-            <span class="testimonial-arrow">❯</span>
-            <div class="testimonial-text">
-              <span class="testimonial-name">Guilherme Nunes</span>
-              <span class="testimonial-company">Holding e planejamento sucessório</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="slide" id="slide-31" data-label="Cases em imagem">
     <div class="glow glow-orange bottom-right"></div>
     <div class="slide-inner">
-      <p class="eyebrow">Prova ao vivo</p>
-      <h2 class="section-title">Escritórios que <em>confiam na Manure</em></h2>
+      <p class="eyebrow">Prova ao vivo · depoimentos e resultados</p>
+      <h2 class="section-title">Quem já vive <em>esses resultados</em></h2>
       <div class="case-carousel">
         <button class="case-carousel-nav case-carousel-prev" id="case-carousel-prev" aria-label="Case anterior">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -6265,7 +6286,7 @@ body::after {
             <img src="../depoimentos/depoimento-esriel.webp" alt="Depoimento Esriel Dias Advogados">
             <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Previdenciário ·  data-caption="15 contratos fechados no mês">
+          <div class="case-carousel-item case-wa" data-client="Previdenciário · Conversa ilustrativa" data-caption="15 contratos fechados no mês">
             <div class="wap ios">
               <div class="wap-head">
                 <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6308,7 +6329,7 @@ body::after {
               </div>
             </div>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Previdenciário" data-caption="Já tinham investido em marketing, sem esse resultado">
+          <div class="case-carousel-item case-wa" data-client="Previdenciário · Conversa ilustrativa" data-caption="Já tinham investido em marketing, sem esse resultado">
             <div class="wap ios">
               <div class="wap-head">
                 <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6341,7 +6362,7 @@ body::after {
             <img src="../depoimentos/depoimento-pinheiro.webp" alt="Depoimento Pinheiro & Pinheiro">
             <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Trabalhista" data-caption="5 contratos fechados em um dia">
+          <div class="case-carousel-item case-wa" data-client="Trabalhista · Conversa ilustrativa" data-caption="5 contratos fechados em um dia">
             <div class="wap ios">
               <div class="wap-head">
                 <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6385,7 +6406,7 @@ body::after {
               </div>
             </div>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Previdenciário" data-caption="75 contratos no mês e 12 em análise">
+          <div class="case-carousel-item case-wa" data-client="Previdenciário · Conversa ilustrativa" data-caption="75 contratos no mês e 12 em análise">
             <div class="wap ios">
               <div class="wap-head">
                 <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6431,7 +6452,7 @@ body::after {
             <img src="../depoimentos/depoimento-janina.webp" alt="Depoimento Janina Valente">
             <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Trabalhista" data-caption="Saiu do anúncio que só trazia curioso">
+          <div class="case-carousel-item case-wa" data-client="Trabalhista · Conversa ilustrativa" data-caption="Saiu do anúncio que só trazia curioso">
             <div class="wap ios">
               <div class="wap-head">
                 <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6460,7 +6481,7 @@ body::after {
               </div>
             </div>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Bancário" data-caption="2 contratos nos primeiros 10 dias">
+          <div class="case-carousel-item case-wa" data-client="Bancário · Conversa ilustrativa" data-caption="2 contratos nos primeiros 10 dias">
             <div class="wap ios">
               <div class="wap-head">
                 <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6505,7 +6526,7 @@ body::after {
             <img src="../depoimentos/depoimento-guilherme.webp" alt="Depoimento Guilherme Nunes">
             <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Empresarial" data-caption="Primeiro contrato da área empresarial">
+          <div class="case-carousel-item case-wa" data-client="Empresarial · Conversa ilustrativa" data-caption="Primeiro contrato da área empresarial">
             <div class="wap ios">
               <div class="wap-head">
                 <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6547,7 +6568,7 @@ body::after {
               </div>
             </div>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Família" data-caption="De 4 para 18 contratos por mês em 3 meses">
+          <div class="case-carousel-item case-wa" data-client="Família · Conversa ilustrativa" data-caption="De 4 para 18 contratos por mês em 3 meses">
             <div class="wap ios">
               <div class="wap-head">
                 <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6576,7 +6597,7 @@ body::after {
               </div>
             </div>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Tributário" data-caption="2 consultorias tributárias fechadas">
+          <div class="case-carousel-item case-wa" data-client="Tributário · Conversa ilustrativa" data-caption="2 consultorias tributárias fechadas">
             <div class="wap ios">
               <div class="wap-head">
                 <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6618,7 +6639,7 @@ body::after {
               </div>
             </div>
           </div>
-          <div class="case-carousel-item case-wa" data-client="Holding" data-caption="3 holdings fechadas no mês">
+          <div class="case-carousel-item case-wa" data-client="Holding · Conversa ilustrativa" data-caption="3 holdings fechadas no mês">
             <div class="wap ios">
               <div class="wap-head">
                 <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -6656,85 +6677,40 @@ body::after {
     </div>
   </section>
 
-  <section class="slide" id="slide-29" data-label="Calculadora de cenário atual">
+  <section class="slide" id="slide-29" data-label="A conta do seu escritório">
     <div class="glow glow-orange top-right"></div>
-    <div class="slide-inner uc-compact">
-      <p class="eyebrow">Vamos calcular o seu cenário</p>
-      <h2 class="section-title">Onde você está × <em>onde pode chegar</em> com a Manure</h2>
-
-      <div class="scenario-compare-grid">
-        <div class="scenario-compare-col scenario-compare-col-current">
-          <p class="calc-group-label">Seu cenário hoje</p>
-          <div class="scenario-inputs scenario-inputs-stack">
-            <div class="scenario-input-item">
-              <span class="scenario-input-label">Faturamento atual/mês</span>
-              <div class="scenario-input-field"><span class="scenario-input-prefix">R$</span><input type="number" class="scenario-input" id="uc-current" value="20000" min="0" step="500"></div>
-            </div>
-            <div class="scenario-input-item">
-              <span class="scenario-input-label">Meta em 6 meses</span>
-              <div class="scenario-input-field"><span class="scenario-input-prefix">R$</span><input type="number" class="scenario-input" id="uc-goal" value="50000" min="0" step="500"></div>
-            </div>
-            <div class="scenario-input-item">
-              <span class="scenario-input-label">Ticket médio do contrato</span>
-              <div class="scenario-input-field"><span class="scenario-input-prefix">R$</span><input type="number" class="scenario-input" id="uc-ticket" value="5000" min="0" step="100"></div>
-              <input type="range" class="uc-range" data-for="uc-ticket" min="500" max="50000" step="100" aria-label="Ajustar">
-            </div>
-            <div class="scenario-input-item">
-              <span class="scenario-input-label">Crescimento por mês hoje</span>
-              <div class="scenario-input-field"><input type="number" class="scenario-input" id="uc-growth" value="2" min="-50" max="50" step="1"><span class="scenario-input-prefix">%</span></div>
-              <input type="range" class="uc-range" data-for="uc-growth" min="-10" max="20" step="1" aria-label="Ajustar">
-            </div>
+    <div class="slide-inner calc-layout">
+      <p class="eyebrow">Previsibilidade matemática</p>
+      <h2 class="section-title">A conta <em>do seu escritório</em></h2>
+      <div class="calc-grid" id="calc">
+        <div class="calc-card calc-inputs">
+          <div class="calc-in"><span class="calc-k">Ticket médio</span><label class="calc-num"><small>R$</small><input type="number" data-sim="ticket" min="1000" step="500"></label><input type="range" class="calc-rng" data-sim="ticket" min="1000" max="50000" step="500"></div>
+          <div class="calc-in"><span class="calc-k">Anúncios por mês</span><label class="calc-num"><small>R$</small><input type="number" data-sim="verba" min="300" step="100"></label><input type="range" class="calc-rng" data-sim="verba" min="300" max="10000" step="100"></div>
+          <div class="calc-in"><span class="calc-k">Custo por lead</span><label class="calc-num"><small>R$</small><input type="number" data-sim="cpl" min="3" step="1"></label><input type="range" class="calc-rng" data-sim="cpl" min="3" max="150" step="1"></div>
+        </div>
+        <div class="calc-card calc-funnel">
+          <div class="calc-row">
+            <div class="calc-row-top"><span>Leads <small>anúncios ÷ custo por lead</small></span><b id="calc-leads">0</b></div>
+            <div class="calc-bar"><i style="width:100%"></i></div>
+          </div>
+          <div class="calc-row" data-k="agend">
+            <div class="calc-row-top"><span>Agendam <em><input type="number" data-rate="agend" min="0" max="100">%</em></span><b data-ratec="agend">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="agend"></i></div><input type="range" class="calc-rng" data-rate="agend" min="0" max="100" step="1"></div>
+          </div>
+          <div class="calc-row" data-k="pres">
+            <div class="calc-row-top"><span>Comparecem <em><input type="number" data-rate="pres" min="0" max="100">%</em></span><b data-ratec="pres">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="pres"></i></div><input type="range" class="calc-rng" data-rate="pres" min="0" max="100" step="1"></div>
+          </div>
+          <div class="calc-row" data-k="fech">
+            <div class="calc-row-top"><span>Fecham <em><input type="number" data-rate="fech" min="0" max="100">%</em></span><b data-ratec="fech">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="fech"></i></div><input type="range" class="calc-rng" data-rate="fech" min="0" max="100" step="1"></div>
           </div>
         </div>
-
-        <div class="scenario-compare-col scenario-compare-col-goal">
-          <p class="calc-group-label">Potencial adicional com nosso método</p>
-          <div class="scenario-inputs scenario-inputs-stack">
-            <div class="scenario-input-item">
-              <span class="scenario-input-label">Leads qualificados por mês</span>
-              <div class="scenario-input-field"><input type="number" class="scenario-input" id="uc-leads" value="20" min="0"></div>
-              <input type="range" class="uc-range" data-for="uc-leads" min="0" max="200" step="1" aria-label="Ajustar">
-            </div>
-            <div class="scenario-input-item">
-              <span class="scenario-input-label">Taxa de fechamento</span>
-              <div class="scenario-input-field"><input type="number" class="scenario-input" id="uc-conv" value="10" min="0" max="100" step="1"><span class="scenario-input-prefix">%</span></div>
-              <input type="range" class="uc-range" data-for="uc-conv" min="0" max="50" step="1" aria-label="Ajustar">
-            </div>
-            <div class="scenario-input-item">
-              <span class="scenario-input-label">Novas vendas/mês</span>
-              <div class="scenario-input-field"><span class="scenario-input-prefix">R$</span><span class="scenario-readout-value" id="uc-new-sales">0</span></div>
-            </div>
-          </div>
+        <div class="calc-out">
+          <div class="calc-card calc-hero"><span class="calc-k">Contratos por mês</span><b id="calc-ct">0</b></div>
+          <div class="calc-card"><span class="calc-k">Faturamento por mês</span><b class="calc-fat" id="calc-fat">R$ 0</b></div>
+          <div class="calc-card"><span class="calc-k">Custo por contrato</span><b id="calc-cac">R$ 0</b></div>
         </div>
-      </div>
-
-      <div class="uc-panel">
-        <div class="uc-chart">
-          <div class="uc-chart-legend"><span class="lg-cur">Ritmo atual</span><span class="lg-ours">Com a Manure</span><span class="lg-goal">Sua meta</span></div>
-          <div class="uc-chart-box">
-            <svg class="uc-chart-svg" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true"></svg>
-            <span class="uc-chart-flag" hidden></span>
-          </div>
-          <div class="uc-chart-months"><span>Hoje</span><span>1º</span><span>2º</span><span>3º</span><span>4º</span><span>5º</span><span>6º mês</span></div>
-        </div>
-        <div class="uc-side">
-          <div class="scenario-result scenario-result-current">
-          <span class="scenario-result-tag">Se seguir no ritmo atual, em 6 meses</span>
-          <span class="scenario-result-value" id="uc-result-bad">R$ 0</span>
-          <span class="scenario-result-desc">de faturamento mensal</span>
-        </div>
-          <div class="scenario-result scenario-result-goal">
-          <span class="scenario-result-tag">Seu potencial com a Manure, em 6 meses</span>
-          <span class="scenario-result-value" id="uc-result-good">R$ 0</span>
-          <span class="scenario-result-desc" id="uc-result-gap">de faturamento mensal</span>
-        </div>
-          <div class="uc-mesa">
-            <span class="uc-mesa-tag">Fica na mesa se nada mudar</span>
-            <span class="uc-mesa-value" id="uc-mesa">R$ 0</span>
-            <span class="uc-mesa-desc">de faturamento a mais, somando os 6 meses com a Manure</span>
-          </div>
-        </div>
-      </div>
       </div>
     </div>
   </section>
@@ -7444,8 +7420,9 @@ if (flowDiagram) {
         let at = 400;
         msgs.forEach((m) => {
           const out = m.classList.contains('fx-out');
+          if (!m.classList.contains('fx-out') && !m.classList.contains('fx-in') && !m.classList.contains('wap-day') && !m.classList.contains('fx-sys') && !m.classList.contains('fx-msg')) return;
           if (out) {
-            fxLater(() => { label.textContent = 'Ana está digitando…'; }, at);
+            fxLater(() => { label.textContent = 'digitando…'; }, at);
             at += 800;
           }
           fxLater(() => { m.classList.add('in'); label.textContent = 'online'; }, at);
@@ -8514,6 +8491,72 @@ if (caseLightbox && caseCarouselTrack) {
     new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else reset(); },
       { root: document.getElementById('track'), threshold: 0.5 }).observe(slide);
   });
+})();
+
+// ===== A conta do seu escritório: mesma conta da apresentação padrão =====
+// leads = anúncios ÷ custo por lead → agendam → comparecem → fecham → contratos × ticket.
+(function () {
+  const root = document.getElementById('calc');
+  if (!root) return;
+  const D = { ticket: 7000, verba: 1200, cpl: 12 };
+  const R = { agend: 25, pres: 55, fech: 50 };
+  const brl = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+  const num = (n) => Math.round(n).toLocaleString('pt-BR');
+  const one = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  const pct = (inp, v) => inp.style.setProperty('--p', ((v - inp.min) / (inp.max - inp.min)) * 100 + '%');
+  const calc = () => {
+    const leads = D.cpl > 0 ? D.verba / D.cpl : 0;
+    const ag = leads * R.agend / 100, pr = ag * R.pres / 100, ct = pr * R.fech / 100;
+    return { leads, ag, pr, ct, fat: ct * D.ticket, cac: ct > 0 ? D.verba / ct : 0 };
+  };
+  const render = () => {
+    const active = document.activeElement;
+    root.querySelectorAll('[data-sim]').forEach((i) => { const v = D[i.dataset.sim]; if (i !== active) i.value = v; if (i.type === 'range') pct(i, v); });
+    root.querySelectorAll('[data-rate]').forEach((i) => { const v = R[i.dataset.rate]; if (i !== active) i.value = v; if (i.type === 'range') pct(i, v); });
+    const r = calc();
+    const counts = { agend: r.ag, pres: r.pr, fech: r.ct };
+    root.querySelector('#calc-leads').textContent = num(r.leads);
+    Object.keys(counts).forEach((k) => {
+      root.querySelector(`[data-ratec="${k}"]`).textContent = one(counts[k]);
+      root.querySelector(`[data-rateb="${k}"]`).style.width = (r.leads ? Math.max(2, counts[k] / r.leads * 100) : 2) + '%';
+    });
+    root.querySelector('#calc-ct').textContent = one(r.ct);
+    root.querySelector('#calc-fat').textContent = brl(r.fat);
+    root.querySelector('#calc-cac').textContent = r.cac ? brl(r.cac) : '—';
+  };
+  root.addEventListener('input', (e) => {
+    const t = e.target, v = Number(t.value);
+    if (!Number.isFinite(v)) return;
+    if (t.dataset.sim) D[t.dataset.sim] = Math.max(0, v);
+    if (t.dataset.rate) R[t.dataset.rate] = Math.min(100, Math.max(0, v));
+    render();
+  });
+  render();
+})();
+
+// ===== Tamanho: cada slide ocupa mais a tela, sem passar da altura =====
+(function () {
+  const fit = () => {
+    const W = window.innerWidth;
+    const maxZ = Math.min(1.6, Math.max(1, W / 1180));
+    document.querySelectorAll('.slide-inner').forEach((el) => {
+      const sl = el.closest('.slide');
+      if (!sl || !sl.offsetParent && getComputedStyle(sl).display === 'none') return;
+      el.style.zoom = 1;
+      const H = sl.clientHeight, h = el.scrollHeight;
+      if (!H || !h) return;
+      let z = Math.max(1, Math.min(maxZ, (H * 0.86) / h));
+      el.style.zoom = z.toFixed(3);
+      // não deixa nada passar da largura da tela (números grandes não quebram linha)
+      const tooWide = () => { const r = el.getBoundingClientRect(); return el.scrollWidth > el.clientWidth + 1 || r.right > W - 64 || r.left < 0; };
+      while (z > 1 && tooWide()) { z = Math.max(1, z - 0.03); el.style.zoom = z.toFixed(3); }
+    });
+  };
+  let t;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+  window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
 })();
 </script>
 </body>
