@@ -4955,6 +4955,7 @@ body::after {
 
 /* sem número de slide na tela */
 .slide-counter { display: none !important; }
+.calc-k-sub { display: block; font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: none; color: var(--text-muted); opacity: .8; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -6687,7 +6688,7 @@ body::after {
       <h2 class="section-title">A conta <em>do seu escritório</em></h2>
       <div class="calc-grid" id="calc">
         <div class="calc-card calc-inputs">
-          <div class="calc-in"><span class="calc-k">Ticket médio</span><label class="calc-num"><small>R$</small><input type="number" data-sim="ticket" min="1000" step="500"></label><input type="range" class="calc-rng" data-sim="ticket" min="1000" max="50000" step="500"></div>
+          <div class="calc-in"><span class="calc-k">Honorário médio recebido <small class="calc-k-sub">por contrato</small></span><label class="calc-num"><small>R$</small><input type="number" data-sim="ticket" min="1000" step="500"></label><input type="range" class="calc-rng" data-sim="ticket" min="1000" max="50000" step="500"></div>
           <div class="calc-in"><span class="calc-k">Anúncios por mês</span><label class="calc-num"><small>R$</small><input type="number" data-sim="verba" min="300" step="100"></label><input type="range" class="calc-rng" data-sim="verba" min="300" max="10000" step="100"></div>
           <div class="calc-in"><span class="calc-k">Custo por lead</span><label class="calc-num"><small>R$</small><input type="number" data-sim="cpl" min="3" step="1"></label><input type="range" class="calc-rng" data-sim="cpl" min="3" max="150" step="1"></div>
         </div>
