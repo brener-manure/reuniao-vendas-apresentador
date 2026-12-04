@@ -5209,6 +5209,36 @@ body::after {
 .dl-col.shown .dl-items li:nth-child(4) { animation-delay: .24s; } .dl-col.shown .dl-items li:nth-child(5) { animation-delay: .32s; }
 @keyframes dl-li { from { opacity: 0; transform: translateX(-10px); } }
 @media (max-width: 1100px) { .dl-grid { grid-template-columns: 1fr; } }
+
+/* ===== O investimento (6 e 12 meses) e a condição desta reunião: mesmo padrão da apresentação atual ===== */
+.pr-layout { max-width: 1240px; }
+.pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 10px; }
+.pr-card { position: relative; border-radius: 26px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); padding: 40px 48px; display: flex; flex-direction: column; justify-content: center; }
+.pr-card.best { border-color: rgba(238,204,17,0.6); background: linear-gradient(160deg, rgba(238,204,17,0.12), rgba(238,204,17,0.02)); box-shadow: 0 0 60px -10px rgba(238,204,17,0.35); }
+.pr-name { font-size: 16px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
+.pr-card.best .pr-name { color: var(--accent); }
+.pr-price { display: flex; align-items: baseline; gap: 16px; margin-top: 22px; white-space: nowrap; }
+.pr-x { font-family: var(--font-display); font-size: 52px; color: #8a8a8a; line-height: 1; }
+.pr-v { font-family: var(--font-display); font-size: 116px; line-height: .95; color: var(--white); }
+.pr-card.best .pr-v { color: var(--accent); }
+.pr-cash { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 26px; color: var(--text-muted); }
+.pr-cash b { color: var(--white); font-weight: 600; }
+.pr-slide .pr-card { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.pr-slide .pr-card.shown { opacity: 1; transform: none; }
+.deal-slide::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 55% at 50% 62%, rgba(238,204,17,0.2), transparent 70%), radial-gradient(ellipse 40% 30% at 85% 10%, rgba(238,204,17,0.1), transparent 70%); }
+.deal-badge { display: inline-flex; align-items: center; gap: 12px; padding: 9px 20px; border-radius: 99px; background: var(--accent); color: #0a0a0b; font-size: 14px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 22px; }
+.deal-dot { width: 10px; height: 10px; border-radius: 50%; background: #0a0a0b; animation: deal-pulse 1.4s ease-in-out infinite; }
+@keyframes deal-pulse { 50% { transform: scale(1.6); opacity: .4; } }
+.deal-slide .pr-card { border: 2px solid rgba(238,204,17,0.7); background: linear-gradient(145deg, rgba(39,39,42,0.9), rgba(9,9,11,0.95)); box-shadow: 0 0 60px -10px rgba(238,204,17,0.35); }
+.deal-slide .pr-card .pr-name { color: var(--accent); }
+.deal-slide .pr-card.best { border-color: #FFE36B; background: linear-gradient(145deg, #FFE36B, var(--accent)); box-shadow: 0 0 90px -5px rgba(238,204,17,0.6); }
+.deal-slide .pr-card.best .pr-name { color: rgba(10,10,11,0.7); }
+.deal-slide .pr-card.best .pr-x { color: rgba(10,10,11,0.55); }
+.deal-slide .pr-card.best .pr-v { color: #0a0a0b; }
+.deal-slide .pr-card.best .pr-cash { border-color: rgba(10,10,11,0.2); color: rgba(10,10,11,0.75); }
+.deal-slide .pr-card.best .pr-cash b { color: #0a0a0b; }
+.deal-slide .pr-card .pr-cash { border-color: rgba(238,204,17,0.25); }
+@media (prefers-reduced-motion: reduce) { .deal-dot { animation: none; } }
 </style>
 </head>
 <body>
@@ -6993,33 +7023,20 @@ body::after {
     </div>
   </section>
 
-  <section class="slide plan-slide" id="slide-24" data-label="Pitch do plano">
+  <section class="slide pr-slide" id="slide-24" data-label="O investimento">
     <div class="glow glow-orange top-right"></div>
-    <div class="slide-inner plan-content">
-      <h2 class="plan-name" id="plan-toggle">Plano <em>Completo</em></h2>
-      <div class="plan-grid">
-        <div class="plan-features" id="plan-features"></div>
-        <div class="plan-pricing">
-          <div class="pricing-card">
-            <div class="pricing-header" id="price-a-head">6 meses</div>
-            <div class="pricing-body">
-              <span class="pricing-installment" id="price-3m-installment"></span>
-              <span class="pricing-sub">cartão</span>
-              <span class="pricing-cash" id="price-3m-cash"></span>
-              <span class="pricing-sub">à vista</span>
-            </div>
-          </div>
-          <div class="pricing-card">
-            <div class="pricing-header" id="price-b-head">12 meses</div>
-            <div class="pricing-body">
-              <span class="pricing-installment" id="price-6m-installment"></span>
-              <span class="pricing-sub">cartão</span>
-              <span class="pricing-cash" id="price-6m-cash"></span>
-              <span class="pricing-sub">à vista</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="slide-inner pr-layout">
+      <p class="eyebrow">A proposta</p>
+      <h2 class="section-title">O <em>investimento</em></h2>
+      <div class="pr-grid" id="plans"></div>
+    </div>
+  </section>
+
+  <section class="slide deal-slide" id="slide-36" data-label="Condição na reunião">
+    <div class="slide-inner pr-layout">
+      <span class="deal-badge"><span class="deal-dot"></span>Condição exclusiva desta reunião</span>
+      <h2 class="section-title">Oferta <em>protagonista</em></h2>
+      <div class="pr-grid" id="deal"></div>
     </div>
   </section>
 
@@ -9071,6 +9088,50 @@ window.calcSeries = (r) => {
     const fwd = ['ArrowRight', 'ArrowDown', 'Enter', 'PageDown'].includes(e.key);
     const back = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key);
     if (fwd && shown < cols.length) { shown++; apply(); e.preventDefault(); e.stopPropagation(); }
+    else if (back && shown > 0) { shown--; apply(); e.preventDefault(); e.stopPropagation(); }
+  }, true);
+})();
+
+// ===== O investimento (6 e 12 meses) e a condição desta reunião — mesma tabela da apresentação atual =====
+// Teclas 1, 2 e 3 trocam a faixa de preço (como na apresentação atual). No investimento, cada clique, → ↓ ou Enter mostra um plano.
+(function () {
+  const plans = document.getElementById('plans'), deal = document.getElementById('deal');
+  if (!plans || !deal) return;
+  const TIERS = {
+    1: { semestral: { x: 6, parcela: 2900, avista: 15650 }, anual: { x: 12, parcela: 2750, avista: 29700 }, cond: { semestral: { parcela: 2610, avista: 14100 }, anual: { parcela: 2480, avista: 26800 } } },
+    2: { semestral: { x: 6, parcela: 2250, avista: 12150 }, anual: { x: 12, parcela: 2140, avista: 23100 }, cond: { semestral: { parcela: 2030, avista: 10950 }, anual: { parcela: 1930, avista: 20850 } } },
+    3: { semestral: { x: 6, parcela: 1770, avista: 9550 }, anual: { x: 12, parcela: 1680, avista: 18150 }, cond: { semestral: { parcela: 1590, avista: 8600 }, anual: { parcela: 1510, avista: 16300 } } },
+  };
+  const num = (n) => Math.round(n).toLocaleString('pt-BR');
+  let tier = 1;
+  try { const t = Number(localStorage.getItem('manure-nova-tier')); if (TIERS[t]) tier = t; } catch (e) {}
+  const card = (p, name, best) => `<div class="pr-card${best ? ' best' : ''}">
+      <span class="pr-name">${name}</span>
+      <div class="pr-price"><span class="pr-x">${p.x}×</span><span class="pr-v">${num(p.parcela)}</span></div>
+      <div class="pr-cash">ou <b>${num(p.avista)}</b> à vista</div>
+    </div>`;
+  const slide = plans.closest('.slide');
+  let shown = 0, onSlide = false;
+  const apply = () => Array.from(plans.children).forEach((c, i) => c.classList.toggle('shown', i < shown));
+  const render = () => {
+    const t = TIERS[tier];
+    plans.innerHTML = card(t.semestral, '6 meses', false) + card(t.anual, '12 meses', true);
+    deal.innerHTML = card({ x: 6, ...t.cond.semestral }, '6 meses', false) + card({ x: 12, ...t.cond.anual }, '12 meses', true);
+    apply();
+  };
+  render();
+  slide.addEventListener('click', () => { if (shown < 2) { shown++; apply(); } });
+  new IntersectionObserver(([e]) => { onSlide = e.isIntersecting; if (!onSlide) { shown = 0; apply(); } },
+    { root: document.getElementById('track'), threshold: 0.5 }).observe(slide);
+  document.addEventListener('keydown', (e) => {
+    if (e.target && e.target.tagName === 'INPUT') return;
+    const modal = document.getElementById('calc-modal');
+    if (modal && modal.classList.contains('open')) return;
+    if (TIERS[e.key]) { tier = Number(e.key); try { localStorage.setItem('manure-nova-tier', tier); } catch (err) {} render(); return; }
+    if (!onSlide) return;
+    const fwd = ['ArrowRight', 'ArrowDown', 'Enter', 'PageDown'].includes(e.key);
+    const back = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key);
+    if (fwd && shown < 2) { shown++; apply(); e.preventDefault(); e.stopPropagation(); }
     else if (back && shown > 0) { shown--; apply(); e.preventDefault(); e.stopPropagation(); }
   }, true);
 })();
