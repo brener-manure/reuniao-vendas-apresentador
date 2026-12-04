@@ -5261,6 +5261,7 @@ body::after {
 .fx-wk-ev span { font-size: 9.5px; color: rgba(255,255,255,0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fx-wk-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 11.5px; color: var(--text-muted); }
 @media (prefers-reduced-motion: reduce) { .fx-wk-ev { opacity: 1; transform: none; } }
+.pr-v { font-size: 104px; }
 </style>
 </head>
 <body>
@@ -9061,10 +9062,11 @@ window.calcSeries = (r) => {
   const num = (n) => Math.round(n).toLocaleString('pt-BR');
   let tier = 1;
   try { const t = Number(localStorage.getItem('manure-nova-tier')); if (TIERS[t]) tier = t; } catch (e) {}
+  // Valor total do período (parcela × meses), sem mostrar parcelamento.
   const card = (p, name, best) => `<div class="pr-card${best ? ' best' : ''}">
       <span class="pr-name">${name}</span>
-      <div class="pr-price"><span class="pr-x">${p.x}×</span><span class="pr-v">${num(p.parcela)}</span></div>
-      <div class="pr-cash">ou <b>${num(p.avista)}</b> à vista</div>
+      <div class="pr-price"><span class="pr-x">R$</span><span class="pr-v">${num(p.parcela * p.x)}</span></div>
+      <div class="pr-cash">valor total de <b>${p.x} meses</b> de assessoria</div>
     </div>`;
   const slide = plans.closest('.slide');
   let shown = 0, onSlide = false;
