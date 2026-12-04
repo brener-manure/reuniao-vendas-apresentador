@@ -4602,6 +4602,43 @@ body::after {
 #slide-26 .fx-msg.fx-in { background: #202c33 !important; color: #e9edef !important; }
 #slide-26 .fx-msg.fx-out { background: #005c4b !important; color: #e9edef !important; }
 #slide-26 .fx-msg.fx-out small { color: rgba(233,237,239,0.6) !important; }
+
+/* Prints de grupo de WhatsApp (exemplo, trocar pelos reais) */
+.case-carousel-item.case-wa { border-color: rgba(255,255,255,0.10); background: #0b141a; }
+.wap {
+  container-type: inline-size;
+  position: relative; width: 100%; aspect-ratio: 9 / 16; display: flex; flex-direction: column;
+  background: #0b141a; color: #e9edef; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; text-align: left;
+}
+.wap-flag {
+  position: absolute; top: 18cqw; right: 3cqw; z-index: 3;
+  background: #EECC11; color: #111; font-size: 3.4cqw; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: .8cqw 2.4cqw; border-radius: 99px;
+}
+.wap-head { display: flex; align-items: center; gap: 2.6cqw; padding: 5cqw 3.5cqw 3.5cqw; background: #202c33; }
+.wap-back { font-size: 8cqw; line-height: 1; color: #aebac1; }
+.wap-av { flex: none; width: 10cqw; height: 10cqw; border-radius: 50%; display: grid; place-items: center; font-size: 3.6cqw; font-weight: 700; color: #fff; }
+.wap-title { display: flex; flex-direction: column; min-width: 0; }
+.wap-title b { font-size: 4.3cqw; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wap-title small { font-size: 3.2cqw; color: #8696a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wap-body {
+  flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2cqw; padding: 4cqw 3.5cqw;
+  background: #0b141a radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1.2px) 0 0 / 5cqw 5cqw;
+  overflow: hidden;
+}
+.wap-day { align-self: center; background: #182229; color: #8696a0; font-size: 3.2cqw; padding: 1.2cqw 3cqw; border-radius: 1.8cqw; margin-bottom: 1.5cqw; }
+.wap-msg { max-width: 84%; padding: 1.8cqw 2.6cqw 1.4cqw; border-radius: 2.4cqw; font-size: 4cqw; line-height: 1.32; display: flex; flex-direction: column; box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.wap-msg.in { align-self: flex-start; background: #202c33; border-top-left-radius: 0; }
+.wap-msg.out { align-self: flex-end; background: #005c4b; border-top-right-radius: 0; }
+.wap-name { font-size: 3.5cqw; font-weight: 600; margin-bottom: .4cqw; }
+.wap-meta { align-self: flex-end; font-size: 2.9cqw; color: rgba(233,237,239,0.6); margin-top: .4cqw; }
+.wap-ticks { font-style: normal; color: #53bdeb; letter-spacing: -.3em; margin-left: .6cqw; }
+.wap-input { display: flex; align-items: center; gap: 2.4cqw; padding: 2.6cqw 3.5cqw 4cqw; background: #0b141a; }
+.wap-input span { flex: 1; background: #202c33; color: #8696a0; font-size: 3.8cqw; padding: 2.4cqw 4cqw; border-radius: 99px; }
+.wap-input i { width: 9cqw; height: 9cqw; border-radius: 50%; background: #00a884; }
+.case-lightbox-wa { display: none; width: min(440px, calc(84vh * 9 / 16), 80vw); border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 40px 100px rgba(0,0,0,0.7); animation: case-lightbox-in 0.25s ease; }
+.case-lightbox.is-wa .case-lightbox-wa { display: block; }
+.case-lightbox.is-wa .case-lightbox-figure img { display: none; }
 </style>
 </head>
 <body>
@@ -5974,17 +6011,121 @@ body::after {
           <div class="case-carousel-item" data-caption="Depoimento: operação Manure rodando no escritório">
             <img src="../img/dep-esriel.jpg" alt="Case Esriel Dias Advogados">
           </div>
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Previdenciário" data-caption="15 contratos fechados no mês">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-back">‹</span>
+                <span class="wap-av" style="background:#2a6f4f">RA</span>
+                <span class="wap-title"><b>Manure · Rocha Advocacia</b><small>Equipe Manure, Dr. Felipe, Dra. Camila</small></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+              <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb">Dr. Felipe</b><span class="wap-text">Pessoal, fechamos o mês aqui com 15 contratos assinados 🙌</span><span class="wap-meta">18:42</span></div>
+              <div class="wap-msg in"><b class="wap-name" style="color:#f59e8b">Dra. Camila</b><span class="wap-text">E a agenda de consultas da semana que vem já tá cheia</span><span class="wap-meta">18:44</span></div>
+              <div class="wap-msg out"><span class="wap-text">Que demais! Bora escalar o investimento 🚀</span><span class="wap-meta">18:47 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
+          </div>
           <div class="case-carousel-item" data-caption="38 contratos em um mês com R$ 2.280 em anúncios">
             <img src="../img/dep-pinheiro.jpg" alt="Case Pinheiro & Pinheiro">
+          </div>
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Trabalhista" data-caption="5 contratos fechados em um dia">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-back">‹</span>
+                <span class="wap-av" style="background:#7b4bb3">LT</span>
+                <span class="wap-title"><b>Manure · Lima & Torres</b><small>Equipe Manure, Dr. Rafael, Recepção</small></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+              <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0">Dr. Rafael</b><span class="wap-text">Hoje foi bom demais</span><span class="wap-meta">10:12</span></div>
+              <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0">Dr. Rafael</b><span class="wap-text">Fechei 5 contratos só hoje 🔥</span><span class="wap-meta">10:12</span></div>
+              <div class="wap-msg in"><b class="wap-name" style="color:#e5b567">Recepção</b><span class="wap-text">E tem mais 3 consultas marcadas pra amanhã</span><span class="wap-meta">10:15</span></div>
+              <div class="wap-msg out"><span class="wap-text">Parabéns, time! 👏👏</span><span class="wap-meta">10:20 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
           </div>
           <div class="case-carousel-item" data-caption="De R$ 6 mil para R$ 18 mil de faturamento no 1º mês">
             <img src="../img/dep-janina.jpg" alt="Case Janina Valente">
           </div>
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Bancário" data-caption="2 contratos já na primeira semana">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-back">‹</span>
+                <span class="wap-av" style="background:#b0542f">AA</span>
+                <span class="wap-title"><b>Manure · Andrade Advogados</b><small>Equipe Manure, Dra. Juliana</small></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+              <div class="wap-msg out"><span class="wap-text">Campanha no ar desde segunda ✅</span><span class="wap-meta">09:03 <i class="wap-ticks">✓✓</i></span></div>
+              <div class="wap-msg in"><b class="wap-name" style="color:#f0a3d0">Dra. Juliana</b><span class="wap-text">Gente, primeira semana e já fechei 2 contratos!</span><span class="wap-meta">17:31</span></div>
+              <div class="wap-msg in"><b class="wap-name" style="color:#f0a3d0">Dra. Juliana</b><span class="wap-text">Não esperava tão rápido 😅</span><span class="wap-meta">17:31</span></div>
+              <div class="wap-msg out"><span class="wap-text">É só o começo! 💛</span><span class="wap-meta">17:40 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
+          </div>
           <div class="case-carousel-item" data-caption="2 holdings de R$ 45 mil fechadas no mês">
             <img src="../img/dep-guilherme.jpg" alt="Case Guilherme Nunes">
           </div>
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Previdenciário" data-caption="75 contratos no mês e 12 em análise">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-back">‹</span>
+                <span class="wap-av" style="background:#1f5f8b">CM</span>
+                <span class="wap-title"><b>Manure · Costa Martins Adv.</b><small>Equipe Manure, Dr. Bruno, Dra. Paula</small></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+              <div class="wap-msg in"><b class="wap-name" style="color:#9bd36b">Dr. Bruno</b><span class="wap-text">Fechamento do mês: 75 contratos assinados ✅<br>E ainda temos mais 12 contratos em análise</span><span class="wap-meta">19:05</span></div>
+              <div class="wap-msg in"><b class="wap-name" style="color:#ff9f7a">Dra. Paula</b><span class="wap-text">Melhor mês da história do escritório 🏆</span><span class="wap-meta">19:07</span></div>
+              <div class="wap-msg out"><span class="wap-text">Que resultado! Orgulho desse time 🔥</span><span class="wap-meta">19:10 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
+          </div>
           <div class="case-carousel-item" data-caption="Perfil que o lead visita antes de chamar no WhatsApp">
             <img src="../img/feed-pinheiro.jpg" alt="Case Pinheiro & Pinheiro">
+          </div>
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Empresarial" data-caption="Primeiro contrato da área empresarial">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-back">‹</span>
+                <span class="wap-av" style="background:#8a6d1d">FA</span>
+                <span class="wap-title"><b>Manure · Ferraz Advocacia</b><small>Equipe Manure, Dr. Gustavo</small></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+              <div class="wap-msg in"><b class="wap-name" style="color:#6ec6ff">Dr. Gustavo</b><span class="wap-text">Fechamos nosso primeiro contrato da área empresarial! 🎉</span><span class="wap-meta">15:22</span></div>
+              <div class="wap-msg in"><b class="wap-name" style="color:#6ec6ff">Dr. Gustavo</b><span class="wap-text">Lead veio direto do anúncio novo</span><span class="wap-meta">15:23</span></div>
+              <div class="wap-msg out"><span class="wap-text">Isso! Abrindo uma frente nova 👏</span><span class="wap-meta">15:30 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
+          </div>
+          <div class="case-carousel-item case-wa" data-client="Exemplo · Tributário" data-caption="Primeira consultoria tributária fechada">
+            <div class="wap">
+              <span class="wap-flag">Exemplo</span>
+              <div class="wap-head">
+                <span class="wap-back">‹</span>
+                <span class="wap-av" style="background:#3d7a6e">NP</span>
+                <span class="wap-title"><b>Manure · Nogueira & Prado</b><small>Equipe Manure, Dra. Renata, Dr. Caio</small></span>
+              </div>
+              <div class="wap-body">
+                <span class="wap-day">Hoje</span>
+              <div class="wap-msg in"><b class="wap-name" style="color:#c9a0ff">Dra. Renata</b><span class="wap-text">Primeira consultoria tributária fechada 💼</span><span class="wap-meta">11:48</span></div>
+              <div class="wap-msg in"><b class="wap-name" style="color:#ffd166">Dr. Caio</b><span class="wap-text">E o cliente já quer fechar a holding da família também</span><span class="wap-meta">11:52</span></div>
+              <div class="wap-msg out"><span class="wap-text">Ticket alto chegando! 🚀</span><span class="wap-meta">11:55 <i class="wap-ticks">✓✓</i></span></div>
+              </div>
+              <div class="wap-input"><span>Mensagem</span><i></i></div>
+            </div>
           </div>
         </div>
         <button class="case-carousel-nav case-carousel-next" id="case-carousel-next" aria-label="Próximo case">
@@ -6150,6 +6291,7 @@ body::after {
   <button type="button" class="case-lightbox-nav case-lightbox-prev" aria-label="Print anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
   <figure class="case-lightbox-figure">
     <img alt="">
+    <div class="case-lightbox-wa"></div>
     <figcaption><span class="case-lightbox-client"></span><span class="case-lightbox-caption"></span></figcaption>
   </figure>
   <button type="button" class="case-lightbox-nav case-lightbox-next" aria-label="Próximo print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
@@ -7003,7 +7145,9 @@ if (caseCarouselTrack) {
     caseDots.forEach((d, i) => d.classList.toggle('active', i === caseActive));
     if (caseCaptionEl) caseCaptionEl.textContent = caseItems[caseActive].dataset.caption || '';
     const caseClientEl = document.getElementById('case-carousel-client');
-    if (caseClientEl) caseClientEl.textContent = (caseItems[caseActive].querySelector('img').alt || '').replace(/^Case\s+/, '');
+    const activeItem = caseItems[caseActive];
+    const activeImg = activeItem.querySelector('img');
+    if (caseClientEl) caseClientEl.textContent = activeItem.dataset.client || ((activeImg && activeImg.alt) || '').replace(/^Case\s+/, '');
   }
 
   caseItems.forEach((item, i) => item.addEventListener('click', () => setCaseActive(i)));
@@ -7668,9 +7812,12 @@ if (caseLightbox && caseCarouselTrack) {
   const show = (i) => {
     index = (i + items.length) % items.length;
     const source = items[index].querySelector('img');
-    img.src = source.getAttribute('src');
-    img.alt = source.alt;
-    clientEl.textContent = source.alt.replace(/^Case\s+/, '');
+    const wa = items[index].querySelector('.wap');
+    const waBox = caseLightbox.querySelector('.case-lightbox-wa');
+    caseLightbox.classList.toggle('is-wa', !!wa);
+    waBox.innerHTML = wa ? wa.outerHTML : '';
+    if (source) { img.src = source.getAttribute('src'); img.alt = source.alt; }
+    clientEl.textContent = items[index].dataset.client || (source ? source.alt.replace(/^Case\s+/, '') : '');
     captionEl.textContent = items[index].dataset.caption || '';
   };
   const open = (i) => { show(i); caseLightbox.classList.add('open'); caseLightbox.setAttribute('aria-hidden', 'false'); };
