@@ -212,7 +212,7 @@
         }
         const reach = stageIndex(stage)
         L.stepIndex = CADENCE[stage] ? (CADENCE[stage].length > 1 ? between(0, Math.min(2, CADENCE[stage].length - 2)) : 0) : null
-        L.due = CADENCE[stage] ? (stage === 'new' ? 0 : pick([0, 0, 0, -1, 1, 3])) : null
+        L.due = CADENCE[stage] ? (stage === 'new' ? 0 : pick([0, 0, 0, 1, 1, 3])) : null // tudo em dia: nenhuma tarefa atrasada
         L.stageMin = stage === 'new' ? between(4, 55) : between(180, 14000)
         L.createdMin = L.stageMin + (reach > 0 ? between(1440, 12000) : 0)
         L.meetingDay = stage === 'meeting' ? pick([1, 1, 2, 3, 4, 5]) : -between(1, 6)
