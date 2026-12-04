@@ -2125,6 +2125,8 @@ window.calcSeries = (r) => {
     1: { semestral: { x: 6, parcela: 2900, avista: 15650, total: 16500 }, anual: { x: 12, parcela: 2750, avista: 29700, total: 27600 }, cond: { semestral: { parcela: 2610, avista: 14100 }, anual: { parcela: 2480, avista: 26800 } } },
     2: { semestral: { x: 6, parcela: 2250, avista: 12150 }, anual: { x: 12, parcela: 2140, avista: 23100 }, cond: { semestral: { parcela: 2030, avista: 10950 }, anual: { parcela: 1930, avista: 20850 } } },
     3: { semestral: { x: 6, parcela: 1770, avista: 9550 }, anual: { x: 12, parcela: 1680, avista: 18150 }, cond: { semestral: { parcela: 1590, avista: 8600 }, anual: { parcela: 1510, avista: 16300 } } },
+    // Faixa 4: só o semestral (sem opção de 12 meses).
+    4: { semestral: { x: 6, total: 9000 } },
   };
   const num = (n) => Math.round(n).toLocaleString('pt-BR');
   let tier = 1;
@@ -2140,15 +2142,17 @@ window.calcSeries = (r) => {
   const apply = () => Array.from(plans.children).forEach((c, i) => c.classList.toggle('shown', i < shown));
   const render = () => {
     const t = TIERS[tier];
-    plans.innerHTML = card(t.semestral, '6 meses', false) + card(t.anual, '12 meses', true);
+    plans.innerHTML = card(t.semestral, '6 meses', !t.anual) + (t.anual ? card(t.anual, '12 meses', true) : '');
+    plans.classList.toggle('single', !t.anual);
     // Condição desta reunião: 10% abaixo do investimento normal.
     const total = (p) => p.total || p.parcela * p.x;
     const off = (p) => ({ x: p.x, total: Math.round(total(p) * 0.9), note: `<b>10% de desconto</b> · de ${num(total(p))} por` });
-    deal.innerHTML = card(off(t.semestral), '6 meses', false) + card(off(t.anual), '12 meses', true);
+    deal.innerHTML = card(off(t.semestral), '6 meses', !t.anual) + (t.anual ? card(off(t.anual), '12 meses', true) : '');
+    deal.classList.toggle('single', !t.anual);
     apply();
   };
   render();
-  slide.addEventListener('click', () => { if (shown < 2) { shown++; apply(); } });
+  slide.addEventListener('click', () => { if (shown < plans.children.length) { shown++; apply(); } });
   new IntersectionObserver(([e]) => { onSlide = e.isIntersecting; if (!onSlide) { shown = 0; apply(); } },
     { root: document.getElementById('track'), threshold: 0.5 }).observe(slide);
   document.addEventListener('keydown', (e) => {
@@ -2159,7 +2163,7 @@ window.calcSeries = (r) => {
     if (!onSlide) return;
     const fwd = ['ArrowRight', 'ArrowDown', 'Enter', 'PageDown'].includes(e.key);
     const back = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key);
-    if (fwd && shown < 2) { shown++; apply(); e.preventDefault(); e.stopPropagation(); }
+    if (fwd && shown < plans.children.length) { shown++; apply(); e.preventDefault(); e.stopPropagation(); }
     else if (back && shown > 0) { shown--; apply(); e.preventDefault(); e.stopPropagation(); }
   }, true);
 })();
