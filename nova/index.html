@@ -5163,16 +5163,16 @@ body::after {
 .wap-av img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
 .wap.ios .wap-av:has(img) { padding: 0; overflow: hidden; background: #000 !important; }
 
-/* ===== A conta do seu escritório aparecendo por etapas (só no slide; na janela do logo aparece tudo) ===== */
-#slide-29 .calc-row[data-k], #slide-29 .calc-out { transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
-#slide-29.cst0 .calc-row[data-k="agend"], #slide-29.cst0 .calc-row[data-k="pres"], #slide-29.cst0 .calc-row[data-k="fech"],
-#slide-29.cst1 .calc-row[data-k="pres"], #slide-29.cst1 .calc-row[data-k="fech"],
-#slide-29.cst2 .calc-row[data-k="fech"],
-#slide-29.cst0 .calc-out, #slide-29.cst1 .calc-out, #slide-29.cst2 .calc-out { opacity: 0; transform: translateY(14px); pointer-events: none; }
-#slide-29.cst3 .calc-out .calc-card { animation: calc-out-in .6s cubic-bezier(.2,.85,.2,1) both; }
-#slide-29.cst3 .calc-out .calc-card:nth-child(2) { animation-delay: .15s; }
-#slide-29.cst3 .calc-out .calc-card:nth-child(3) { animation-delay: .3s; }
-#slide-29.cst3 .calc-hero { box-shadow: 0 0 0 1px rgba(238,204,17,0.5), 0 0 70px -8px rgba(238,204,17,0.55); }
+/* ===== A conta do seu escritório aparecendo por etapas (no slide e na janela do logo) ===== */
+#calc .calc-row[data-k], #calc .calc-out { transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
+#calc.cst0 .calc-row[data-k="agend"], #calc.cst0 .calc-row[data-k="pres"], #calc.cst0 .calc-row[data-k="fech"],
+#calc.cst1 .calc-row[data-k="pres"], #calc.cst1 .calc-row[data-k="fech"],
+#calc.cst2 .calc-row[data-k="fech"],
+#calc.cst0 .calc-out, #calc.cst1 .calc-out, #calc.cst2 .calc-out { opacity: 0; transform: translateY(14px); pointer-events: none; }
+#calc.cst3 .calc-out .calc-card { animation: calc-out-in .6s cubic-bezier(.2,.85,.2,1) both; }
+#calc.cst3 .calc-out .calc-card:nth-child(2) { animation-delay: .15s; }
+#calc.cst3 .calc-out .calc-card:nth-child(3) { animation-delay: .3s; }
+#calc.cst3 .calc-hero { box-shadow: 0 0 0 1px rgba(238,204,17,0.5), 0 0 70px -8px rgba(238,204,17,0.55); }
 @keyframes calc-out-in { from { opacity: 0; transform: translateX(24px); } }
 </style>
 </head>
@@ -8858,6 +8858,7 @@ if (caseLightbox && caseCarouselTrack) {
   const open = () => {
     keep = track.scrollTop;
     slot.appendChild(calc);
+    if (window.calcSteps) window.calcSteps.reset();
     track.style.overflowY = 'hidden';
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -8868,6 +8869,7 @@ if (caseLightbox && caseCarouselTrack) {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     home.insertBefore(calc, homeNext);
+    if (window.calcSteps) window.calcSteps.reset();
     track.style.overflowY = '';
     track.scrollTop = keep;
     btn.focus({ preventScroll: true });
@@ -8992,20 +8994,36 @@ window.calcSeries = (r) => {
     { root: document.getElementById('track'), threshold: 0.5 }).observe(slide);
 })();
 
-// ===== A conta do seu escritório: cada clique na tela mostra a próxima etapa =====
+// ===== A conta do seu escritório: clique, seta → / ↓ ou Enter mostram a próxima etapa =====
 // 0: dados + leads · 1: agendam · 2: comparecem · 3: fecham + contratos, faturamento e custo por contrato
+// Vale no slide e na calculadora aberta pelo logo. Depois da última etapa, a seta volta a passar o slide.
 (function () {
+  const calc = document.getElementById('calc');
   const slide = document.getElementById('slide-29');
-  if (!slide) return;
-  let st = 0;
-  const apply = () => { slide.classList.remove('cst0', 'cst1', 'cst2', 'cst3'); slide.classList.add('cst' + st); };
+  const modal = document.getElementById('calc-modal');
+  if (!calc || !slide) return;
+  let st = 0, onSlide = false;
+  const apply = () => { calc.classList.remove('cst0', 'cst1', 'cst2', 'cst3'); calc.classList.add('cst' + st); };
+  const next = () => { if (st >= 3) return false; st++; apply(); return true; };
+  window.calcSteps = { reset: () => { st = 0; apply(); } };
   apply();
-  slide.addEventListener('click', (e) => {
-    if (e.target.closest('input, label, .calc-inputs, button')) return;
-    if (st < 3) { st++; apply(); }
-  });
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting) { st = 0; apply(); } },
-    { root: document.getElementById('track'), threshold: 0.5 }).observe(slide);
+  const onClick = (e) => { if (!e.target.closest('input, label, .calc-inputs, button')) next(); };
+  slide.addEventListener('click', onClick);
+  if (modal) modal.querySelector('.calc-modal-box').addEventListener('click', onClick);
+  new IntersectionObserver(([e]) => {
+    onSlide = e.isIntersecting;
+    if (!onSlide && !(modal && modal.classList.contains('open'))) { st = 0; apply(); }
+  }, { root: document.getElementById('track'), threshold: 0.5 }).observe(slide);
+  document.addEventListener('keydown', (e) => {
+    const inModal = modal && modal.classList.contains('open');
+    if (!inModal && !onSlide) return;
+    if (!['ArrowRight', 'ArrowDown', 'Enter', 'PageDown'].includes(e.key)) return;
+    const t = e.target;
+    const isInput = t && t.tagName === 'INPUT';
+    if (isInput && e.key !== 'Enter') return;   // setas dentro do campo mudam o número
+    if (t && t.tagName === 'BUTTON' && e.key === 'Enter') return;
+    if (next()) { e.preventDefault(); e.stopPropagation(); if (isInput) t.blur(); }
+  }, true);
 })();
 </script>
 </body>
