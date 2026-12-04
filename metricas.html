@@ -52,8 +52,10 @@
       </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=semtarefas"></script>
     <script>
+      // Modo sem tarefas (?semtarefas): o CRM aparece só como organização do funil.
+      const SEM_TAREFAS = new URLSearchParams(location.search).has('semtarefas')
       appLayout('metricas')
 
       // Escritório de exemplo (trabalhista, rescisão indireta). Números fictícios, mas coerentes entre si:
@@ -224,7 +226,7 @@
           ['Fechamento', 2.1 * 86400, 4, 1.7 * 86400]
         ]
         const maxVel = Math.max(...velocity.map(v => v[1]))
-        const COLUMNS = ['Leads', '1ª resposta', 'Resposta média', ...(APP_NO_TASKS ? [] : ['Tarefas no prazo', 'Atrasadas']), 'Ligações', 'Movimentações', 'Reuniões', 'Contratos', 'Valor']
+        const COLUMNS = ['Leads', '1ª resposta', 'Resposta média', ...(SEM_TAREFAS ? [] : ['Tarefas no prazo', 'Atrasadas']), 'Ligações', 'Movimentações', 'Reuniões', 'Contratos', 'Valor']
         const meetingDate = d => new Date(Date.now() + d * 864e5)
 
         document.getElementById('page').innerHTML = `
@@ -233,7 +235,7 @@
             <span class="text-sm text-gray-500">Leads que chegaram de ${shortDate(since)} a ${shortDate(until)}</span>
           </div>
 
-          ${APP_NO_TASKS ? '' : `<a class="flex items-center gap-3 p-4 rounded-2xl border transition-colors bg-yellow-50 border-yellow-100 hover:bg-yellow-100 cursor-pointer">
+          ${SEM_TAREFAS ? '' : `<a class="flex items-center gap-3 p-4 rounded-2xl border transition-colors bg-yellow-50 border-yellow-100 hover:bg-yellow-100 cursor-pointer">
             <i class="pi pi-check-square text-xl text-yellow-700"></i>
             <p class="flex-1 text-sm text-gray-800">Você tem <strong>27 para hoje</strong>.</p>
             <span class="text-sm font-semibold text-gray-700">Ver tarefas <i class="pi pi-arrow-right text-xs"></i></span>
@@ -361,7 +363,7 @@
                 ${groups.map(g => hbar(g[0], g[1], maxGroup, `<strong class="text-gray-900">${duration(g[1])}</strong><span class="text-xs text-gray-500"> · 1ª ${duration(g[2])} · ${number(g[3])}</span>`)).join('')}`)}
             </section>
 
-            ${card(`<div><h2 class="text-lg font-bold text-gray-900">Desempenho por pessoa</h2><p class="text-sm text-gray-500">Leads do período por responsável${APP_NO_TASKS ? '' : ', tarefas que venciam no período'} e o que cada um fez</p></div>
+            ${card(`<div><h2 class="text-lg font-bold text-gray-900">Desempenho por pessoa</h2><p class="text-sm text-gray-500">Leads do período por responsável${SEM_TAREFAS ? '' : ', tarefas que venciam no período'} e o que cada um fez</p></div>
               <div class="overflow-x-auto"><table class="w-full text-sm">
                 <thead><tr class="text-left text-xs uppercase text-gray-500 border-b"><th class="py-2 pr-4 font-semibold">Responsável</th>${COLUMNS.map(c => `<th class="py-2 px-3 font-semibold text-right whitespace-nowrap">${c}</th>`).join('')}</tr></thead>
                 <tbody>${team
@@ -371,10 +373,10 @@
                   <td class="py-3 px-3 text-right">${number(r.leads)}<span class="block text-xs text-gray-500">${r.open} em aberto</span></td>
                   <td class="py-3 px-3 text-right whitespace-nowrap">${duration(r.first)}</td>
                   <td class="py-3 px-3 text-right whitespace-nowrap">${duration(r.avg)}<span class="block text-xs text-gray-500">${number(r.count)} respostas</span></td>
-                  ${APP_NO_TASKS ? '' : `<td class="py-3 px-3 text-right whitespace-nowrap"><span class="inline-flex items-center gap-1 font-semibold ${r.tasks >= 0.8 ? 'text-green-700' : 'text-red-600'}"><i class="pi ${r.tasks >= 0.8 ? 'pi-check' : 'pi-arrow-down'} text-[10px]"></i>${percent((r.onTime / r.due) * 100)}</span><span class="block text-xs text-gray-500">${r.onTime} de ${r.due}</span></td>
+                  ${SEM_TAREFAS ? '' : `<td class="py-3 px-3 text-right whitespace-nowrap"><span class="inline-flex items-center gap-1 font-semibold ${r.tasks >= 0.8 ? 'text-green-700' : 'text-red-600'}"><i class="pi ${r.tasks >= 0.8 ? 'pi-check' : 'pi-arrow-down'} text-[10px]"></i>${percent((r.onTime / r.due) * 100)}</span><span class="block text-xs text-gray-500">${r.onTime} de ${r.due}</span></td>
                   <td class="py-3 px-3 text-right ${r.overdue ? 'text-red-600 font-semibold' : 'text-gray-500'}">${r.overdue}</td>`}
                   <td class="py-3 px-3 text-right whitespace-nowrap"><span class="inline-flex items-center gap-1 font-semibold text-green-700"><i class="pi pi-check text-[10px]"></i>${percent((r.answered / r.calls) * 100)}</span><span class="block text-xs text-gray-500">${r.answered} de ${r.calls} atendidas</span></td>
-                  <td class="py-3 px-3 text-right">${number(r.moves)}${APP_NO_TASKS ? '' : `<span class="block text-xs text-gray-500">${r.tasksDone} tarefas feitas</span>`}</td>
+                  <td class="py-3 px-3 text-right">${number(r.moves)}${SEM_TAREFAS ? '' : `<span class="block text-xs text-gray-500">${r.tasksDone} tarefas feitas</span>`}</td>
                   <td class="py-3 px-3 text-right">${number(r.meetings)}<span class="block text-xs text-gray-500">${r.attended} compareceram</span></td>
                   <td class="py-3 px-3 text-right">${number(r.won)}<span class="block text-xs text-gray-500">${percent(r.leads ? (r.won / r.leads) * 100 : 0)} dos leads</span></td>
                   <td class="py-3 px-3 text-right whitespace-nowrap font-semibold text-gray-900">${money(r.revenue, 0)}</td>
