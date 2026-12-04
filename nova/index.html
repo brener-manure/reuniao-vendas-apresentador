@@ -5243,6 +5243,9 @@ body::after {
 /* capa: "A maior assessoria de" em destaque */
 .hero-heading .hero-heading-kicker { font-size: 30px; font-weight: 600; letter-spacing: .1em; color: rgba(255,255,255,0.92); }
 @media (max-width: 1100px) { .hero-heading .hero-heading-kicker { font-size: 22px; } }
+
+/* slide escondido por padrão ("Não é teoria"): Shift mostra/esconde */
+.slide.slide-oculto:not(.mostrar) { display: none; }
 </style>
 </head>
 <body>
@@ -5311,7 +5314,7 @@ body::after {
     <div class="scroll-hint">role para descer</div>
   </section>
 
-  <section class="slide" id="slide-2" data-label="Dados nossos">
+  <section class="slide slide-oculto" id="slide-2" data-label="Dados nossos">
     <div class="glow glow-orange top-right"></div>
     <div class="slide-inner">
       <p class="eyebrow">Vivemos o que vendemos</p>
@@ -9139,6 +9142,17 @@ window.calcSeries = (r) => {
     else if (back && shown > 0) { shown--; apply(); e.preventDefault(); e.stopPropagation(); }
   }, true);
 })();
+
+// ===== "Não é teoria. É o que fazemos todos os dias." fica escondido; Shift mostra/esconde =====
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Shift' || e.repeat) return;
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  const track = document.getElementById('track');
+  const current = Array.from(document.querySelectorAll('#track > .slide')).find((sl) => sl.offsetParent !== null && Math.abs(sl.offsetTop - track.scrollTop) < sl.offsetHeight / 2);
+  document.querySelectorAll('.slide-oculto').forEach((sl) => sl.classList.toggle('mostrar'));
+  if (current) track.scrollTop = current.offsetTop;
+  window.dispatchEvent(new Event('resize'));
+});
 </script>
 </body>
 </html>
