@@ -2122,7 +2122,7 @@ window.calcSeries = (r) => {
   const plans = document.getElementById('plans'), deal = document.getElementById('deal');
   if (!plans || !deal) return;
   const TIERS = {
-    1: { semestral: { x: 6, parcela: 2900, avista: 15650 }, anual: { x: 12, parcela: 2750, avista: 29700 }, cond: { semestral: { parcela: 2610, avista: 14100 }, anual: { parcela: 2480, avista: 26800 } } },
+    1: { semestral: { x: 6, parcela: 2900, avista: 15650 }, anual: { x: 12, parcela: 2750, avista: 29700, total: 27600 }, cond: { semestral: { parcela: 2610, avista: 14100 }, anual: { parcela: 2480, avista: 26800 } } },
     2: { semestral: { x: 6, parcela: 2250, avista: 12150 }, anual: { x: 12, parcela: 2140, avista: 23100 }, cond: { semestral: { parcela: 2030, avista: 10950 }, anual: { parcela: 1930, avista: 20850 } } },
     3: { semestral: { x: 6, parcela: 1770, avista: 9550 }, anual: { x: 12, parcela: 1680, avista: 18150 }, cond: { semestral: { parcela: 1590, avista: 8600 }, anual: { parcela: 1510, avista: 16300 } } },
   };
@@ -2132,7 +2132,7 @@ window.calcSeries = (r) => {
   // Valor total do período (parcela × meses), sem mostrar parcelamento.
   const card = (p, name, best) => `<div class="pr-card${best ? ' best' : ''}">
       <span class="pr-name">${name}</span>
-      <div class="pr-price"><span class="pr-x">R$</span><span class="pr-v">${num(p.parcela * p.x)}</span></div>
+      <div class="pr-price"><span class="pr-x">R$</span><span class="pr-v">${num(p.total || p.parcela * p.x)}</span></div>
       <div class="pr-cash">valor total de <b>${p.x} meses</b> de assessoria</div>
     </div>`;
   const slide = plans.closest('.slide');
