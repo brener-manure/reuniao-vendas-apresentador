@@ -5188,6 +5188,27 @@ body::after {
 /* o clone renderiza a 115% e é reduzido: cabe na janela sem a letra ficar pequena demais */
 .crm-view { flex: 1; position: relative; overflow: hidden; background: #f8fafc; }
 .crm-view iframe { position: absolute; top: 0; left: 0; width: 115%; height: 115%; border: 0; background: #fff; transform: scale(0.8696); transform-origin: 0 0; }
+
+/* ===== O que você recebe: os 3 módulos, um por vez ===== */
+.dl-layout { max-width: 1320px; }
+.dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 8px; cursor: pointer; }
+.dl-col { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); border-radius: 22px; padding: 30px 28px; display: flex; flex-direction: column; opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1), border-color .4s ease, box-shadow .4s ease; }
+.dl-col.shown { opacity: 1; transform: none; }
+.dl-col.cur { border-color: rgba(238,204,17,0.55); background: linear-gradient(160deg, rgba(238,204,17,0.12), rgba(238,204,17,0.02)); box-shadow: 0 24px 70px -20px rgba(238,204,17,0.35); }
+.dl-head { display: flex; align-items: center; gap: 16px; }
+.dl-ic { width: 54px; height: 54px; flex: none; border-radius: 14px; display: grid; place-items: center; color: #111; background: linear-gradient(135deg, var(--accent-light), var(--accent)); box-shadow: 0 0 24px rgba(238,204,17,.35); }
+.dl-ic svg { width: 26px; height: 26px; }
+.dl-p { display: block; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.dl-t { display: block; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.1; text-transform: uppercase; letter-spacing: .01em; color: var(--white); margin-top: 4px; }
+.dl-items { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+.dl-items li { display: flex; align-items: flex-start; gap: 12px; font-size: 18px; line-height: 1.4; color: #e4e4e7; }
+.dl-ck { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--accent); }
+.dl-ck svg { width: 22px; height: 22px; display: block; }
+.dl-col.shown .dl-items li { animation: dl-li .5s cubic-bezier(.2,.85,.2,1) both; }
+.dl-col.shown .dl-items li:nth-child(2) { animation-delay: .08s; } .dl-col.shown .dl-items li:nth-child(3) { animation-delay: .16s; }
+.dl-col.shown .dl-items li:nth-child(4) { animation-delay: .24s; } .dl-col.shown .dl-items li:nth-child(5) { animation-delay: .32s; }
+@keyframes dl-li { from { opacity: 0; transform: translateX(-10px); } }
+@media (max-width: 1100px) { .dl-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -6510,32 +6531,23 @@ body::after {
     </div>
   </section>
 
-  <section class="slide" id="slide-32" data-label="Cenários">
+  <section class="slide dl-slide" id="slide-32" data-label="O que você recebe">
     <div class="glow glow-orange bottom-right"></div>
-    <div class="slide-inner">
-      <p class="eyebrow">Cenários</p>
-      <h2 class="section-title">O que muda pra você, <em>ponto a ponto</em></h2>
-      <div class="cmp-pairs">
-        <div class="cmp-head"><span class="cmp-head-bad">Onde você está</span><span></span><span class="cmp-head-good">Com a Manure</span></div>
-        <div class="cmp-row">
-          <div class="cmp-bad"><span class="cmp-x">✕</span>Depende só de indicação pra fechar contrato</div>
-          <span class="cmp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
-          <div class="cmp-good"><span class="cmp-check">✓</span>Novas oportunidades qualificadas chegando todos os dias</div>
+    <div class="slide-inner dl-layout">
+      <p class="eyebrow">A proposta</p>
+      <h2 class="section-title">O que você <em>recebe</em></h2>
+      <div class="dl-grid" id="delivery">
+        <div class="dl-col" data-step="1">
+          <div class="dl-head"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><div><span class="dl-p">Inteligência de demanda</span><b class="dl-t">Fundação Digital</b></div></div>
+          <ul class="dl-items"><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Posicionamento e oferta do escritório</li><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Landing page de alta conversão</li><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Estratégia para criativos</li><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Roteiros para vídeos</li><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Pós-produção de conteúdo</li></ul>
         </div>
-        <div class="cmp-row">
-          <div class="cmp-bad"><span class="cmp-x">✕</span>Já investiu em anúncio e só teve lead desqualificado</div>
-          <span class="cmp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
-          <div class="cmp-good"><span class="cmp-check">✓</span>Garantia: 60% de leads qualificados em 60 dias, ou 100% do dinheiro de volta</div>
+        <div class="dl-col" data-step="2">
+          <div class="dl-head"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></span><div><span class="dl-p">Previsibilidade matemática</span><b class="dl-t">Máquina de Aquisição</b></div></div>
+          <ul class="dl-items"><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Gestão de tráfego no Google e no Meta</li><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Otimizações de verba e campanha</li><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Relatórios de CAC e CPL</li><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Reuniões periódicas de resultado</li></ul>
         </div>
-        <div class="cmp-row">
-          <div class="cmp-bad"><span class="cmp-x">✕</span>Não tem processo de atendimento: o lead esfria no WhatsApp</div>
-          <span class="cmp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
-          <div class="cmp-good"><span class="cmp-check">✓</span>Ligação em até 5 minutos, script e CRM conduzindo cada lead até o contrato</div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-bad"><span class="cmp-x">✕</span>Não tem constância de faturamento mês a mês</div>
-          <span class="cmp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span>
-          <div class="cmp-good"><span class="cmp-check">✓</span>Saber quantos contratos entram no próximo mês, com números reais de CPL e CAC</div>
+        <div class="dl-col" data-step="3">
+          <div class="dl-head"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></span><div><span class="dl-p">Arsenal comercial</span><b class="dl-t">Arsenal Comercial</b></div></div>
+          <ul class="dl-items"><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Implementação do CRM e do funil</li><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Scripts de abordagem e fechamento</li><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Treinamento prático com advogados e secretária</li><li><span class="dl-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Treinamentos e acompanhamento ao vivo</li></ul>
         </div>
       </div>
     </div>
@@ -9039,6 +9051,28 @@ window.calcSeries = (r) => {
   new IntersectionObserver(([e], obs) => {
     if (e.isIntersecting) { f.src = f.dataset.src; obs.disconnect(); }
   }, { root: document.getElementById('track'), rootMargin: '100% 0px' }).observe(f.closest('.slide'));
+})();
+
+// ===== O que você recebe: um módulo por clique, → ↓ ou Enter (↑ ← voltam) =====
+(function () {
+  const grid = document.getElementById('delivery');
+  if (!grid) return;
+  const slide = grid.closest('.slide');
+  const cols = Array.from(grid.querySelectorAll('.dl-col'));
+  let shown = 0, onSlide = false;
+  const apply = () => cols.forEach((c, i) => { c.classList.toggle('shown', i < shown); c.classList.toggle('cur', i === shown - 1); });
+  slide.addEventListener('click', () => { if (shown < cols.length) { shown++; apply(); } });
+  new IntersectionObserver(([e]) => { onSlide = e.isIntersecting; if (!onSlide) { shown = 0; apply(); } },
+    { root: document.getElementById('track'), threshold: 0.5 }).observe(slide);
+  document.addEventListener('keydown', (e) => {
+    if (!onSlide || (e.target && e.target.tagName === 'INPUT')) return;
+    const modal = document.getElementById('calc-modal');
+    if (modal && modal.classList.contains('open')) return;
+    const fwd = ['ArrowRight', 'ArrowDown', 'Enter', 'PageDown'].includes(e.key);
+    const back = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key);
+    if (fwd && shown < cols.length) { shown++; apply(); e.preventDefault(); e.stopPropagation(); }
+    else if (back && shown > 0) { shown--; apply(); e.preventDefault(); e.stopPropagation(); }
+  }, true);
 })();
 </script>
 </body>
