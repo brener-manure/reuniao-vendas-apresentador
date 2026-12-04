@@ -4648,6 +4648,52 @@ body::after {
 .wap-msg { font-size: 3.6cqw; }
 .wap-msg.rep { line-height: 1.45; }
 .wap-body { gap: 1.6cqw; }
+
+/* formato do grupo Manure + cliente */
+.wap-head { padding: 4cqw 3.5cqw 3.2cqw; gap: 2.8cqw; }
+.wap-back { display: none; }
+.wap-av { background: #101418 !important; border: 1px solid rgba(255,255,255,.12); color: #d9c27a !important; width: 11cqw; height: 11cqw; }
+.wap-av em { font-size: 3.6cqw; font-weight: 800; letter-spacing: .05em; }
+.wap-title { flex: 1; }
+.wap-title b { font-size: 4.4cqw; }
+.wap-title small { font-size: 3cqw; color: #aebac1; }
+.wap-title small .wap-blur, .wap-title b .wap-blur { filter: blur(.9cqw); }
+.wap-icons { flex: none; display: flex; align-items: center; gap: 2.4cqw; color: #aebac1; }
+.wap-cam { width: 5cqw; height: 3.4cqw; border: .45cqw solid #aebac1; border-radius: .8cqw; position: relative; }
+.wap-cam::after { content: ""; position: absolute; right: -2.2cqw; top: .3cqw; border: 1.1cqw solid transparent; border-right-color: #aebac1; border-left: 0; }
+.wap-dots { font-style: normal; font-size: 3cqw; letter-spacing: .1em; margin-left: 1.5cqw; }
+.wap-flag { top: 20cqw; }
+.wap-body { background-color: #0b141a; gap: 1.3cqw; }
+.wap-msg { font-size: 3.4cqw; }
+.wap-msg.in { background: #242626; }
+.wap-msg.cont { margin-top: -.6cqw; border-top-left-radius: 2.4cqw; }
+.wap-name { font-size: 3.3cqw; }
+.wap-name .wap-blur { filter: blur(.8cqw); display: inline-block; }
+.wap-pdfmsg { max-width: 82%; padding: 1.4cqw 1.4cqw 1.2cqw; }
+.wap-pdfmsg .wap-name { padding: 0 1.2cqw; }
+.wap-pdf { border-radius: 2cqw; overflow: hidden; background: #1b1d1d; margin-top: .6cqw; }
+.wap-rep { background: #fff; color: #111; padding: 2.2cqw 2.4cqw 2cqw; display: flex; flex-direction: column; gap: .7cqw; height: 31cqw; overflow: hidden; }
+.wap-rep-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.9cqw; color: #555; }
+.wap-rep-top img { height: 2.8cqw; filter: invert(1) hue-rotate(180deg); }
+.wap-rep-top .wap-blur { filter: blur(.5cqw); }
+.wap-rep-t { font-size: 3.1cqw; font-weight: 700; color: #111; }
+.wap-rep small { font-size: 1.6cqw; color: #888; }
+.wap-rep-pill { background: #e9f9ee; border: 1px solid #bfe9cc; color: #146b35; font-size: 1.9cqw; font-weight: 700; padding: .9cqw 1.4cqw; border-radius: 1cqw; }
+.wap-rep .wap-rep-h { font-size: 1.8cqw; font-weight: 700; color: #222; }
+.wap-rep-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; }
+.wap-rs { border: 1px solid #e3e3e3; border-radius: 1cqw; padding: .8cqw 1cqw; display: flex; flex-direction: column; }
+.wap-rs small { font-size: 1.2cqw !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wap-rs b { font-size: 2.6cqw; }
+.wap-rs i { font-style: normal; font-size: 1.3cqw; color: #146b35; background: #e9f9ee; align-self: flex-end; padding: 0 .6cqw; border-radius: 99px; }
+.wap-pdf-file { display: flex; align-items: center; gap: 2.2cqw; padding: 2cqw 2.2cqw; }
+.wap-pdf-ic { flex: none; width: 6.4cqw; height: 8cqw; border-radius: .8cqw; background: #d93a3a; color: #fff; font-size: 2cqw; font-weight: 800; display: grid; place-items: end center; padding-bottom: 1.2cqw; }
+.wap-pdf-n { display: flex; flex-direction: column; min-width: 0; }
+.wap-pdf-n b { font-size: 3.1cqw; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wap-pdf-n b .wap-blur { filter: blur(.7cqw); }
+.wap-pdf-n small { font-size: 2.7cqw; color: #8696a0; }
+.wap-pdfmsg .wap-meta { padding-right: 1cqw; }
+.wap-rep-logo { display: flex; align-items: center; gap: .8cqw; font-size: 1.7cqw; font-weight: 800; line-height: 1; color: #111; }
+.wap-rep-logo i { font-style: normal; width: 3cqw; height: 3cqw; border-radius: .5cqw; background: #111; color: #EECC11; display: grid; place-items: center; font-size: 2.2cqw; }
 </style>
 </head>
 <body>
@@ -6024,17 +6070,29 @@ body::after {
             <div class="wap">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-back">‹</span>
-                <span class="wap-av"><img src="../img/manure-avatar-grupo.png" alt="" onerror="this.remove()"><em>M</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Rocha Advocacia</span></b><small class="wap-blur">Equipe Manure, Dr. Felipe, Dra. Camila</small></span>
+                <span class="wap-av"><em class="wap-blur">RA</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Rocha Advocacia</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Felipe Rocha</span>, <span class="wap-blur">Camila Rocha</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
               </div>
               <div class="wap-body">
                 <span class="wap-day">Hoje</span>
-              <div class="wap-msg out rep"><span class="wap-text">📊 <b>Relatório do mês</b><br>💰 Investimento: R$ 3.200<br>👥 Leads: 264<br>📉 Custo por lead: R$ 12,12<br>📅 Consultas agendadas: 41</span><span class="wap-meta">18:29 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg out"><span class="wap-text">E aí, pessoal, como foi o fechamento de vocês esse mês?</span><span class="wap-meta">18:30 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb">Dr. Felipe</b><span class="wap-text">Fechamos o mês aqui com 15 contratos assinados 🙌</span><span class="wap-meta">18:42</span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#f59e8b">Dra. Camila</b><span class="wap-text">E a agenda de consultas da semana que vem já tá cheia</span><span class="wap-meta">18:44</span></div>
-              <div class="wap-msg out"><span class="wap-text">Que demais! Bora escalar o investimento 🚀</span><span class="wap-meta">18:47 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde, pessoal!<br>Segue o resumo dos resultados do mês, em PDF.<br><br>Qualquer dúvida, estamos por aqui!</span><span class="wap-meta">18:20</span></div>
+                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#a78bfa">Madu</b>
+                <div class="wap-pdf">
+                  <div class="wap-rep">
+                    <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Rocha Advocacia</span></span></div>
+                    <b class="wap-rep-t">Seus resultados do mês</b><small>De 01/11 a 30/11, comparado com o período anterior.</small>
+                    <span class="wap-rep-pill">+48 conversas em relação ao mês anterior</span>
+                    <small class="wap-rep-h">Do anúncio ao contrato</small>
+                    <div class="wap-rep-g"><span class="wap-rs"><small>Vezes que seus anúncios apareceram</small><b>98.412</b><i>+18%</i></span><span class="wap-rs"><small>Cliques nos anúncios</small><b>1.204</b><i>+22%</i></span><span class="wap-rs"><small>Conversas iniciadas</small><b>264</b><i>+31%</i></span></div>
+                  </div>
+                  <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Rocha Advocacia</span> - 01-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
+                </div>
+                <span class="wap-meta">18:20</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">E aí, como foi o fechamento de vocês esse mês? 👀</span><span class="wap-meta">18:21</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Felipe Rocha</span></b><span class="wap-text">Fechamos o mês aqui com 15 contratos assinados 🙌</span><span class="wap-meta">18:42</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Camila Rocha</span></b><span class="wap-text">E a agenda da semana que vem já tá cheia</span><span class="wap-meta">18:44</span></div>
+                <div class="wap-msg out"><span class="wap-text">Que demais! Bora escalar o investimento 🚀</span><span class="wap-meta">18:47 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
@@ -6046,18 +6104,30 @@ body::after {
             <div class="wap">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-back">‹</span>
-                <span class="wap-av"><img src="../img/manure-avatar-grupo.png" alt="" onerror="this.remove()"><em>M</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Lima & Torres</span></b><small class="wap-blur">Equipe Manure, Dr. Rafael, Recepção</small></span>
+                <span class="wap-av"><em class="wap-blur">LT</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Lima & Torres</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Rafael Lima</span>, <span class="wap-blur">Recepção L&T</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
               </div>
               <div class="wap-body">
                 <span class="wap-day">Hoje</span>
-              <div class="wap-msg out rep"><span class="wap-text">📊 <b>Relatório de ontem</b><br>💰 Investimento: R$ 140<br>👥 Leads: 13<br>📉 Custo por lead: R$ 10,77<br>📅 Consultas agendadas: 6</span><span class="wap-meta">09:04 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg out"><span class="wap-text">Bom dia! Como foram as consultas de ontem? Teve fechamento?</span><span class="wap-meta">09:05 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0">Dr. Rafael</b><span class="wap-text">Hoje foi bom demais</span><span class="wap-meta">10:12</span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0">Dr. Rafael</b><span class="wap-text">Fechei 5 contratos só hoje 🔥</span><span class="wap-meta">10:12</span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#e5b567">Recepção</b><span class="wap-text">E tem mais 3 consultas marcadas pra amanhã</span><span class="wap-meta">10:15</span></div>
-              <div class="wap-msg out"><span class="wap-text">Parabéns, time! 👏👏</span><span class="wap-meta">10:20 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia, pessoal!<br>Segue o resumo dos resultados da última semana, em PDF.</span><span class="wap-meta">09:04</span></div>
+                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#f472b6">Rafaela</b>
+                <div class="wap-pdf">
+                  <div class="wap-rep">
+                    <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Lima & Torres</span></span></div>
+                    <b class="wap-rep-t">Seus resultados da semana</b><small>De 24/11 a 30/11, comparado com o período anterior.</small>
+                    <span class="wap-rep-pill">+9 conversas em relação aos 7 dias anteriores</span>
+                    <small class="wap-rep-h">Do anúncio ao contrato</small>
+                    <div class="wap-rep-g"><span class="wap-rs"><small>Vezes que seus anúncios apareceram</small><b>21.530</b><i>+12%</i></span><span class="wap-rs"><small>Cliques nos anúncios</small><b>312</b><i>+17%</i></span><span class="wap-rs"><small>Conversas iniciadas</small><b>61</b><i>+24%</i></span></div>
+                  </div>
+                  <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Lima & Torres</span> - 24-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
+                </div>
+                <span class="wap-meta">09:04</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Como foram as consultas de ontem? Teve fechamento?</span><span class="wap-meta">09:05</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Rafael Lima</span></b><span class="wap-text">Hoje foi bom demais</span><span class="wap-meta">10:12</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Fechei 5 contratos só hoje 🔥</span><span class="wap-meta">10:12</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Recepção L&T</span></b><span class="wap-text">E tem mais 3 consultas marcadas pra amanhã</span><span class="wap-meta">10:15</span></div>
+                <div class="wap-msg out"><span class="wap-text">Parabéns, time! 👏👏</span><span class="wap-meta">10:20 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
@@ -6069,17 +6139,29 @@ body::after {
             <div class="wap">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-back">‹</span>
-                <span class="wap-av"><img src="../img/manure-avatar-grupo.png" alt="" onerror="this.remove()"><em>M</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Andrade Advogados</span></b><small class="wap-blur">Equipe Manure, Dra. Juliana</small></span>
+                <span class="wap-av"><em class="wap-blur">AA</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Andrade Advogados</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dra. Juliana Andrade</span>, <span class="wap-blur">Marcos Andrade</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
               </div>
               <div class="wap-body">
                 <span class="wap-day">Hoje</span>
-              <div class="wap-msg out rep"><span class="wap-text">📊 <b>Relatório da 1ª semana</b><br>💰 Investimento: R$ 650<br>👥 Leads: 47<br>📉 Custo por lead: R$ 13,83<br>📅 Consultas agendadas: 9</span><span class="wap-meta">16:57 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg out"><span class="wap-text">Primeira semana de campanha fechada ✅ Como foram os atendimentos por aí? Já saiu algum contrato?</span><span class="wap-meta">16:58 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#f0a3d0">Dra. Juliana</b><span class="wap-text">Gente, primeira semana e já fechei 2 contratos!</span><span class="wap-meta">17:31</span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#f0a3d0">Dra. Juliana</b><span class="wap-text">Não esperava tão rápido 😅</span><span class="wap-meta">17:31</span></div>
-              <div class="wap-msg out"><span class="wap-text">É só o começo! 💛</span><span class="wap-meta">17:40 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde, pessoal!<br>Segue o resumo da primeira semana de campanha, em PDF.</span><span class="wap-meta">16:57</span></div>
+                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#a78bfa">Madu</b>
+                <div class="wap-pdf">
+                  <div class="wap-rep">
+                    <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Andrade Advogados</span></span></div>
+                    <b class="wap-rep-t">Seus resultados da semana</b><small>De 17/11 a 23/11, comparado com o período anterior.</small>
+                    <span class="wap-rep-pill">Primeira semana de campanha no ar</span>
+                    <small class="wap-rep-h">Do anúncio ao contrato</small>
+                    <div class="wap-rep-g"><span class="wap-rs"><small>Vezes que seus anúncios apareceram</small><b>14.880</b><i>novo</i></span><span class="wap-rs"><small>Cliques nos anúncios</small><b>206</b><i>novo</i></span><span class="wap-rs"><small>Conversas iniciadas</small><b>47</b><i>novo</i></span></div>
+                  </div>
+                  <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Andrade Advogados</span> - 17-11 a 23-11</b><small>1 página • 43 KB • pdf</small></span></div>
+                </div>
+                <span class="wap-meta">16:57</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Como foram os atendimentos por aí? Já saiu algum contrato?</span><span class="wap-meta">16:58</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dra. Juliana Andrade</span></b><span class="wap-text">Gente, primeira semana e já fechei 2 contratos!</span><span class="wap-meta">17:31</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Não esperava tão rápido 😅</span><span class="wap-meta">17:31</span></div>
+                <div class="wap-msg out"><span class="wap-text">É só o começo! 💛</span><span class="wap-meta">17:40 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
@@ -6091,17 +6173,29 @@ body::after {
             <div class="wap">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-back">‹</span>
-                <span class="wap-av"><img src="../img/manure-avatar-grupo.png" alt="" onerror="this.remove()"><em>M</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Costa Martins Adv.</span></b><small class="wap-blur">Equipe Manure, Dr. Bruno, Dra. Paula</small></span>
+                <span class="wap-av"><em class="wap-blur">CM</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Costa Martins Adv.</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Bruno Costa</span>, <span class="wap-blur">Paula Martins</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
               </div>
               <div class="wap-body">
                 <span class="wap-day">Hoje</span>
-              <div class="wap-msg out rep"><span class="wap-text">📊 <b>Relatório do mês</b><br>💰 Investimento: R$ 9.800<br>👥 Leads: 812<br>📉 Custo por lead: R$ 12,07<br>📅 Consultas agendadas: 143</span><span class="wap-meta">18:51 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg out"><span class="wap-text">Mês fechado! Qual foi o fechamento de vocês?</span><span class="wap-meta">18:52 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#9bd36b">Dr. Bruno</b><span class="wap-text">Fechamento do mês: 75 contratos assinados ✅<br>E ainda temos mais 12 contratos em análise</span><span class="wap-meta">19:05</span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#ff9f7a">Dra. Paula</b><span class="wap-text">Melhor mês da história do escritório 🏆</span><span class="wap-meta">19:07</span></div>
-              <div class="wap-msg out"><span class="wap-text">Que resultado! Orgulho desse time 🔥</span><span class="wap-meta">19:10 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Boa noite, pessoal!<br>Segue o resumo dos resultados do mês, em PDF.<br><br>Qualquer dúvida, estamos por aqui!</span><span class="wap-meta">18:51</span></div>
+                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#f472b6">Rafaela</b>
+                <div class="wap-pdf">
+                  <div class="wap-rep">
+                    <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Costa Martins Adv.</span></span></div>
+                    <b class="wap-rep-t">Seus resultados do mês</b><small>De 01/11 a 30/11, comparado com o período anterior.</small>
+                    <span class="wap-rep-pill">+127 conversas em relação ao mês anterior</span>
+                    <small class="wap-rep-h">Do anúncio ao contrato</small>
+                    <div class="wap-rep-g"><span class="wap-rs"><small>Vezes que seus anúncios apareceram</small><b>312.640</b><i>+34%</i></span><span class="wap-rs"><small>Cliques nos anúncios</small><b>3.981</b><i>+29%</i></span><span class="wap-rs"><small>Conversas iniciadas</small><b>812</b><i>+41%</i></span></div>
+                  </div>
+                  <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Costa Martins Adv.</span> - 01-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
+                </div>
+                <span class="wap-meta">18:51</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Mês fechado! Qual foi o fechamento de vocês?</span><span class="wap-meta">18:52</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Bruno Costa</span></b><span class="wap-text">Fechamento do mês: 75 contratos assinados ✅<br>E ainda temos mais 12 contratos em análise</span><span class="wap-meta">19:05</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Paula Martins</span></b><span class="wap-text">Melhor mês da história do escritório 🏆</span><span class="wap-meta">19:07</span></div>
+                <div class="wap-msg out"><span class="wap-text">Que resultado! Orgulho desse time 🔥</span><span class="wap-meta">19:10 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
@@ -6113,17 +6207,29 @@ body::after {
             <div class="wap">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-back">‹</span>
-                <span class="wap-av"><img src="../img/manure-avatar-grupo.png" alt="" onerror="this.remove()"><em>M</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Ferraz Advocacia</span></b><small class="wap-blur">Equipe Manure, Dr. Gustavo</small></span>
+                <span class="wap-av"><em class="wap-blur">FA</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Ferraz Advocacia</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Gustavo Ferraz</span>, <span class="wap-blur">Lívia Ferraz</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
               </div>
               <div class="wap-body">
                 <span class="wap-day">Hoje</span>
-              <div class="wap-msg out rep"><span class="wap-text">📊 <b>Relatório da semana</b><br>💰 Investimento: R$ 900<br>👥 Leads: 58<br>📉 Custo por lead: R$ 15,52<br>📅 Consultas agendadas: 11</span><span class="wap-meta">14:39 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg out"><span class="wap-text">Campanha empresarial rodando há 10 dias. Como estão as reuniões? Teve fechamento?</span><span class="wap-meta">14:40 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#6ec6ff">Dr. Gustavo</b><span class="wap-text">Fechamos nosso primeiro contrato da área empresarial! 🎉</span><span class="wap-meta">15:22</span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#6ec6ff">Dr. Gustavo</b><span class="wap-text">Lead veio direto do anúncio novo</span><span class="wap-meta">15:23</span></div>
-              <div class="wap-msg out"><span class="wap-text">Isso! Abrindo uma frente nova 👏</span><span class="wap-meta">15:30 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Bom dia, pessoal!<br>Segue o resumo dos resultados da última semana, em PDF.</span><span class="wap-meta">14:39</span></div>
+                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#a78bfa">Madu</b>
+                <div class="wap-pdf">
+                  <div class="wap-rep">
+                    <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Ferraz Advocacia</span></span></div>
+                    <b class="wap-rep-t">Seus resultados da semana</b><small>De 24/11 a 30/11, comparado com o período anterior.</small>
+                    <span class="wap-rep-pill">+6 conversas em relação aos 7 dias anteriores</span>
+                    <small class="wap-rep-h">Do anúncio ao contrato</small>
+                    <div class="wap-rep-g"><span class="wap-rs"><small>Vezes que seus anúncios apareceram</small><b>18.207</b><i>+9%</i></span><span class="wap-rs"><small>Cliques nos anúncios</small><b>244</b><i>+14%</i></span><span class="wap-rs"><small>Conversas iniciadas</small><b>58</b><i>+12%</i></span></div>
+                  </div>
+                  <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Ferraz Advocacia</span> - 24-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
+                </div>
+                <span class="wap-meta">14:39</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Como estão as reuniões da campanha empresarial? Teve fechamento?</span><span class="wap-meta">14:40</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Gustavo Ferraz</span></b><span class="wap-text">Fechamos nosso primeiro contrato da área empresarial! 🎉</span><span class="wap-meta">15:22</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Lead veio direto do anúncio novo</span><span class="wap-meta">15:23</span></div>
+                <div class="wap-msg out"><span class="wap-text">Isso! Abrindo uma frente nova 👏</span><span class="wap-meta">15:30 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
@@ -6132,17 +6238,29 @@ body::after {
             <div class="wap">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-back">‹</span>
-                <span class="wap-av"><img src="../img/manure-avatar-grupo.png" alt="" onerror="this.remove()"><em>M</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Nogueira & Prado</span></b><small class="wap-blur">Equipe Manure, Dra. Renata, Dr. Caio</small></span>
+                <span class="wap-av"><em class="wap-blur">NP</em></span>
+                <span class="wap-title"><b>Manure + <span class="wap-blur">Nogueira & Prado</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dra. Renata Nogueira</span>, <span class="wap-blur">Caio Prado</span></small></span>
+                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
               </div>
               <div class="wap-body">
                 <span class="wap-day">Hoje</span>
-              <div class="wap-msg out rep"><span class="wap-text">📊 <b>Relatório da semana</b><br>💰 Investimento: R$ 1.100<br>👥 Leads: 39<br>📉 Custo por lead: R$ 28,21<br>📅 Consultas agendadas: 8</span><span class="wap-meta">10:01 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg out"><span class="wap-text">Bom dia! Como foram as reuniões de diagnóstico ontem? Fecharam alguma consultoria?</span><span class="wap-meta">10:02 <i class="wap-ticks">✓✓</i></span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#c9a0ff">Dra. Renata</b><span class="wap-text">Fechamos 2 consultorias tributárias hoje 💼</span><span class="wap-meta">11:48</span></div>
-              <div class="wap-msg in"><b class="wap-name" style="color:#ffd166">Dr. Caio</b><span class="wap-text">E um dos clientes já quer fechar a holding da família também</span><span class="wap-meta">11:52</span></div>
-              <div class="wap-msg out"><span class="wap-text">Ticket alto chegando! 🚀</span><span class="wap-meta">11:55 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia, pessoal!<br>Segue o resumo dos resultados da última semana, em PDF.<br><br>Qualquer dúvida, estamos por aqui!</span><span class="wap-meta">10:01</span></div>
+                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#f472b6">Rafaela</b>
+                <div class="wap-pdf">
+                  <div class="wap-rep">
+                    <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Nogueira & Prado</span></span></div>
+                    <b class="wap-rep-t">Seus resultados da semana</b><small>De 24/11 a 30/11, comparado com o período anterior.</small>
+                    <span class="wap-rep-pill">+5 conversas em relação aos 7 dias anteriores</span>
+                    <small class="wap-rep-h">Do anúncio ao contrato</small>
+                    <div class="wap-rep-g"><span class="wap-rs"><small>Vezes que seus anúncios apareceram</small><b>11.364</b><i>+7%</i></span><span class="wap-rs"><small>Cliques nos anúncios</small><b>158</b><i>+11%</i></span><span class="wap-rs"><small>Conversas iniciadas</small><b>39</b><i>+15%</i></span></div>
+                  </div>
+                  <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Nogueira & Prado</span> - 24-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
+                </div>
+                <span class="wap-meta">10:01</span></div>
+                <div class="wap-msg in cont"><span class="wap-text">Como foram as reuniões de diagnóstico? Fecharam alguma consultoria?</span><span class="wap-meta">10:02</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dra. Renata Nogueira</span></b><span class="wap-text">Fechamos 2 consultorias tributárias hoje 💼</span><span class="wap-meta">11:48</span></div>
+                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Caio Prado</span></b><span class="wap-text">E um dos clientes já quer fechar a holding da família também</span><span class="wap-meta">11:52</span></div>
+                <div class="wap-msg out"><span class="wap-text">Ticket alto chegando! 🚀</span><span class="wap-meta">11:55 <i class="wap-ticks">✓✓</i></span></div>
               </div>
               <div class="wap-input"><span>Mensagem</span><i></i></div>
             </div>
