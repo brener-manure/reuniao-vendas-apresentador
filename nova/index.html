@@ -5246,6 +5246,21 @@ body::after {
 
 /* slide escondido por padrão ("Não é teoria"): Shift mostra/esconde */
 .slide.slide-oculto:not(.mostrar) { display: none; }
+
+/* ===== Etapa de atendimento: agenda da semana com as consultas marcadas ===== */
+.fx-agenda { width: 560px; }
+.fx-live em { font-style: normal; }
+.fx-week { display: grid; grid-template-columns: 38px repeat(5, 1fr); grid-template-rows: auto repeat(6, 44px); gap: 4px; }
+.fx-wk-day { text-align: center; font-size: 11px; color: var(--text-muted); padding-bottom: 6px; }
+.fx-wk-day b { display: block; font-size: 12px; color: var(--white); font-weight: 700; }
+.fx-wk-time { grid-column: 1; font-size: 10.5px; color: var(--text-muted); align-self: start; padding-top: 4px; }
+.fx-wk-slot { border-radius: 8px; background: rgba(255,255,255,0.025); border: 1px dashed rgba(255,255,255,0.06); }
+.fx-wk-ev { z-index: 1; border-radius: 8px; padding: 5px 7px; background: linear-gradient(150deg, rgba(238,204,17,0.28), rgba(238,204,17,0.1)); border: 1px solid rgba(238,204,17,0.6); border-left: 3px solid var(--accent); display: flex; flex-direction: column; justify-content: center; min-width: 0; opacity: 0; transform: scale(.85); transition: opacity .4s ease, transform .45s cubic-bezier(.2,1.3,.4,1); }
+.fx-wk-ev.in { opacity: 1; transform: none; }
+.fx-wk-ev b { font-size: 10.5px; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-wk-ev span { font-size: 9.5px; color: rgba(255,255,255,0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-wk-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 11.5px; color: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) { .fx-wk-ev { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -6088,13 +6103,13 @@ body::after {
     </div>
   </section>
 
-  <section class="slide crm-slide" id="slide-35" data-label="O CRM na prática">
+  <section class="slide crm-slide" id="slide-35" data-label="Qualificação e agendamento">
     <div class="glow glow-orange top-right"></div>
     <div class="slide-inner crm-layout">
       <div class="crm-head">
         <div>
           <p class="eyebrow">Engrenagem comercial</p>
-          <h2 class="section-title">O CRM <em>na prática</em></h2>
+          <h2 class="section-title">Da qualificação ao <em>agendamento</em></h2>
         </div>
         <a class="crm-live" href="https://app.manure.marketing" target="_blank" rel="noopener">ver no sistema real ↗</a>
       </div>
@@ -6147,33 +6162,22 @@ body::after {
           <span class="flow-connector"><span class="flow-connector-line"></span></span>
 
           <button class="flow-node" type="button" data-step="3">
-            <span class="flow-node-circle"><b class="flow-node-pillar">S</b>
-              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="5" width="16" height="30" rx="3"/><line x1="12" y1="10" x2="28" y2="10"/><line x1="12" y1="28" x2="28" y2="28"/></svg>
+            <span class="flow-node-circle"><b class="flow-node-pillar">E</b>
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h13l7 7v21a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M24 5v7h7"/><line x1="14" y1="20" x2="26" y2="20"/><line x1="14" y1="25" x2="22" y2="25"/></svg>
             </span>
             <span class="flow-node-info">
               <span class="flow-node-num">04</span>
-              <span class="flow-node-label">Lead no WhatsApp</span>
+              <span class="flow-node-label">Atendimento</span>
             </span>
           </button>
           <span class="flow-connector"><span class="flow-connector-line"></span></span>
 
           <button class="flow-node" type="button" data-step="4">
             <span class="flow-node-circle"><b class="flow-node-pillar">E</b>
-              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h13l7 7v21a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M24 5v7h7"/><line x1="14" y1="20" x2="26" y2="20"/><line x1="14" y1="25" x2="22" y2="25"/></svg>
-            </span>
-            <span class="flow-node-info">
-              <span class="flow-node-num">05</span>
-              <span class="flow-node-label">Atendimento</span>
-            </span>
-          </button>
-          <span class="flow-connector"><span class="flow-connector-line"></span></span>
-
-          <button class="flow-node" type="button" data-step="5">
-            <span class="flow-node-circle"><b class="flow-node-pillar">E</b>
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="15"/><path d="M13 20l5 5 10-11"/></svg>
             </span>
             <span class="flow-node-info">
-              <span class="flow-node-num">06</span>
+              <span class="flow-node-num">05</span>
               <span class="flow-node-label">Fechamento</span>
             </span>
           </button>
@@ -6246,58 +6250,20 @@ body::after {
             </div>
 
             <div class="mock-wrap" data-step="3">
-              <div class="fx-phone fx-wa-arrive">
-                <div class="fx-lock">
-                  <div class="fx-status"><span>9:41</span><span class="fx-status-icons"><i></i><i></i><i></i><b></b></span></div>
-                  <div class="fx-lock-time">9:41</div>
-                  <div class="fx-lock-date">segunda-feira, 14 de outubro</div>
-                  <div class="fx-notif">
-                    <span class="fx-notif-icon"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.07-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg></span>
-                    <div><b>Seu Antônio</b><span>Oi! Vi o anúncio sobre acidente e queria entender se tenho direito</span></div>
-                    <em>agora</em>
-                  </div>
+              <div class="fx-card fx-agenda">
+                <div class="fx-card-head">
+                  <span class="fx-head-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+                  <div class="fx-head-text"><b>Agenda de consultas</b><span>Semana · Dr. Rafael</span></div>
+                  <span class="fx-live"><i></i><em class="fx-wk-count">0</em>&nbsp;agendadas</span>
                 </div>
-                <div class="fx-chat">
-                  <div class="fx-status"><span>9:41</span><span class="fx-status-icons"><i></i><i></i><i></i><b></b></span></div>
-                  <div class="fx-chat-head"><span class="fx-chat-back">‹</span><span class="fx-avatar">A</span><div><b>Seu Antônio</b><span>online</span></div></div>
-                  <div class="fx-chat-body">
-                    <div class="fx-msg fx-in fx-referral">
-                      <div class="fx-ref-card"><img src="../vid/pinheiro.jpg" alt=""><div><b>Você já sofreu um acidente?</b><span>Anúncio · Instagram</span></div></div>
-                      Oi! Vi o anúncio sobre acidente e queria entender se tenho direito<small>09:41</small>
-                    </div>
-                    <div class="fx-sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lead qualificado · acidente com sequela · 47 anos</div>
-                  </div>
-                </div>
+                <div class="fx-week"><span class="fx-wk-corner"></span><span class="fx-wk-day" style="grid-column:2;grid-row:1"><b>Seg</b>08</span><span class="fx-wk-day" style="grid-column:3;grid-row:1"><b>Ter</b>09</span><span class="fx-wk-day" style="grid-column:4;grid-row:1"><b>Qua</b>10</span><span class="fx-wk-day" style="grid-column:5;grid-row:1"><b>Qui</b>11</span><span class="fx-wk-day" style="grid-column:6;grid-row:1"><b>Sex</b>12</span><span class="fx-wk-time" style="grid-row:2">09h</span><span class="fx-wk-time" style="grid-row:3">10h</span><span class="fx-wk-time" style="grid-row:4">11h</span><span class="fx-wk-time" style="grid-row:5">14h</span><span class="fx-wk-time" style="grid-row:6">15h</span><span class="fx-wk-time" style="grid-row:7">16h</span><span class="fx-wk-slot" style="grid-column:2;grid-row:2"></span><span class="fx-wk-slot" style="grid-column:2;grid-row:3"></span><span class="fx-wk-slot" style="grid-column:2;grid-row:4"></span><span class="fx-wk-slot" style="grid-column:2;grid-row:5"></span><span class="fx-wk-slot" style="grid-column:2;grid-row:6"></span><span class="fx-wk-slot" style="grid-column:2;grid-row:7"></span><span class="fx-wk-slot" style="grid-column:3;grid-row:2"></span><span class="fx-wk-slot" style="grid-column:3;grid-row:3"></span><span class="fx-wk-slot" style="grid-column:3;grid-row:4"></span><span class="fx-wk-slot" style="grid-column:3;grid-row:5"></span><span class="fx-wk-slot" style="grid-column:3;grid-row:6"></span><span class="fx-wk-slot" style="grid-column:3;grid-row:7"></span><span class="fx-wk-slot" style="grid-column:4;grid-row:2"></span><span class="fx-wk-slot" style="grid-column:4;grid-row:3"></span><span class="fx-wk-slot" style="grid-column:4;grid-row:4"></span><span class="fx-wk-slot" style="grid-column:4;grid-row:5"></span><span class="fx-wk-slot" style="grid-column:4;grid-row:6"></span><span class="fx-wk-slot" style="grid-column:4;grid-row:7"></span><span class="fx-wk-slot" style="grid-column:5;grid-row:2"></span><span class="fx-wk-slot" style="grid-column:5;grid-row:3"></span><span class="fx-wk-slot" style="grid-column:5;grid-row:4"></span><span class="fx-wk-slot" style="grid-column:5;grid-row:5"></span><span class="fx-wk-slot" style="grid-column:5;grid-row:6"></span><span class="fx-wk-slot" style="grid-column:5;grid-row:7"></span><span class="fx-wk-slot" style="grid-column:6;grid-row:2"></span><span class="fx-wk-slot" style="grid-column:6;grid-row:3"></span><span class="fx-wk-slot" style="grid-column:6;grid-row:4"></span><span class="fx-wk-slot" style="grid-column:6;grid-row:5"></span><span class="fx-wk-slot" style="grid-column:6;grid-row:6"></span><span class="fx-wk-slot" style="grid-column:6;grid-row:7"></span><div class="fx-wk-ev" style="grid-column:2;grid-row:3"><b>10h · Antônio</b><span>Auxílio-acidente</span></div><div class="fx-wk-ev" style="grid-column:3;grid-row:5"><b>14h · Maria</b><span>Revisão de benefício</span></div><div class="fx-wk-ev" style="grid-column:4;grid-row:2"><b>09h · Carlos</b><span>Verbas rescisórias</span></div><div class="fx-wk-ev" style="grid-column:5;grid-row:6"><b>15h · Joana</b><span>Busca e apreensão</span></div><div class="fx-wk-ev" style="grid-column:6;grid-row:4"><b>11h · Pedro</b><span>Auxílio-acidente</span></div></div>
+                <div class="fx-wk-foot">Cada consulta chega com a qualificação e o anúncio de origem registrados no CRM</div>
               </div>
+              <div class="fx-float fx-float-left fx-train"><b>Treinamento ao vivo</b> com advogado e secretária</div>
+              <div class="fx-float fx-float-right fx-train"><b>Scripts validados</b> de atendimento e agendamento</div>
             </div>
 
             <div class="mock-wrap" data-step="4">
-              <div class="fx-phone fx-script fx-ios">
-                <div class="wap ios">
-                  <div class="wap-head">
-                    <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    <span class="wap-cap wap-mid"><span class="wap-av"><em>A</em></span><span class="wap-title"><b>Seu Antônio</b><small class="fx-typing-label">online</small></span></span>
-                    <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-                  </div>
-                  <div class="wap-body fx-chat-body">
-                    <span class="wap-day">Hoje</span>
-                    <div class="wap-row fx-in"><span class="wap-mav sp"></span><div class="wap-msg in tail"><span class="wap-text">Oi! Vi o anúncio sobre acidente e queria entender se tenho direito<span class="wap-sp"></span></span><span class="wap-meta">09:41</span></div></div>
-                    <div class="wap-row out fx-out"><div class="wap-msg out tail"><b class="wap-script">Script · Abertura</b><span class="wap-text">Oi, seu Antônio! Aqui é a Bia, do escritório. Que bom que chamou!<span class="wap-sp"></span></span><span class="wap-meta">09:42 <i class="wap-ticks">✓✓</i></span></div></div>
-                    <div class="wap-row out fx-out"><div class="wap-msg out tail"><b class="wap-script">Script · Diagnóstico</b><span class="wap-text">Pra eu te ajudar: o acidente deixou alguma sequela?<span class="wap-sp"></span></span><span class="wap-meta">09:42 <i class="wap-ticks">✓✓</i></span></div></div>
-                    <div class="wap-row fx-in"><span class="wap-mav sp"></span><div class="wap-msg in tail"><span class="wap-text">Deixou, no braço. Faz uns 2 anos<span class="wap-sp"></span></span><span class="wap-meta">09:44</span></div></div>
-                    <span class="wap-day fx-call">Chamada de voz · 6 min</span>
-                    <div class="wap-row out fx-out"><div class="wap-msg out tail"><b class="wap-script">Script · Agendamento</b><span class="wap-text">Vale o Dr. Rafael analisar seu caso. Amanhã às 10h ou às 15h?<span class="wap-sp"></span></span><span class="wap-meta">09:51 <i class="wap-ticks">✓✓</i></span></div></div>
-                    <div class="wap-row fx-in"><span class="wap-mav sp"></span><div class="wap-msg in tail"><span class="wap-text">10h, pode ser<span class="wap-sp"></span></span><span class="wap-meta">09:52</span></div></div>
-                    <span class="wap-day fx-booked">Consulta agendada · amanhã, 10h</span>
-                  </div>
-                  <div class="wap-input"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i></div>
-                </div>
-              </div>
-              <div class="fx-float fx-float-left fx-train"><b>Treinamento ao vivo</b> com advogado e secretária</div>
-              <div class="fx-float fx-float-right fx-train"><b>Scripts validados</b> de WhatsApp e ligação</div>
-            </div>
-
-            <div class="mock-wrap" data-step="5">
               <div class="fx-card fx-won">
                 <div class="fx-card-head">
                   <span class="fx-head-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
@@ -7633,9 +7599,8 @@ if (flowDiagram) {
   const FLOW_COPY = [
     { pillar: 'T', title: 'Definimos a <em>tese</em> e quem atender', desc: 'Tese, público, idade e região: o anúncio só aparece pra quem tem a dor que o seu escritório resolve.' },
     { pillar: 'E', title: 'Um anúncio que fala da <em>dor</em> dele', desc: 'Criativos estáticos e vídeos que geram identificação com a causa do cliente, rodando no Instagram e no Google.' },
-    { pillar: 'E', title: 'Separamos o <em>curioso</em> do cliente', desc: 'Antes de chegar no WhatsApp, o lead responde perguntas sobre o caso dele. Só segue quem tem direito e perfil para contratar.' },
-    { pillar: 'S', title: 'O lead chega <em>pronto</em> no seu WhatsApp', desc: 'Ele chama direto no WhatsApp do escritório, já sabendo do que se trata, com o anúncio de origem e a qualificação registrados.' },
-    { pillar: 'E', title: 'Treinamos seu time para saber <em>o que falar</em>', desc: 'Treinamento ao vivo do advogado e da secretária, com scripts de WhatsApp e ligação validados, até a consulta agendada.' },
+    { pillar: 'E', title: 'Separamos o <em>curioso</em> do cliente', desc: 'Antes de chegar até o seu time, o lead responde perguntas sobre o caso dele. Só segue quem tem direito e perfil para contratar.' },
+    { pillar: 'E', title: 'Consultas <em>agendadas</em> na sua semana', desc: 'Seu time atende com os scripts e o treinamento ao vivo, e já marca a consulta. A agenda não fica lotada de curioso: fica com quem tem direito e perfil para fechar.' },
     { pillar: 'E', title: 'Contrato assinado <em>na hora</em>', desc: 'O link de assinatura vai na própria conversa e o cliente assina pelo celular, no momento da decisão. E o fechamento do escritório cresce mês a mês.' },
   ];
   const flowCopy = document.querySelector('.flow-copy');
@@ -7703,39 +7668,19 @@ if (flowDiagram) {
       run();
       fxEvery(run, 8000);
     },
-    // 04 · lead chegando: notificação na tela bloqueada e, em seguida, a conversa aberta com o anúncio de origem.
+    // 04 · agenda: as consultas da semana entram uma a uma e o contador sobe.
     (w) => {
-      const phone = w.querySelector('.fx-wa-arrive');
+      const evs = Array.from(w.querySelectorAll('.fx-wk-ev'));
+      const count = w.querySelector('.fx-wk-count');
       const run = () => {
-        phone.classList.remove('notif', 'open');
-        fxLater(() => phone.classList.add('notif'), 500);
-        fxLater(() => phone.classList.add('open'), 2600);
+        evs.forEach((e) => e.classList.remove('in'));
+        count.textContent = '0';
+        evs.forEach((e, i) => fxLater(() => { e.classList.add('in'); count.textContent = String(i + 1); }, 500 + i * 900));
       };
       run();
-      fxEvery(run, 8500);
+      fxEvery(run, 9000);
     },
-    // 05 · script: mensagens com "digitando…", cada resposta marcada com a etapa do script.
-    (w) => {
-      const msgs = Array.from(w.querySelectorAll('.fx-chat-body > *'));
-      const label = w.querySelector('.fx-typing-label');
-      const run = () => {
-        msgs.forEach((m) => m.classList.remove('in'));
-        let at = 400;
-        msgs.forEach((m) => {
-          const out = m.classList.contains('fx-out');
-          if (!m.classList.contains('fx-out') && !m.classList.contains('fx-in') && !m.classList.contains('wap-day') && !m.classList.contains('fx-sys') && !m.classList.contains('fx-msg')) return;
-          if (out) {
-            fxLater(() => { label.textContent = 'digitando…'; }, at);
-            at += 800;
-          }
-          fxLater(() => { m.classList.add('in'); label.textContent = 'online'; }, at);
-          at += out ? 700 : 1100;
-        });
-      };
-      run();
-      fxEvery(run, 11000);
-    },
-    // 06 · contratos: cada contrato entra assinado e soma no total do mês.
+    // 05 · contratos: cada contrato entra assinado e soma no total do mês.
     (w) => {
       const deals = Array.from(w.querySelectorAll('.fx-deal'));
       const vals = deals.map((d) => +d.querySelector('.fx-deal-right b').textContent.replace(/\D/g, ''));
