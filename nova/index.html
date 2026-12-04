@@ -2133,7 +2133,7 @@ window.calcSeries = (r) => {
   const card = (p, name, best) => `<div class="pr-card${best ? ' best' : ''}">
       <span class="pr-name">${name}</span>
       <div class="pr-price"><span class="pr-x">R$</span><span class="pr-v">${num(p.total || p.parcela * p.x)}</span></div>
-      <div class="pr-cash">valor total de <b>${p.x} meses</b> de assessoria</div>
+      <div class="pr-cash">${p.note || `valor total de <b>${p.x} meses</b> de assessoria`}</div>
     </div>`;
   const slide = plans.closest('.slide');
   let shown = 0, onSlide = false;
@@ -2141,7 +2141,10 @@ window.calcSeries = (r) => {
   const render = () => {
     const t = TIERS[tier];
     plans.innerHTML = card(t.semestral, '6 meses', false) + card(t.anual, '12 meses', true);
-    deal.innerHTML = card({ x: 6, ...t.cond.semestral }, '6 meses', false) + card({ x: 12, ...t.cond.anual }, '12 meses', true);
+    // Condição desta reunião: 10% abaixo do investimento normal.
+    const total = (p) => p.total || p.parcela * p.x;
+    const off = (p) => ({ x: p.x, total: Math.round(total(p) * 0.9), note: `<b>10% de desconto</b> · de ${num(total(p))} por` });
+    deal.innerHTML = card(off(t.semestral), '6 meses', false) + card(off(t.anual), '12 meses', true);
     apply();
   };
   render();
