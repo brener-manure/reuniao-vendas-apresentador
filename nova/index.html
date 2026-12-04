@@ -4702,6 +4702,61 @@ body::after {
 .case-vid-play svg { width: 24px; height: 24px; margin-left: 3px; }
 .case-carousel-item:not(.active) .case-vid-play { opacity: .6; }
 .case-lightbox-wa video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; }
+/* WhatsApp iOS (modo escuro) */
+.wap.ios { background: #0b0b0b; font-family: -apple-system, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; }
+.wap.ios .wap-head { background: #0b0b0b; padding: 3cqw 2.4cqw 2.4cqw; gap: 1.8cqw; position: relative; z-index: 2; }
+.wap.ios .wap-cap { background: #1f1f1f; border: 1px solid rgba(255,255,255,.07); border-radius: 99px; display: flex; align-items: center; color: #f2f2f2; box-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.wap.ios .wap-back { display: flex; width: 10cqw; height: 10cqw; justify-content: center; flex: none; }
+.wap.ios .wap-back svg { width: 5.2cqw; height: 5.2cqw; }
+.wap.ios .wap-mid { flex: 1; min-width: 0; gap: 2cqw; padding: .9cqw 3cqw .9cqw .9cqw; height: 10cqw; }
+.wap.ios .wap-av { width: 8.2cqw; height: 8.2cqw; background: #050505 !important; border: 1px solid rgba(255,255,255,.15); color: #e6d39a !important; }
+.wap.ios .wap-av em { font-size: 2.8cqw; font-family: Georgia, serif; font-weight: 700; }
+.wap.ios .wap-title b { font-size: 3.6cqw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.wap.ios .wap-title small { font-size: 2.6cqw; color: #9a9a9a; }
+.wap.ios .wap-vc { flex: none; height: 10cqw; padding: 0 2.4cqw; gap: .6cqw; }
+.wap.ios .wap-vc svg { width: 5.6cqw; height: 5.6cqw; }
+.wap.ios .wap-vc .wap-chev { width: 3cqw; height: 3cqw; }
+.wap.ios .wap-icons { display: none; }
+.wap.ios .wap-flag { top: 15cqw; }
+.wap.ios .wap-body {
+  background-color: #0b0b0b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.4'%3E%3Ccircle cx='18' cy='20' r='8'/%3E%3Crect x='60' y='8' width='18' height='14' rx='3'/%3E%3Cpath d='M96 14l8 8-8 8-8-8z'/%3E%3Cpath d='M10 60c6-8 14-8 20 0'/%3E%3Crect x='44' y='48' width='14' height='20' rx='2'/%3E%3Ccircle cx='92' cy='62' r='5'/%3E%3Cpath d='M86 56l12 12'/%3E%3Cpath d='M16 96h18M25 87v18'/%3E%3Cpath d='M58 92l6 10h-12z'/%3E%3Ccircle cx='100' cy='100' r='9'/%3E%3Cpath d='M96 100h8'/%3E%3C/svg%3E");
+  background-size: 38cqw 38cqw; gap: .8cqw; padding: 2cqw 2cqw 3cqw;
+}
+.wap.ios .wap-day { background: #1c1c1c; color: #f2f2f2; font-weight: 700; font-size: 3.1cqw; padding: 1cqw 6cqw; border-radius: 99px; margin: 1.6cqw 0; }
+.wap.ios .wap-row { display: flex; align-items: flex-end; gap: 1.4cqw; }
+.wap.ios .wap-row.out { justify-content: flex-end; }
+.wap.ios .wap-row .wap-msg { align-self: auto; max-width: 78%; }
+.wap.ios .wap-mav { flex: none; width: 6.6cqw; height: 6.6cqw; border-radius: 50%; display: grid; place-items: center; font-size: 2.4cqw; font-weight: 700; color: #fff; margin-bottom: .2cqw; }
+.wap.ios .wap-mav.sp { background: none; }
+.wap.ios .wap-msg { font-size: 3.5cqw; line-height: 1.3; border-radius: 4cqw; padding: 1.6cqw 3cqw 1.4cqw; position: relative; display: block; box-shadow: none; }
+.wap.ios .wap-msg.in { background: #262626; border-radius: 4cqw; }
+.wap.ios .wap-msg.out { background: #1e4a35; border-radius: 4cqw; }
+.wap.ios .wap-msg.in.tail { border-bottom-left-radius: 1cqw; }
+.wap.ios .wap-msg.out.tail { border-bottom-right-radius: 1cqw; }
+.wap.ios .wap-msg.cont { margin-top: 0; }
+.wap.ios .wap-name { display: flex; justify-content: space-between; gap: 3cqw; font-size: 3.3cqw; font-weight: 700; margin-bottom: .3cqw; }
+.wap.ios .wap-name small { font-weight: 500; color: #9a9a9a; font-size: 3cqw; filter: blur(.8cqw); }
+.wap.ios .wap-text { display: inline; }
+.wap.ios .wap-sp { display: inline-block; width: 13cqw; }
+.wap.ios .wap-msg.out .wap-sp { width: 17cqw; }
+.wap.ios .wap-meta { position: absolute; right: 3cqw; bottom: 1.2cqw; font-size: 2.7cqw; color: rgba(255,255,255,.55); margin: 0; }
+.wap.ios .wap-ticks { color: #8fb4ff; }
+.wap.ios .wap-pdfmsg, .wap.ios .wap-imgmsg, .wap.ios .wap-docmsg { padding: 1.2cqw 1.2cqw 6cqw; }
+.wap.ios .wap-pdfmsg .wap-name, .wap.ios .wap-imgmsg .wap-name, .wap.ios .wap-docmsg .wap-name { padding: .4cqw 1.8cqw .6cqw; }
+.wap.ios .wap-img { display: block; width: 100%; border-radius: 3cqw; max-height: 52cqw; object-fit: cover; }
+.wap.ios .wap-doc { background: #1b1b1b; border-radius: 3cqw; }
+.wap.ios .wap-pdf { background: #1b1b1b; border-radius: 3cqw; }
+.wap.ios .wap-input { background: #0b0b0b; color: #f2f2f2; padding: 2.4cqw 3cqw 5cqw; gap: 3cqw; }
+.wap.ios .wap-input > svg { width: 6.2cqw; height: 6.2cqw; flex: none; }
+.wap.ios .wap-input span { flex: 1; height: 8.4cqw; padding: 0 2.4cqw; background: #1f1f1f; border-radius: 99px; display: flex; justify-content: flex-end; align-items: center; color: #f2f2f2; }
+.wap.ios .wap-input span svg { width: 5cqw; height: 5cqw; }
+.wap.ios .wap-input i { width: 8.8cqw; height: 8.8cqw; background: #25d366; display: grid; place-items: center; flex: none; }
+.wap.ios .wap-input i svg { width: 5cqw; height: 5cqw; }
+.wap.ios .wap-msg { font-size: 3.25cqw; }
+.wap.ios .wap-name { font-size: 3.1cqw; }
+.wap.ios .wap-rep { height: 25cqw; }
+.wap.ios .wap-pdf-n b { font-size: 2.9cqw; }
 </style>
 </head>
 <body>
@@ -6076,17 +6131,25 @@ body::after {
             <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Previdenciário" data-caption="15 contratos fechados no mês">
-            <div class="wap">
+            <div class="wap ios">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">RA</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Rocha Advocacia</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Felipe Rocha</span>, <span class="wap-blur">Camila Rocha</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+                <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="wap-cap wap-mid">
+                  <span class="wap-av"><em>RA</em></span>
+                  <span class="wap-title"><b>Manure + <span class="wap-blur">Rocha Advocacia</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Felipe Rocha</span>, <span class="wap-blur">Camila Rocha</span></small></span>
+                </span>
+                <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="wap-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
               </div>
               <div class="wap-body">
+                <span class="wap-day">Segunda-feira</span>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Bom dia, pessoal! Seguem os roteiros dos vídeos da semana para aprovação<span class="wap-sp"></span></span><span class="wap-meta">09:12</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in wap-docmsg tail"><div class="wap-pdf-file wap-doc"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Roteiros - semana 48.pdf</b><small>3 páginas • 112 KB • pdf</small></span></div><span class="wap-meta">09:12</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">FR</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. Felipe Rocha</span><small class="wap-blur">+55 42 95991-6168</small></b><span class="wap-text">Aprovado. Só troca o gancho do segundo para falar do BPC<span class="wap-sp"></span></span><span class="wap-meta">11:40</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in tail"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Ajustado! Já mandei para a edição<span class="wap-sp"></span></span><span class="wap-meta">11:52</span></div></div>
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde, pessoal!<br>Segue o resumo dos resultados do mês, em PDF.<br><br>Qualquer dúvida, estamos por aqui!</span><span class="wap-meta">18:20</span></div>
-                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#a78bfa">Madu</b>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde, pessoal!<br>Segue o resumo dos resultados do mês, em PDF.<br><br>Qualquer dúvida, estamos por aqui!<span class="wap-sp"></span></span><span class="wap-meta">18:20</span></div></div>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in wap-pdfmsg">
                 <div class="wap-pdf">
                   <div class="wap-rep">
                     <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Rocha Advocacia</span></span></div>
@@ -6097,31 +6160,48 @@ body::after {
                   </div>
                   <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Rocha Advocacia</span> - 01-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
                 </div>
-                <span class="wap-meta">18:20</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">E aí, como foi o fechamento de vocês esse mês?</span><span class="wap-meta">18:21</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Felipe Rocha</span></b><span class="wap-text">Fechamos o mês aqui com 15 contratos assinados</span><span class="wap-meta">18:42</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Camila Rocha</span></b><span class="wap-text">E a agenda da semana que vem já está cheia</span><span class="wap-meta">18:44</span></div>
-                <div class="wap-msg out"><span class="wap-text">Que resultado! Bora escalar o investimento</span><span class="wap-meta">18:47 <i class="wap-ticks">✓✓</i></span></div>
+                <span class="wap-meta">18:20</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in tail"><span class="wap-text">E aí, como foi o fechamento de vocês esse mês?<span class="wap-sp"></span></span><span class="wap-meta">18:21</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">FR</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. Felipe Rocha</span><small class="wap-blur">+55 42 95991-6168</small></b><span class="wap-text">Fechamos o mês aqui com 15 contratos assinados<span class="wap-sp"></span></span><span class="wap-meta">18:42</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#7fd4a0">CR</span><div class="wap-msg in tail"><b class="wap-name" style="color:#7fd4a0">~ <span class="wap-blur">Camila Rocha</span><small class="wap-blur">+55 74 91863-4308</small></b><span class="wap-text">E a agenda da semana que vem já está cheia<span class="wap-sp"></span></span><span class="wap-meta">18:44</span></div></div>
+                <div class="wap-row out"><div class="wap-msg out tail"><span class="wap-text">Que resultado! Bora escalar o investimento<span class="wap-sp"></span></span><span class="wap-meta">18:47 <i class="wap-ticks">✓✓</i></span></div></div>
               </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
+              <div class="wap-input">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><svg viewBox="0 0 24 24"><path d="M5 5h14v8l-6 6H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19v-6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i>
+              </div>
             </div>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Previdenciário" data-caption="Já tinham investido em marketing, sem esse resultado">
-            <div class="wap">
+            <div class="wap ios">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">VM</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Vieira & Matos</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. André Vieira</span>, <span class="wap-blur">Luana Matos</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+                <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="wap-cap wap-mid">
+                  <span class="wap-av"><em>VM</em></span>
+                  <span class="wap-title"><b>Manure + <span class="wap-blur">Vieira & Matos</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. André Vieira</span>, <span class="wap-blur">Luana Matos</span></small></span>
+                </span>
+                <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="wap-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
               </div>
               <div class="wap-body">
+                <span class="wap-day">Ontem</span>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Seguem os criativos do mês para aprovação<span class="wap-sp"></span></span><span class="wap-meta">13:10</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in wap-docmsg tail"><div class="wap-pdf-file wap-doc"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Criativos dezembro - 6 peças.pdf</b><small>6 páginas • 2,1 MB • pdf</small></span></div><span class="wap-meta">13:10</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">AV</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. André Vieira</span><small class="wap-blur">+55 39 93668-1568</small></b><span class="wap-text">Aprovados. Podem subir todos<span class="wap-sp"></span></span><span class="wap-meta">13:44</span></div></div>
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Pessoal, fechamos o terceiro mês juntos. Como vocês avaliam esse começo?</span><span class="wap-meta">17:02</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. André Vieira</span></b><span class="wap-text">Vou ser sincero: a gente já tinha investido em marketing com duas agências antes e nunca teve esse resultado.<br><br>A diferença é que agora o lead chega e a equipe sabe exatamente o que fazer com ele. Só esse mês foram 22 contratos assinados.</span><span class="wap-meta">17:26</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Luana Matos</span></b><span class="wap-text">E o atendimento ficou muito mais organizado com o CRM</span><span class="wap-meta">17:29</span></div>
-                <div class="wap-msg out"><span class="wap-text">Muito bom ler isso. Obrigado pela confiança!</span><span class="wap-meta">17:35 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in tail"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Pessoal, fechamos o terceiro mês juntos. Como vocês avaliam esse começo?<span class="wap-sp"></span></span><span class="wap-meta">17:02</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">AV</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. André Vieira</span><small class="wap-blur">+55 39 93668-1568</small></b><span class="wap-text">Vou ser sincero: a gente já tinha investido em marketing com duas agências antes e nunca teve esse resultado.<br><br>A diferença é que agora o lead chega e a equipe sabe exatamente o que fazer com ele. Só esse mês foram 22 contratos assinados.<span class="wap-sp"></span></span><span class="wap-meta">17:26</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#7fd4a0">LM</span><div class="wap-msg in tail"><b class="wap-name" style="color:#7fd4a0">~ <span class="wap-blur">Luana Matos</span><small class="wap-blur">+55 69 92738-1528</small></b><span class="wap-text">E o atendimento ficou muito mais organizado com o CRM<span class="wap-sp"></span></span><span class="wap-meta">17:29</span></div></div>
+                <div class="wap-row out"><div class="wap-msg out tail"><span class="wap-text">Muito bom ler isso. Obrigado pela confiança!<span class="wap-sp"></span></span><span class="wap-meta">17:35 <i class="wap-ticks">✓✓</i></span></div></div>
               </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
+              <div class="wap-input">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><svg viewBox="0 0 24 24"><path d="M5 5h14v8l-6 6H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19v-6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i>
+              </div>
             </div>
           </div>
           <div class="case-carousel-item case-vid" data-client="Pinheiro & Pinheiro" data-caption="38 contratos em um mês com R$ 2.280 em anúncios" data-video="../depoimentos/depoimento-pinheiro.mp4">
@@ -6129,17 +6209,25 @@ body::after {
             <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Trabalhista" data-caption="5 contratos fechados em um dia">
-            <div class="wap">
+            <div class="wap ios">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">LT</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Lima & Torres</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Rafael Lima</span>, <span class="wap-blur">Recepção L&T</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+                <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="wap-cap wap-mid">
+                  <span class="wap-av"><em>LT</em></span>
+                  <span class="wap-title"><b>Manure + <span class="wap-blur">Lima & Torres</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Rafael Lima</span>, <span class="wap-blur">Recepção L&T</span></small></span>
+                </span>
+                <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="wap-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
               </div>
               <div class="wap-body">
+                <span class="wap-day">Ontem</span>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Boa tarde! Seguem os criativos novos da campanha trabalhista para aprovação<span class="wap-sp"></span></span><span class="wap-meta">14:05</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in wap-imgmsg tail"><img class="wap-img" src="../img/criativos/criativo-1.jpg" alt=""><span class="wap-meta">14:05</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">RL</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. Rafael Lima</span><small class="wap-blur">+55 59 91528-9864</small></b><span class="wap-text">Ficou muito bom. Pode subir<span class="wap-sp"></span></span><span class="wap-meta">14:31</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in tail"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Subindo hoje ainda<span class="wap-sp"></span></span><span class="wap-meta">14:33</span></div></div>
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia, pessoal!<br>Segue o resumo dos resultados da última semana, em PDF.</span><span class="wap-meta">09:04</span></div>
-                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#f472b6">Rafaela</b>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia, pessoal!<br>Segue o resumo dos resultados da última semana, em PDF.<span class="wap-sp"></span></span><span class="wap-meta">09:04</span></div></div>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in wap-pdfmsg">
                 <div class="wap-pdf">
                   <div class="wap-rep">
                     <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Lima & Torres</span></span></div>
@@ -6150,28 +6238,40 @@ body::after {
                   </div>
                   <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Lima & Torres</span> - 24-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
                 </div>
-                <span class="wap-meta">09:04</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Como foram as consultas de ontem? Teve fechamento?</span><span class="wap-meta">09:05</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Rafael Lima</span></b><span class="wap-text">Hoje foi muito bom</span><span class="wap-meta">10:12</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Fechei 5 contratos só hoje</span><span class="wap-meta">10:12</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Recepção L&T</span></b><span class="wap-text">E tem mais 3 consultas marcadas para amanhã</span><span class="wap-meta">10:15</span></div>
-                <div class="wap-msg out"><span class="wap-text">Parabéns, time!</span><span class="wap-meta">10:20 <i class="wap-ticks">✓✓</i></span></div>
+                <span class="wap-meta">09:04</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in tail"><span class="wap-text">Como foram as consultas de ontem? Teve fechamento?<span class="wap-sp"></span></span><span class="wap-meta">09:05</span></div></div>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. Rafael Lima</span><small class="wap-blur">+55 59 91528-9864</small></b><span class="wap-text">Hoje foi muito bom<span class="wap-sp"></span></span><span class="wap-meta">10:12</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">RL</span><div class="wap-msg in tail"><span class="wap-text">Fechei 5 contratos só hoje<span class="wap-sp"></span></span><span class="wap-meta">10:12</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#7fd4a0">RL</span><div class="wap-msg in tail"><b class="wap-name" style="color:#7fd4a0">~ <span class="wap-blur">Recepção L&T</span><small class="wap-blur">+55 13 98482-9747</small></b><span class="wap-text">E tem mais 3 consultas marcadas para amanhã<span class="wap-sp"></span></span><span class="wap-meta">10:15</span></div></div>
+                <div class="wap-row out"><div class="wap-msg out tail"><span class="wap-text">Parabéns, time!<span class="wap-sp"></span></span><span class="wap-meta">10:20 <i class="wap-ticks">✓✓</i></span></div></div>
               </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
+              <div class="wap-input">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><svg viewBox="0 0 24 24"><path d="M5 5h14v8l-6 6H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19v-6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i>
+              </div>
             </div>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Previdenciário" data-caption="75 contratos no mês e 12 em análise">
-            <div class="wap">
+            <div class="wap ios">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">CM</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Costa Martins</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Bruno Costa</span>, <span class="wap-blur">Paula Martins</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+                <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="wap-cap wap-mid">
+                  <span class="wap-av"><em>CM</em></span>
+                  <span class="wap-title"><b>Manure + <span class="wap-blur">Costa Martins</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Bruno Costa</span>, <span class="wap-blur">Paula Martins</span></small></span>
+                </span>
+                <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="wap-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
               </div>
               <div class="wap-body">
+                <span class="wap-day">Ontem</span>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Pessoal, seguem os ajustes no script de qualificação que combinamos na reunião<span class="wap-sp"></span></span><span class="wap-meta">10:03</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in wap-docmsg tail"><div class="wap-pdf-file wap-doc"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Script de atendimento v3.pdf</b><small>4 páginas • 96 KB • pdf</small></span></div><span class="wap-meta">10:03</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">PM</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Paula Martins</span><small class="wap-blur">+55 23 95692-4995</small></b><span class="wap-text">Recebido. Já passei para as meninas do atendimento<span class="wap-sp"></span></span><span class="wap-meta">10:40</span></div></div>
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Boa noite, pessoal!<br>Segue o resumo dos resultados do mês, em PDF.<br><br>Qualquer dúvida, estamos por aqui!</span><span class="wap-meta">18:51</span></div>
-                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#f472b6">Rafaela</b>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Boa noite, pessoal!<br>Segue o resumo dos resultados do mês, em PDF.<br><br>Qualquer dúvida, estamos por aqui!<span class="wap-sp"></span></span><span class="wap-meta">18:51</span></div></div>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in wap-pdfmsg">
                 <div class="wap-pdf">
                   <div class="wap-rep">
                     <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Costa Martins</span></span></div>
@@ -6182,13 +6282,18 @@ body::after {
                   </div>
                   <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Costa Martins</span> - 01-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
                 </div>
-                <span class="wap-meta">18:51</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Mês fechado! Qual foi o fechamento de vocês?</span><span class="wap-meta">18:52</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Bruno Costa</span></b><span class="wap-text">Fechamento do mês: 75 contratos assinados.<br>E ainda temos mais 12 contratos em análise</span><span class="wap-meta">19:05</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Paula Martins</span></b><span class="wap-text">Melhor mês da história do escritório</span><span class="wap-meta">19:07</span></div>
-                <div class="wap-msg out"><span class="wap-text">Que resultado! Orgulho desse time</span><span class="wap-meta">19:10 <i class="wap-ticks">✓✓</i></span></div>
+                <span class="wap-meta">18:51</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in tail"><span class="wap-text">Mês fechado! Qual foi o fechamento de vocês?<span class="wap-sp"></span></span><span class="wap-meta">18:52</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#7fd4a0">BC</span><div class="wap-msg in tail"><b class="wap-name" style="color:#7fd4a0">~ <span class="wap-blur">Dr. Bruno Costa</span><small class="wap-blur">+55 88 93717-7398</small></b><span class="wap-text">Fechamento do mês: 75 contratos assinados.<br>E ainda temos mais 12 contratos em análise<span class="wap-sp"></span></span><span class="wap-meta">19:05</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">PM</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Paula Martins</span><small class="wap-blur">+55 23 95692-4995</small></b><span class="wap-text">Melhor mês da história do escritório<span class="wap-sp"></span></span><span class="wap-meta">19:07</span></div></div>
+                <div class="wap-row out"><div class="wap-msg out tail"><span class="wap-text">Que resultado! Orgulho desse time<span class="wap-sp"></span></span><span class="wap-meta">19:10 <i class="wap-ticks">✓✓</i></span></div></div>
               </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
+              <div class="wap-input">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><svg viewBox="0 0 24 24"><path d="M5 5h14v8l-6 6H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19v-6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i>
+              </div>
             </div>
           </div>
           <div class="case-carousel-item case-vid" data-client="Janina Valente" data-caption="De R$ 6 mil para R$ 18 mil de faturamento no 1º mês" data-video="../depoimentos/depoimento-janina.mp4">
@@ -6196,34 +6301,53 @@ body::after {
             <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Trabalhista" data-caption="Saiu do anúncio que só trazia curioso">
-            <div class="wap">
+            <div class="wap ios">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">BA</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Barros Advocacia</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Thiago Barros</span>, <span class="wap-blur">Débora Barros</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+                <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="wap-cap wap-mid">
+                  <span class="wap-av"><em>BA</em></span>
+                  <span class="wap-title"><b>Manure + <span class="wap-blur">Barros Advocacia</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Thiago Barros</span>, <span class="wap-blur">Débora Barros</span></small></span>
+                </span>
+                <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="wap-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
               </div>
               <div class="wap-body">
+                <span class="wap-day">Sexta-feira</span>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Boa tarde! Segue o novo criativo para aprovação<span class="wap-sp"></span></span><span class="wap-meta">15:12</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in wap-imgmsg tail"><img class="wap-img" src="../img/criativos/criativo-2.jpg" alt=""><span class="wap-meta">15:12</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">TB</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. Thiago Barros</span><small class="wap-blur">+55 37 94706-8382</small></b><span class="wap-text">Aprovado<span class="wap-sp"></span></span><span class="wap-meta">15:30</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in tail"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Também atualizei o script de ligação com as objeções que vocês trouxeram<span class="wap-sp"></span></span><span class="wap-meta">15:34</span></div></div>
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia! Passando para saber como está a operação depois dos ajustes no script</span><span class="wap-meta">09:15</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Thiago Barros</span></b><span class="wap-text">Bom dia! Eu estava desacreditado de tráfego pago. Já tinha queimado dinheiro com anúncio que só trazia curioso.<br><br>Hoje a agenda de consultas está cheia e a equipe está fechando seguindo o script de vocês. Fechamos 9 contratos esse mês, com metade do que eu gastava antes.</span><span class="wap-meta">09:48</span></div>
-                <div class="wap-msg out"><span class="wap-text">Esse é o caminho. Vamos para o próximo nível!</span><span class="wap-meta">09:55 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in tail"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia! Passando para saber como está a operação depois dos ajustes no script<span class="wap-sp"></span></span><span class="wap-meta">09:15</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">TB</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. Thiago Barros</span><small class="wap-blur">+55 37 94706-8382</small></b><span class="wap-text">Bom dia! Eu estava desacreditado de tráfego pago. Já tinha queimado dinheiro com anúncio que só trazia curioso.<br><br>Hoje a agenda de consultas está cheia e a equipe está fechando seguindo o script de vocês. Fechamos 9 contratos esse mês, com metade do que eu gastava antes.<span class="wap-sp"></span></span><span class="wap-meta">09:48</span></div></div>
+                <div class="wap-row out"><div class="wap-msg out tail"><span class="wap-text">Esse é o caminho. Vamos para o próximo nível!<span class="wap-sp"></span></span><span class="wap-meta">09:55 <i class="wap-ticks">✓✓</i></span></div></div>
               </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
+              <div class="wap-input">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><svg viewBox="0 0 24 24"><path d="M5 5h14v8l-6 6H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19v-6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i>
+              </div>
             </div>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Bancário" data-caption="2 contratos nos primeiros 10 dias">
-            <div class="wap">
+            <div class="wap ios">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">AA</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Andrade Advogados</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dra. Juliana Andrade</span>, <span class="wap-blur">Marcos Andrade</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+                <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="wap-cap wap-mid">
+                  <span class="wap-av"><em>AA</em></span>
+                  <span class="wap-title"><b>Manure + <span class="wap-blur">Andrade Advogados</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dra. Juliana Andrade</span>, <span class="wap-blur">Marcos Andrade</span></small></span>
+                </span>
+                <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="wap-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
               </div>
               <div class="wap-body">
+                <span class="wap-day">Quinta-feira</span>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in tail"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Lembrando do treinamento de atendimento amanhã às 10h com a equipe da recepção<span class="wap-sp"></span></span><span class="wap-meta">16:20</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">JA</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dra. Juliana Andrade</span><small class="wap-blur">+55 57 96366-3303</small></b><span class="wap-text">Confirmado, vamos estar todos<span class="wap-sp"></span></span><span class="wap-meta">16:48</span></div></div>
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde, pessoal!<br>Segue o resumo dos 10 primeiros dias de campanha, em PDF.</span><span class="wap-meta">16:57</span></div>
-                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#a78bfa">Madu</b>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde, pessoal!<br>Segue o resumo dos 10 primeiros dias de campanha, em PDF.<span class="wap-sp"></span></span><span class="wap-meta">16:57</span></div></div>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in wap-pdfmsg">
                 <div class="wap-pdf">
                   <div class="wap-rep">
                     <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Andrade Advogados</span></span></div>
@@ -6234,13 +6358,18 @@ body::after {
                   </div>
                   <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Andrade Advogados</span> - 17-11 a 26-11</b><small>1 página • 43 KB • pdf</small></span></div>
                 </div>
-                <span class="wap-meta">16:57</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Como foram os atendimentos por aí? Já saiu algum contrato?</span><span class="wap-meta">16:58</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dra. Juliana Andrade</span></b><span class="wap-text">Gente, nos primeiros 10 dias já fechei 2 contratos!</span><span class="wap-meta">17:31</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Não esperava que fosse tão rápido</span><span class="wap-meta">17:31</span></div>
-                <div class="wap-msg out"><span class="wap-text">E é só o começo!</span><span class="wap-meta">17:40 <i class="wap-ticks">✓✓</i></span></div>
+                <span class="wap-meta">16:57</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in tail"><span class="wap-text">Como foram os atendimentos por aí? Já saiu algum contrato?<span class="wap-sp"></span></span><span class="wap-meta">16:58</span></div></div>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dra. Juliana Andrade</span><small class="wap-blur">+55 57 96366-3303</small></b><span class="wap-text">Gente, nos primeiros 10 dias já fechei 2 contratos!<span class="wap-sp"></span></span><span class="wap-meta">17:31</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">JA</span><div class="wap-msg in tail"><span class="wap-text">Não esperava que fosse tão rápido<span class="wap-sp"></span></span><span class="wap-meta">17:31</span></div></div>
+                <div class="wap-row out"><div class="wap-msg out tail"><span class="wap-text">E é só o começo!<span class="wap-sp"></span></span><span class="wap-meta">17:40 <i class="wap-ticks">✓✓</i></span></div></div>
               </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
+              <div class="wap-input">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><svg viewBox="0 0 24 24"><path d="M5 5h14v8l-6 6H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19v-6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i>
+              </div>
             </div>
           </div>
           <div class="case-carousel-item case-vid" data-client="Guilherme Nunes" data-caption="2 holdings de R$ 45 mil fechadas no mês" data-video="../depoimentos/depoimento-guilherme.mp4">
@@ -6248,17 +6377,24 @@ body::after {
             <span class="case-vid-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Empresarial" data-caption="Primeiro contrato da área empresarial">
-            <div class="wap">
+            <div class="wap ios">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">FA</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Ferraz Advocacia</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Gustavo Ferraz</span>, <span class="wap-blur">Lívia Ferraz</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+                <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="wap-cap wap-mid">
+                  <span class="wap-av"><em>FA</em></span>
+                  <span class="wap-title"><b>Manure + <span class="wap-blur">Ferraz Advocacia</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Gustavo Ferraz</span>, <span class="wap-blur">Lívia Ferraz</span></small></span>
+                </span>
+                <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="wap-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
               </div>
               <div class="wap-body">
+                <span class="wap-day">Terça-feira</span>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Bom dia! Seguem as duas versões de anúncio para a campanha empresarial. Qual vocês preferem?<span class="wap-sp"></span></span><span class="wap-meta">09:30</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in wap-docmsg tail"><div class="wap-pdf-file wap-doc"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Anúncios empresarial - V1 e V2.pdf</b><small>2 páginas • 1,4 MB • pdf</small></span></div><span class="wap-meta">09:30</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">GF</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. Gustavo Ferraz</span><small class="wap-blur">+55 52 94841-3763</small></b><span class="wap-text">A V2 ficou melhor, mais direta. Pode seguir com ela<span class="wap-sp"></span></span><span class="wap-meta">10:15</span></div></div>
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Bom dia, pessoal!<br>Segue o resumo dos resultados da última semana, em PDF.</span><span class="wap-meta">14:39</span></div>
-                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#a78bfa">Madu</b>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Bom dia, pessoal!<br>Segue o resumo dos resultados da última semana, em PDF.<span class="wap-sp"></span></span><span class="wap-meta">14:39</span></div></div>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in wap-pdfmsg">
                 <div class="wap-pdf">
                   <div class="wap-rep">
                     <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Ferraz Advocacia</span></span></div>
@@ -6269,45 +6405,69 @@ body::after {
                   </div>
                   <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Ferraz Advocacia</span> - 24-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
                 </div>
-                <span class="wap-meta">14:39</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Como estão as reuniões da campanha empresarial? Teve fechamento?</span><span class="wap-meta">14:40</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Gustavo Ferraz</span></b><span class="wap-text">Fechamos nosso primeiro contrato da área empresarial!</span><span class="wap-meta">15:22</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">O lead veio direto do anúncio novo</span><span class="wap-meta">15:23</span></div>
-                <div class="wap-msg out"><span class="wap-text">Isso! Uma frente nova abrindo</span><span class="wap-meta">15:30 <i class="wap-ticks">✓✓</i></span></div>
+                <span class="wap-meta">14:39</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in tail"><span class="wap-text">Como estão as reuniões da campanha empresarial? Teve fechamento?<span class="wap-sp"></span></span><span class="wap-meta">14:40</span></div></div>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. Gustavo Ferraz</span><small class="wap-blur">+55 52 94841-3763</small></b><span class="wap-text">Fechamos nosso primeiro contrato da área empresarial!<span class="wap-sp"></span></span><span class="wap-meta">15:22</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">GF</span><div class="wap-msg in tail"><span class="wap-text">O lead veio direto do anúncio novo<span class="wap-sp"></span></span><span class="wap-meta">15:23</span></div></div>
+                <div class="wap-row out"><div class="wap-msg out tail"><span class="wap-text">Isso! Uma frente nova abrindo<span class="wap-sp"></span></span><span class="wap-meta">15:30 <i class="wap-ticks">✓✓</i></span></div></div>
               </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
+              <div class="wap-input">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><svg viewBox="0 0 24 24"><path d="M5 5h14v8l-6 6H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19v-6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i>
+              </div>
             </div>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Família" data-caption="De 4 para 18 contratos por mês em 3 meses">
-            <div class="wap">
+            <div class="wap ios">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">PS</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Pereira Sociedade</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dra. Larissa Pereira</span>, <span class="wap-blur">Gabriel Pereira</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+                <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="wap-cap wap-mid">
+                  <span class="wap-av"><em>PS</em></span>
+                  <span class="wap-title"><b>Manure + <span class="wap-blur">Pereira Sociedade</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dra. Larissa Pereira</span>, <span class="wap-blur">Gabriel Pereira</span></small></span>
+                </span>
+                <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="wap-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
               </div>
               <div class="wap-body">
+                <span class="wap-day">Ontem</span>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Gravação de vídeos confirmada para quinta às 14h. Seguem os roteiros<span class="wap-sp"></span></span><span class="wap-meta">10:20</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in wap-docmsg tail"><div class="wap-pdf-file wap-doc"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Roteiros gravação - família.pdf</b><small>5 páginas • 130 KB • pdf</small></span></div><span class="wap-meta">10:20</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">LP</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dra. Larissa Pereira</span><small class="wap-blur">+55 41 97990-9696</small></b><span class="wap-text">Perfeito, vou estudar hoje<span class="wap-sp"></span></span><span class="wap-meta">12:02</span></div></div>
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde! Como foi o mês por aí?</span><span class="wap-meta">15:10</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dra. Larissa Pereira</span></b><span class="wap-text">Queria agradecer o time de vocês.<br><br>Em 3 meses o escritório mudou de patamar: saímos de 4 para 18 contratos por mês e precisamos contratar mais uma pessoa só para o atendimento.</span><span class="wap-meta">15:41</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Gabriel Pereira</span></b><span class="wap-text">Agora o desafio é dar conta da demanda</span><span class="wap-meta">15:44</span></div>
-                <div class="wap-msg out"><span class="wap-text">Problema bom de resolver! Vamos estruturar isso juntos</span><span class="wap-meta">15:50 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#7c5cc4">M</span><div class="wap-msg in tail"><b class="wap-name" style="color:#a78bfa">Madu</b><span class="wap-text">Boa tarde! Como foi o mês por aí?<span class="wap-sp"></span></span><span class="wap-meta">15:10</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">LP</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dra. Larissa Pereira</span><small class="wap-blur">+55 41 97990-9696</small></b><span class="wap-text">Queria agradecer o time de vocês.<br><br>Em 3 meses o escritório mudou de patamar: saímos de 4 para 18 contratos por mês e precisamos contratar mais uma pessoa só para o atendimento.<span class="wap-sp"></span></span><span class="wap-meta">15:41</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#7fd4a0">GP</span><div class="wap-msg in tail"><b class="wap-name" style="color:#7fd4a0">~ <span class="wap-blur">Gabriel Pereira</span><small class="wap-blur">+55 15 94964-7573</small></b><span class="wap-text">Agora o desafio é dar conta da demanda<span class="wap-sp"></span></span><span class="wap-meta">15:44</span></div></div>
+                <div class="wap-row out"><div class="wap-msg out tail"><span class="wap-text">Problema bom de resolver! Vamos estruturar isso juntos<span class="wap-sp"></span></span><span class="wap-meta">15:50 <i class="wap-ticks">✓✓</i></span></div></div>
               </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
+              <div class="wap-input">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><svg viewBox="0 0 24 24"><path d="M5 5h14v8l-6 6H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19v-6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i>
+              </div>
             </div>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Tributário" data-caption="2 consultorias tributárias fechadas">
-            <div class="wap">
+            <div class="wap ios">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">NP</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Nogueira & Prado</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dra. Renata Nogueira</span>, <span class="wap-blur">Caio Prado</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+                <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="wap-cap wap-mid">
+                  <span class="wap-av"><em>NP</em></span>
+                  <span class="wap-title"><b>Manure + <span class="wap-blur">Nogueira & Prado</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dra. Renata Nogueira</span>, <span class="wap-blur">Caio Prado</span></small></span>
+                </span>
+                <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="wap-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
               </div>
               <div class="wap-body">
+                <span class="wap-day">Segunda-feira</span>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in tail"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia! A landing page de planejamento tributário está pronta para revisão<span class="wap-sp"></span></span><span class="wap-meta">11:00</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">RN</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dra. Renata Nogueira</span><small class="wap-blur">+55 28 96777-9292</small></b><span class="wap-text">Revisei, só trocaria a foto do topo. O resto está ótimo<span class="wap-sp"></span></span><span class="wap-meta">15:22</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in tail"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Feito! Publicada<span class="wap-sp"></span></span><span class="wap-meta">15:40</span></div></div>
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia, pessoal!<br>Segue o resumo dos resultados da última semana, em PDF.<br><br>Qualquer dúvida, estamos por aqui!</span><span class="wap-meta">10:01</span></div>
-                <div class="wap-msg in wap-pdfmsg"><b class="wap-name" style="color:#f472b6">Rafaela</b>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia, pessoal!<br>Segue o resumo dos resultados da última semana, em PDF.<br><br>Qualquer dúvida, estamos por aqui!<span class="wap-sp"></span></span><span class="wap-meta">10:01</span></div></div>
+                <div class="wap-row in"><span class="wap-mav sp"></span><div class="wap-msg in wap-pdfmsg">
                 <div class="wap-pdf">
                   <div class="wap-rep">
                     <div class="wap-rep-top"><span class="wap-rep-logo"><i>m</i>Manure<br>Marketing</span><span><span class="wap-blur">Nogueira & Prado</span></span></div>
@@ -6318,30 +6478,46 @@ body::after {
                   </div>
                   <div class="wap-pdf-file"><span class="wap-pdf-ic">PDF</span><span class="wap-pdf-n"><b>Resultados - <span class="wap-blur">Nogueira & Prado</span> - 24-11 a 30-11</b><small>1 página • 43 KB • pdf</small></span></div>
                 </div>
-                <span class="wap-meta">10:01</span></div>
-                <div class="wap-msg in cont"><span class="wap-text">Como foram as reuniões de diagnóstico? Fecharam alguma consultoria?</span><span class="wap-meta">10:02</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dra. Renata Nogueira</span></b><span class="wap-text">Fechamos 2 consultorias tributárias hoje</span><span class="wap-meta">11:48</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#7fd4a0"><span class="wap-blur">Caio Prado</span></b><span class="wap-text">E um dos clientes já quer fechar a holding da família também</span><span class="wap-meta">11:52</span></div>
-                <div class="wap-msg out"><span class="wap-text">Ticket alto chegando!</span><span class="wap-meta">11:55 <i class="wap-ticks">✓✓</i></span></div>
+                <span class="wap-meta">10:01</span></div></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in tail"><span class="wap-text">Como foram as reuniões de diagnóstico? Fecharam alguma consultoria?<span class="wap-sp"></span></span><span class="wap-meta">10:02</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">RN</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dra. Renata Nogueira</span><small class="wap-blur">+55 28 96777-9292</small></b><span class="wap-text">Fechamos 2 consultorias tributárias hoje<span class="wap-sp"></span></span><span class="wap-meta">11:48</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#7fd4a0">CP</span><div class="wap-msg in tail"><b class="wap-name" style="color:#7fd4a0">~ <span class="wap-blur">Caio Prado</span><small class="wap-blur">+55 47 99276-9176</small></b><span class="wap-text">E um dos clientes já quer fechar a holding da família também<span class="wap-sp"></span></span><span class="wap-meta">11:52</span></div></div>
+                <div class="wap-row out"><div class="wap-msg out tail"><span class="wap-text">Ticket alto chegando!<span class="wap-sp"></span></span><span class="wap-meta">11:55 <i class="wap-ticks">✓✓</i></span></div></div>
               </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
+              <div class="wap-input">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><svg viewBox="0 0 24 24"><path d="M5 5h14v8l-6 6H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19v-6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i>
+              </div>
             </div>
           </div>
           <div class="case-carousel-item case-wa" data-client="Exemplo · Holding" data-caption="3 holdings fechadas no mês">
-            <div class="wap">
+            <div class="wap ios">
               <span class="wap-flag">Exemplo</span>
               <div class="wap-head">
-                <span class="wap-av"><em class="wap-blur">MP</em></span>
-                <span class="wap-title"><b>Manure + <span class="wap-blur">Mendes Patrimonial</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Ricardo Mendes</span>, <span class="wap-blur">Sofia Mendes</span></small></span>
-                <span class="wap-icons"><i class="wap-cam"></i><i class="wap-dots">•••</i></span>
+                <span class="wap-cap wap-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="wap-cap wap-mid">
+                  <span class="wap-av"><em>MP</em></span>
+                  <span class="wap-title"><b>Manure + <span class="wap-blur">Mendes Patrimonial</span></b><small>Antony dos Reis, Henrique, Leonardo, Madu, Rafaela, <span class="wap-blur">Dr. Ricardo Mendes</span>, <span class="wap-blur">Sofia Mendes</span></small></span>
+                </span>
+                <span class="wap-cap wap-vc"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="wap-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
               </div>
               <div class="wap-body">
+                <span class="wap-day">Terça-feira</span>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in tail"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Bom dia! O relatório de leads da semana mostrou muita pergunta sobre ITCMD. Sugerimos um vídeo explicando<span class="wap-sp"></span></span><span class="wap-meta">09:40</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">RM</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. Ricardo Mendes</span><small class="wap-blur">+55 41 99390-8463</small></b><span class="wap-text">Boa ideia. Pode montar o roteiro que eu gravo<span class="wap-sp"></span></span><span class="wap-meta">10:05</span></div></div>
                 <span class="wap-day">Hoje</span>
-                <div class="wap-msg in"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Oi, pessoal! O que mais fez diferença para vocês nesse mês?</span><span class="wap-meta">11:20</span></div>
-                <div class="wap-msg in"><b class="wap-name" style="color:#53bdeb"><span class="wap-blur">Dr. Ricardo Mendes</span></b><span class="wap-text">O treinamento do atendimento fez toda a diferença. Antes a gente perdia lead no WhatsApp por demora na resposta.<br><br>Agora respondemos em minutos, a qualificação ficou muito melhor e a conversão subiu. Fechamos 3 holdings esse mês.</span><span class="wap-meta">11:52</span></div>
-                <div class="wap-msg out"><span class="wap-text">Que resultado, Dr. Ricardo!</span><span class="wap-meta">12:01 <i class="wap-ticks">✓✓</i></span></div>
+                <div class="wap-row in"><span class="wap-mav" style="background:#c2557f">R</span><div class="wap-msg in tail"><b class="wap-name" style="color:#f472b6">Rafaela</b><span class="wap-text">Oi, pessoal! O que mais fez diferença para vocês nesse mês?<span class="wap-sp"></span></span><span class="wap-meta">11:20</span></div></div>
+                <div class="wap-row in"><span class="wap-mav cli" style="background:#53bdeb">RM</span><div class="wap-msg in tail"><b class="wap-name" style="color:#53bdeb">~ <span class="wap-blur">Dr. Ricardo Mendes</span><small class="wap-blur">+55 41 99390-8463</small></b><span class="wap-text">O treinamento do atendimento fez toda a diferença. Antes a gente perdia lead no WhatsApp por demora na resposta.<br><br>Agora respondemos em minutos, a qualificação ficou muito melhor e a conversão subiu. Fechamos 3 holdings esse mês.<span class="wap-sp"></span></span><span class="wap-meta">11:52</span></div></div>
+                <div class="wap-row out"><div class="wap-msg out tail"><span class="wap-text">Que resultado, Dr. Ricardo!<span class="wap-sp"></span></span><span class="wap-meta">12:01 <i class="wap-ticks">✓✓</i></span></div></div>
               </div>
-              <div class="wap-input"><span>Mensagem</span><i></i></div>
+              <div class="wap-input">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><svg viewBox="0 0 24 24"><path d="M5 5h14v8l-6 6H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 19v-6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                <i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#111"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></i>
+              </div>
             </div>
           </div>
         </div>
