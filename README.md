@@ -4,6 +4,8 @@ Apresentação da reunião de vendas, publicada no GitHub Pages. Abra o `index.h
 
 - **Versão proposta (`proposta/`):** cópia enxuta da apresentação do dia a dia. Abre nos entregáveis e nos 3 pilares, mostra como cada um é feito na prática e segue direto para garantia, investimento e próximos passos. Depois da garantia vêm os depoimentos e o "quanto vale" com Andrade Ferreira, Pinheiro & Pinheiro e Guilherme Nunes (G mostra ou esconde o Guilherme, H sempre esconde). Tem a faixa de preço 4 (6× 3.600). Sem a introdução de público e localização.
 
+- **Versão enxuta (`enxuta/`):** cópia da `nova/` com 15 slides em vez de 23. Abre direto no projeto completo, sem a tela de escolha de plano. Os slides cortados ficam de reserva, escondidos: Qualificação e agendamento (CRM), Case 02 (Andrade Ferreira), Quebra de objeção, Próximos 6 meses, Case 03 (Natália Mamoto), 2 Caminhos e E para você?. `Shift` mostra ou esconde a reserva. O bloco comercial se chama Motor Comercial, como na proposta padrão. O contador conta só os slides visíveis.
+
 - **Teclas:** setas passam os slides, `1`, `2` e `3` trocam a faixa de preço, `A` e `B` trocam o perfil do lead, `C` esconde ou mostra a calculadora e o bloco "Quanto vale", `P` abre o modo apresentador, `N` as notas e `M` o mapa.
 - **Preços:** objeto `TIERS` em `index.html`.
 - **Clones do app Manure AI:** `crm.html` e `metricas.html`, com o layout em `app.js` e `app.css`.
