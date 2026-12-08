@@ -6338,6 +6338,45 @@ body::after {
     </div>
   </section>
 
+  <section class="slide" id="slide-29" data-label="A conta do seu escritório">
+    <div class="glow glow-orange top-right"></div>
+    <div class="slide-inner calc-layout">
+      <p class="eyebrow">Previsibilidade matemática</p>
+      <h2 class="section-title">A conta <em>do seu escritório</em></h2>
+      <div class="calc-grid" id="calc">
+        <div class="calc-card calc-inputs">
+          <div class="calc-in"><span class="calc-k">Honorário médio recebido <small class="calc-k-sub">por contrato</small></span><label class="calc-num"><small>R$</small><input type="number" data-sim="ticket" min="1000" step="500"></label><input type="range" class="calc-rng" data-sim="ticket" min="1000" max="50000" step="500"></div>
+          <div class="calc-in"><span class="calc-k">Anúncios por mês</span><label class="calc-num"><small>R$</small><input type="number" data-sim="verba" min="300" step="100"></label><input type="range" class="calc-rng" data-sim="verba" min="300" max="10000" step="100"></div>
+          <div class="calc-in"><span class="calc-k">Custo por lead</span><label class="calc-num"><small>R$</small><input type="number" data-sim="cpl" min="3" step="1"></label><input type="range" class="calc-rng" data-sim="cpl" min="3" max="150" step="1"></div>
+          <div class="calc-in calc-in-q"><span class="calc-k">Quantos contratos fecha hoje? <small class="calc-k-sub">por mês, sem a Manure</small></span><label class="calc-num"><input type="number" data-sim="atual" min="0" step="1"></label><input type="range" class="calc-rng" data-sim="atual" min="0" max="60" step="1"></div>
+        </div>
+        <div class="calc-card calc-funnel">
+          <div class="calc-row">
+            <div class="calc-row-top"><span>Leads <small>anúncios ÷ custo por lead</small></span><b id="calc-leads">0</b></div>
+            <div class="calc-bar"><i style="width:100%"></i></div>
+          </div>
+          <div class="calc-row" data-k="agend">
+            <div class="calc-row-top"><span>Agendam <em><input type="number" data-rate="agend" min="0" max="100">%</em></span><b data-ratec="agend">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="agend"></i></div><input type="range" class="calc-rng" data-rate="agend" min="0" max="100" step="1"></div>
+          </div>
+          <div class="calc-row" data-k="pres">
+            <div class="calc-row-top"><span>Comparecem <em><input type="number" data-rate="pres" min="0" max="100">%</em></span><b data-ratec="pres">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="pres"></i></div><input type="range" class="calc-rng" data-rate="pres" min="0" max="100" step="1"></div>
+          </div>
+          <div class="calc-row" data-k="fech">
+            <div class="calc-row-top"><span>Fecham <em><input type="number" data-rate="fech" min="0" max="100">%</em></span><b data-ratec="fech">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="fech"></i></div><input type="range" class="calc-rng" data-rate="fech" min="0" max="100" step="1"></div>
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="calc-card calc-hero"><span class="calc-k">Contratos por mês</span><b id="calc-ct">0</b></div>
+          <div class="calc-card"><span class="calc-k">Faturamento por mês</span><b class="calc-fat" id="calc-fat">R$ 0</b></div>
+          <div class="calc-card"><span class="calc-k">Custo por contrato</span><b id="calc-cac">R$ 0</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="slide case-slide cs-slide" id="slide-4" data-label="Case 01">
     <div class="glow glow-orange top-left"></div>
     <div class="slide-inner cs-layout">
@@ -6443,45 +6482,6 @@ body::after {
         <li>São escritórios grandes e antigos</li>
         <li>Já têm nome na cidade</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="slide" id="slide-29" data-label="A conta do seu escritório">
-    <div class="glow glow-orange top-right"></div>
-    <div class="slide-inner calc-layout">
-      <p class="eyebrow">Previsibilidade matemática</p>
-      <h2 class="section-title">A conta <em>do seu escritório</em></h2>
-      <div class="calc-grid" id="calc">
-        <div class="calc-card calc-inputs">
-          <div class="calc-in"><span class="calc-k">Honorário médio recebido <small class="calc-k-sub">por contrato</small></span><label class="calc-num"><small>R$</small><input type="number" data-sim="ticket" min="1000" step="500"></label><input type="range" class="calc-rng" data-sim="ticket" min="1000" max="50000" step="500"></div>
-          <div class="calc-in"><span class="calc-k">Anúncios por mês</span><label class="calc-num"><small>R$</small><input type="number" data-sim="verba" min="300" step="100"></label><input type="range" class="calc-rng" data-sim="verba" min="300" max="10000" step="100"></div>
-          <div class="calc-in"><span class="calc-k">Custo por lead</span><label class="calc-num"><small>R$</small><input type="number" data-sim="cpl" min="3" step="1"></label><input type="range" class="calc-rng" data-sim="cpl" min="3" max="150" step="1"></div>
-          <div class="calc-in calc-in-q"><span class="calc-k">Quantos contratos fecha hoje? <small class="calc-k-sub">por mês, sem a Manure</small></span><label class="calc-num"><input type="number" data-sim="atual" min="0" step="1"></label><input type="range" class="calc-rng" data-sim="atual" min="0" max="60" step="1"></div>
-        </div>
-        <div class="calc-card calc-funnel">
-          <div class="calc-row">
-            <div class="calc-row-top"><span>Leads <small>anúncios ÷ custo por lead</small></span><b id="calc-leads">0</b></div>
-            <div class="calc-bar"><i style="width:100%"></i></div>
-          </div>
-          <div class="calc-row" data-k="agend">
-            <div class="calc-row-top"><span>Agendam <em><input type="number" data-rate="agend" min="0" max="100">%</em></span><b data-ratec="agend">0</b></div>
-            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="agend"></i></div><input type="range" class="calc-rng" data-rate="agend" min="0" max="100" step="1"></div>
-          </div>
-          <div class="calc-row" data-k="pres">
-            <div class="calc-row-top"><span>Comparecem <em><input type="number" data-rate="pres" min="0" max="100">%</em></span><b data-ratec="pres">0</b></div>
-            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="pres"></i></div><input type="range" class="calc-rng" data-rate="pres" min="0" max="100" step="1"></div>
-          </div>
-          <div class="calc-row" data-k="fech">
-            <div class="calc-row-top"><span>Fecham <em><input type="number" data-rate="fech" min="0" max="100">%</em></span><b data-ratec="fech">0</b></div>
-            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="fech"></i></div><input type="range" class="calc-rng" data-rate="fech" min="0" max="100" step="1"></div>
-          </div>
-        </div>
-        <div class="calc-out">
-          <div class="calc-card calc-hero"><span class="calc-k">Contratos por mês</span><b id="calc-ct">0</b></div>
-          <div class="calc-card"><span class="calc-k">Faturamento por mês</span><b class="calc-fat" id="calc-fat">R$ 0</b></div>
-          <div class="calc-card"><span class="calc-k">Custo por contrato</span><b id="calc-cac">R$ 0</b></div>
-        </div>
-      </div>
     </div>
   </section>
 
