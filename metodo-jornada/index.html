@@ -6128,36 +6128,19 @@ body::after {
     </div>
   </section>
 
-  <section class="slide crm-slide" id="slide-35" data-label="Qualificação e agendamento">
+  <section class="slide crm-slide" id="slide-35" data-label="Comercial em números">
     <div class="glow glow-orange top-right"></div>
     <div class="slide-inner crm-layout">
       <div class="crm-head">
         <div>
           <p class="eyebrow">04 · Engrenagem comercial na prática</p>
-          <h2 class="section-title">Da qualificação ao <em>agendamento</em></h2>
-        </div>
-        <a class="crm-live" href="https://app.manure.marketing" target="_blank" rel="noopener">ver no sistema real ↗</a>
-      </div>
-      <div class="crm-browser">
-        <div class="crm-bar"><i></i><i></i><i></i><span>app.manure.marketing/ferraz-lima/leads</span></div>
-        <div class="crm-view"><iframe data-src="../crm.html?semtarefas" title="CRM"></iframe></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide crm-slide" id="slide-37" data-label="Engrenagem comercial · números">
-    <div class="glow glow-orange top-right"></div>
-    <div class="slide-inner crm-layout">
-      <div class="crm-head">
-        <div>
-          <p class="eyebrow">04 · Engrenagem comercial</p>
-          <h2 class="section-title">Os números que mostram onde <em>reinvestir</em></h2>
+          <h2 class="section-title">O seu comercial <em>em números</em></h2>
         </div>
         <a class="crm-live" href="https://app.manure.marketing" target="_blank" rel="noopener">ver no sistema real ↗</a>
       </div>
       <div class="crm-browser">
         <div class="crm-bar"><i></i><i></i><i></i><span>app.manure.marketing/ferraz-lima/metricas</span></div>
-        <div class="crm-view"><iframe data-src="../metricas.html" title="Painel comercial"></iframe></div>
+        <div class="crm-view"><iframe data-src="../metricas.html" title="CRM"></iframe></div>
       </div>
     </div>
   </section>
@@ -8733,15 +8716,6 @@ window.calcSeries = (r) => {
 // ===== O CRM na prática: o clone do sistema só carrega quando o slide chega perto =====
 (function () {
   const f = document.querySelector('#slide-35 iframe[data-src]');
-  if (!f) return;
-  new IntersectionObserver(([e], obs) => {
-    if (e.isIntersecting) { f.src = f.dataset.src; obs.disconnect(); }
-  }, { root: document.getElementById('track'), rootMargin: '100% 0px' }).observe(f.closest('.slide'));
-})();
-
-// ===== Dados: o painel de métricas só carrega quando o slide chega perto =====
-(function () {
-  const f = document.querySelector('#slide-37 iframe[data-src]');
   if (!f) return;
   new IntersectionObserver(([e], obs) => {
     if (e.isIntersecting) { f.src = f.dataset.src; obs.disconnect(); }
