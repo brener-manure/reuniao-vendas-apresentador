@@ -5279,6 +5279,8 @@ body::after {
 
 /* selo do Instagram fora do título dos criativos (área vazia, embaixo à esquerda) */
 #slide-26 .mock-wrap[data-step="1"] .fx-float-left { top: 67%; }
+/* investimento e oferta: valor sem cifrão, em fonte mais delicada */
+.pr-slide .pr-v, .deal-slide .pr-v { font-family: 'Instrument Serif', Georgia, serif; font-style: normal; font-weight: 400; font-size: 104px; letter-spacing: -1px; line-height: 1; }
 </style>
 </head>
 <body>
@@ -8786,7 +8788,7 @@ window.calcSeries = (r) => {
   // Valor total do período (parcela × meses), sem mostrar parcelamento.
   const card = (p, name, best) => `<div class="pr-card${best ? ' best' : ''}">
       <span class="pr-name">${name}</span>
-      <div class="pr-price"><span class="pr-x">R$</span><span class="pr-v">${num(p.total || p.parcela * p.x)}</span></div>
+      <div class="pr-price"><span class="pr-v">${num(p.total || p.parcela * p.x)}</span></div>
       <div class="pr-cash">${p.note || `valor total de <b>${p.x} meses</b> de assessoria`}</div>
     </div>`;
   const slide = plans.closest('.slide');
@@ -8799,9 +8801,9 @@ window.calcSeries = (r) => {
     const html = (fn) => list.map(([p, name], i) => card(fn(p), name, i === list.length - 1)).join('');
     plans.innerHTML = html((p) => p);
     plans.classList.toggle('single', list.length === 1);
-    // Condição desta reunião: 10% abaixo do investimento normal.
+    // Condição desta reunião: 10% abaixo do investimento normal (o desconto não aparece escrito).
     const total = (p) => p.total || p.parcela * p.x;
-    const off = (p) => ({ x: p.x, total: Math.round(total(p) * 0.9), note: `<b>10% de desconto</b> · de ${num(total(p))} por` });
+    const off = (p) => ({ x: p.x, total: Math.round(total(p) * 0.9) });
     deal.innerHTML = html(off);
     deal.classList.toggle('single', list.length === 1);
     apply();
