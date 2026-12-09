@@ -5280,6 +5280,11 @@ body::after {
 /* selo do Instagram fora do título dos criativos (área vazia, embaixo à esquerda) */
 #slide-26 .mock-wrap[data-step="1"] .fx-float-left { top: 67%; }
 
+/* stories do passo a passo: setas de vai e volta */
+.fx-story-nav { position: absolute; top: 40%; transform: translateY(-50%); z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(0,0,0,0.45); color: #fff; cursor: pointer; opacity: 0.85; transition: opacity .2s, background .2s; }
+.fx-story-nav:hover { opacity: 1; background: var(--accent); color: #111; }
+.fx-story-nav svg { width: 18px; height: 18px; }
+.fx-story-prev { left: 8px; } .fx-story-next { right: 8px; }
 /* ===== Uma fonte só (Inter): títulos 900, subtítulos 700, texto 400 em toda a apresentação ===== */
 :root { --font-display: 'Inter', sans-serif; --font-accent: 'Inter', sans-serif; --font-body: 'Inter', sans-serif; }
 body, h1, h2, h3, h4, p, span, b, em, li, button, input, .section-title, .section-title em, .paths-title, .paths-title em,
@@ -5298,6 +5303,10 @@ html body .slide .eyebrow, html body .slide h3, html body .slide .flow-copy-titl
 html body .slide .hero-heading-sub, html body .slide .pace-title-line1, html body .slide .pace-row-label, html body .slide .cs-k,
 html body .slide .pr-name, html body .slide .dl-t, html body .slide .mx-ad-tag, html body .slide .hero-badge { font-weight: 700 !important; }
 html body .slide .pace-row-badge { font-weight: 900 !important; }
+html body .slide .cs-big, html body .slide .cs-big *, html body .slide .cs-fun-row b, html body .slide .cs-roi strong, html body .slide .cs-roi strong em,
+html body .slide .calc-row-top b, html body .slide .calc-card b, html body .slide .calc-num input, html body .slide .vv-big, html body .slide .pr-v,
+html body .slide .stat-number, html body .slide [data-n] { font-weight: 900 !important; }
+html body .slide .cs-big { font-size: 38px !important; letter-spacing: -0.02em; }
 html body .slide .flow-copy-title { font-weight: 900 !important; }
 html body .slide .flow-copy-title em, html body .slide .section-title em, html body .slide h2 em { font-weight: inherit !important; }
 #track p, #track li, #track .icp-quote, #track .cs-about, #track .pace-row-desc, #track .pr-cash, #track .cs-sub { font-weight: 400; }
@@ -5957,49 +5966,44 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
             <img src="../img/criativos/criativo-saude.jpg" alt="Criativo estático · Saúde">
             <span class="mx-ad-tag">Estático · Saúde</span>
           </div>
-          <div class="mx-ad mx-ad-static" data-niche="Trabalhista · Andrade &amp; Ferreira" data-hook="Cargo de confiança trabalhando 12 horas?">
-            <img src="../img/criativos/criativo-andrade-cargo-confianca.jpg" alt="Criativo estático · Trabalhista · Andrade &amp; Ferreira" loading="lazy">
-            <span class="mx-ad-tag">Estático · Trabalhista</span>
-          </div>
-          <div class="mx-ad mx-ad-static" data-niche="Previdenciário" data-hook="Sofreu um acidente e ficou com sequela? Você pode ter direito ao auxílio-acidente.">
-            <img src="../img/criativos/criativo-auxilio-acidente.jpg" alt="Criativo estático · Previdenciário" loading="lazy">
-            <span class="mx-ad-tag">Estático · Previdenciário</span>
-          </div>
-          <div class="mx-ad mx-ad-static" data-niche="Securitário" data-hook="A seguradora está demorando para pagar sua indenização?">
-            <img src="../img/criativos/criativo-seguradora.jpg" alt="Criativo estático · Securitário" loading="lazy">
-            <span class="mx-ad-tag">Estático · Securitário</span>
-          </div>
-          <div class="mx-ad mx-ad-static" data-niche="Bancário" data-hook="Empréstimos que nunca terminam?">
-            <img src="../img/criativos/criativo-bancario-emprestimos.jpg" alt="Criativo estático · Bancário" loading="lazy">
-            <span class="mx-ad-tag">Estático · Bancário</span>
-          </div>
           <div class="mx-ad" data-niche="Trabalhista · Andrade &amp; Ferreira" data-hook="“Se você recebe ordens e cumpre horário, merece ter a carteira assinada.”">
             <video src="../vid/andrade-vinculo.mp4" poster="../vid/andrade-vinculo.jpg" playsinline preload="none"></video>
             <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <span class="mx-ad-tag">Vídeo · Trabalhista</span>
+          </div>
+          <div class="mx-ad mx-ad-static" data-niche="Trabalhista · Andrade &amp; Ferreira" data-hook="Cargo de confiança trabalhando 12 horas?">
+            <img src="../img/criativos/criativo-andrade-cargo-confianca.jpg" alt="Criativo estático · Trabalhista · Andrade &amp; Ferreira" loading="lazy">
+            <span class="mx-ad-tag">Estático · Trabalhista</span>
           </div>
           <div class="mx-ad" data-niche="Trabalhista" data-hook="“Você foi demitido da usina e passava o dia exposto a ruído e calor?”">
             <video src="../vid/insalubridade-usina.mp4" poster="../vid/insalubridade-usina.jpg" playsinline preload="none"></video>
             <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <span class="mx-ad-tag">Vídeo · Trabalhista</span>
           </div>
+          <div class="mx-ad mx-ad-static" data-niche="Previdenciário" data-hook="Sofreu um acidente e ficou com sequela? Você pode ter direito ao auxílio-acidente.">
+            <img src="../img/criativos/criativo-auxilio-acidente.jpg" alt="Criativo estático · Previdenciário" loading="lazy">
+            <span class="mx-ad-tag">Estático · Previdenciário</span>
+          </div>
           <div class="mx-ad" data-niche="Trabalhista" data-hook="“A empresa chama você de freelancer, mas exige horário fixo?”">
             <video src="../vid/vinculo-freelance.mp4" poster="../vid/vinculo-freelance.jpg" playsinline preload="none"></video>
             <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <span class="mx-ad-tag">Vídeo · Trabalhista</span>
+          </div>
+          <div class="mx-ad mx-ad-static" data-niche="Securitário" data-hook="A seguradora está demorando para pagar sua indenização?">
+            <img src="../img/criativos/criativo-seguradora.jpg" alt="Criativo estático · Securitário" loading="lazy">
+            <span class="mx-ad-tag">Estático · Securitário</span>
           </div>
           <div class="mx-ad" data-niche="Trabalhista bancário" data-hook="“Voltou do afastamento médico e foi demitido do banco?”">
             <video src="../vid/bancario-estabilidade.mp4" poster="../vid/bancario-estabilidade.jpg" playsinline preload="none"></video>
             <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <span class="mx-ad-tag">Vídeo · Bancário</span>
           </div>
+          <div class="mx-ad mx-ad-static" data-niche="Bancário" data-hook="Empréstimos que nunca terminam?">
+            <img src="../img/criativos/criativo-bancario-emprestimos.jpg" alt="Criativo estático · Bancário" loading="lazy">
+            <span class="mx-ad-tag">Estático · Bancário</span>
+          </div>
           <div class="mx-ad" data-niche="Previdenciário" data-hook="“O INSS não quer que você saiba disso.”">
             <video src="../vid/auxilio-acidente.mp4" poster="../vid/auxilio-acidente.jpg" playsinline preload="none"></video>
-            <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="mx-ad-tag">Vídeo · Previdenciário</span>
-          </div>
-          <div class="mx-ad" data-niche="Previdenciário" data-hook="“Você já sofreu um acidente no decorrer da sua vida?”">
-            <video src="../vid/pinheiro.mp4" poster="../vid/pinheiro.jpg" playsinline preload="none"></video>
             <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <span class="mx-ad-tag">Vídeo · Previdenciário</span>
           </div>
@@ -6007,14 +6011,15 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
             <img src="../img/criativos/criativo-1.jpg" alt="Criativo estático · Trabalhista" loading="lazy">
             <span class="mx-ad-tag">Estático · Trabalhista</span>
           </div>
+          <div class="mx-ad" data-niche="Previdenciário" data-hook="“Você já sofreu um acidente no decorrer da sua vida?”">
+            <video src="../vid/pinheiro.mp4" poster="../vid/pinheiro.jpg" playsinline preload="none"></video>
+            <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="mx-ad-tag">Vídeo · Previdenciário</span>
+          </div>
           <div class="mx-ad" data-niche="Bancário" data-hook="“Recebeu uma notificação do banco e teme perder seu carro?”">
             <video src="../vid/debora.mp4" poster="../vid/debora.jpg" playsinline preload="none"></video>
             <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
             <span class="mx-ad-tag">Vídeo · Bancário</span>
-          </div>
-          <div class="mx-ad mx-ad-static" data-niche="Direito agrário" data-hook="“O banco está me pressionando para renegociar o financiamento rural. Devo aceitar?”">
-            <img src="../img/criativos/criativo-3.jpg" alt="Criativo estático · Direito agrário" loading="lazy">
-            <span class="mx-ad-tag">Estático · Direito agrário</span>
           </div>
           <div class="mx-ad" data-niche="Holding" data-hook="“Seu planejamento sucessório foi feito com regras que podem não valer mais?”">
             <video src="../vid/guilherme.mp4" poster="../vid/guilherme.jpg" playsinline preload="none"></video>
@@ -6294,12 +6299,16 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
               <div class="fx-phone fx-story">
                 <div class="fx-story-imgs">
                   <img src="../img/criativos/criativo-saude.jpg" alt="Anúncio estático · Saúde" class="on">
-                  <video src="../vid/debora.mp4" poster="../vid/debora.jpg" muted playsinline preload="none" data-ms="6000"></video>
-                  <img src="../img/criativos/criativo-3.jpg" alt="Anúncio estático · Direito agrário">
-                  <video src="../vid/guilherme.mp4" poster="../vid/guilherme.jpg" muted playsinline preload="none" data-ms="6000"></video>
+                  <video src="../vid/bancario-estabilidade.mp4" poster="../vid/bancario-estabilidade.jpg" muted playsinline preload="none" data-ms="7000"></video>
+                  <img src="../img/criativos/criativo-seguradora.jpg" alt="Anúncio estático · Securitário">
+                  <video src="../vid/andrade-vinculo.mp4" poster="../vid/andrade-vinculo.jpg" muted playsinline preload="none" data-ms="7000"></video>
+                  <img src="../img/criativos/criativo-andrade-cargo-confianca.jpg" alt="Anúncio estático · Trabalhista">
+                  <video src="../vid/auxilio-acidente.mp4" poster="../vid/auxilio-acidente.jpg" muted playsinline preload="none" data-ms="7000"></video>
                 </div>
+                <button type="button" class="fx-story-nav fx-story-prev" aria-label="Anúncio anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+                <button type="button" class="fx-story-nav fx-story-next" aria-label="Próximo anúncio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
                 <div class="fx-story-shade"></div>
-                <div class="fx-story-bars"><i></i><i></i><i></i><i></i></div>
+                <div class="fx-story-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 <div class="fx-story-head"><span class="fx-avatar">A</span><div><b>seuescritorio.adv</b><span>Patrocinado</span></div><span class="fx-story-x">×</span></div>
                 <div class="fx-story-cta">Saiba mais <span>›</span></div>
               </div>
@@ -6533,7 +6542,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
           <p class="cs-about">Escritório trabalhista com contratos de ticket alto, em média R$ 17 mil cada.</p>
         </div>
       </div>
-      <div class="cs-story" data-inv="1800" data-leads="95" data-reun="38" data-contr="8" data-tk="17000" data-fat="136000">
+      <div class="cs-story" data-inv="1800" data-leads="95" data-reun="28" data-contr="8" data-tk="17000" data-fat="136000">
         <div class="cs-card cs-s1" data-s="1">
           <span class="cs-k">1 · Investiu em anúncios</span>
           <b class="cs-big" data-n="1800" data-f="brl">R$ 1.800</b>
@@ -6544,7 +6553,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
           <span class="cs-k">2 · O que esse valor gerou</span>
           <div class="cs-fun">
             <div class="cs-fun-row"><span>Leads</span><i style="--w:100%"></i><b data-n="95">95</b></div>
-            <div class="cs-fun-row"><span>Consultas</span><i style="--w:40%"></i><b data-n="38">38</b></div>
+            <div class="cs-fun-row"><span>Consultas</span><i style="--w:29%"></i><b data-n="28">28</b></div>
             <div class="cs-fun-row hi"><span>Contratos</span><i style="--w:9%"></i><b data-n="8">8</b></div>
           </div>
         </div>
@@ -7388,7 +7397,14 @@ if (flowDiagram) {
       const items = Array.from(w.querySelectorAll('.fx-story-imgs > img, .fx-story-imgs > video'));
       const bars = Array.from(w.querySelectorAll('.fx-story-bars i'));
       const dur = (el) => Number(el.dataset.ms) || 2800;
-      let k = 0;
+      let k = 0, timer = null;
+      const go = (n) => { if (timer) clearTimeout(timer); k = (n + items.length) % items.length; show(); };
+      w.__storyGo = (d) => go(k + d);
+      if (!w.dataset.navBound) {
+        w.dataset.navBound = '1';
+        w.querySelector('.fx-story-prev').addEventListener('click', (e) => { e.stopPropagation(); if (w.__storyGo) w.__storyGo(-1); });
+        w.querySelector('.fx-story-next').addEventListener('click', (e) => { e.stopPropagation(); if (w.__storyGo) w.__storyGo(1); });
+      }
       const show = () => {
         items.forEach((el, i) => {
           el.classList.toggle('on', i === k);
@@ -7400,7 +7416,7 @@ if (flowDiagram) {
         void bars[k].offsetWidth;
         bars[k].style.setProperty('--fx-bar-ms', dur(items[k]) + 'ms');
         bars[k].classList.add('run');
-        fxLater(() => { k = (k + 1) % items.length; show(); }, dur(items[k]));
+        timer = setTimeout(() => { k = (k + 1) % items.length; show(); }, dur(items[k])); fxTimers.push(timer);
       };
       show();
     },
