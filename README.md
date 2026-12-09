@@ -6,6 +6,8 @@ Apresentação da reunião de vendas, publicada no GitHub Pages. Abra o `index.h
 
 - **Versão enxuta (`enxuta/`):** cópia da `nova/` com 19 slides em vez de 23. Abre direto no projeto completo, sem a tela de escolha de plano. Depois de Quanto vale? vêm A conta do seu escritório e os três cases em sequência (Natália Mamoto, Pinheiro & Pinheiro, Andrade Ferreira) e depois Quem já vive esses resultados, O que você recebe, 2 Caminhos (as pílulas) e O que esse caminho representa para o seu escritório (puxa o resultado da calculadora), antes do investimento. O CRM na prática (Qualificação e agendamento) continua no roteiro. Os slides cortados ficam de reserva, escondidos: Quebra de objeção e Próximos 6 meses. `Shift` mostra ou esconde a reserva. O bloco comercial se chama Motor Comercial, como na proposta padrão. O contador conta só os slides visíveis.
 
+- **Três versões do método (`metodo-previsivel/`, `metodo-jornada/`, `metodo-ciclo/`):** cópias da `enxuta/` sem o Método TESE. As três usam as mesmas 4 etapas: 1 Tese (com os anúncios), 2 Autoridade, 3 Comercial e 4 Dados. Os Dados ganharam um slide próprio, com o painel de métricas (`metricas.html`) logo depois do CRM. Só muda a abertura do método: "Aquisição Jurídica Previsível", "Do anúncio à assinatura" e "Ciclo do Contrato".
+
 - **Teclas:** setas passam os slides, `1`, `2` e `3` trocam a faixa de preço, `A` e `B` trocam o perfil do lead, `C` esconde ou mostra a calculadora e o bloco "Quanto vale", `P` abre o modo apresentador, `N` as notas e `M` o mapa.
 - **Preços:** objeto `TIERS` em `index.html`.
 - **Clones do app Manure AI:** `crm.html` e `metricas.html`, com o layout em `app.js` e `app.css`.
