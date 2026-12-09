@@ -6,7 +6,7 @@
 <title>Manure · Apresentação Comercial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #0A0A0B;
@@ -5280,19 +5280,26 @@ body::after {
 /* selo do Instagram fora do título dos criativos (área vazia, embaixo à esquerda) */
 #slide-26 .mock-wrap[data-step="1"] .fx-float-left { top: 67%; }
 
-/* ===== Uma fonte só (Poppins) em toda a apresentação ===== */
-:root { --font-display: 'Poppins', sans-serif; --font-accent: 'Poppins', sans-serif; --font-body: 'Poppins', sans-serif; }
+/* ===== Uma fonte só (Inter): títulos 900, subtítulos 700, texto 400 em toda a apresentação ===== */
+:root { --font-display: 'Inter', sans-serif; --font-accent: 'Inter', sans-serif; --font-body: 'Inter', sans-serif; }
 body, h1, h2, h3, h4, p, span, b, em, li, button, input, .section-title, .section-title em, .paths-title, .paths-title em,
 .impl-title, .impl-title em, .pace-title-line1, .pace-title-line1 em, .pace-title-line2, .objection-title, .objection-title em,
 .plan-name em, .password-title em, .hero-heading, .hero-heading em, .pr-v, .pr-x, .vv-big, .stat-number, .step-number,
-.icp-quote em, .calc-modal-title em, strong, #track strong { font-family: 'Poppins', sans-serif !important; }
+.icp-quote em, .calc-modal-title em, strong, #track strong { font-family: 'Inter', sans-serif !important; }
 em { font-style: normal !important; }
 html body .slide .section-title, html body .slide .paths-title, html body .slide .impl-title, html body .slide .objection-title,
-html body .slide .flow-title, html body .slide .flow-copy-title, html body .pace-title-line2 { font-weight: 600 !important; letter-spacing: -0.02em !important; text-transform: none !important; }
-#track em, #track .slide em, #calc-modal em { font-style: normal !important; font-weight: inherit !important; letter-spacing: inherit !important; font-family: 'Poppins', sans-serif !important; }
+html body .slide .flow-title, html body .slide .flow-copy-title, html body .pace-title-line2 { font-weight: 900 !important; letter-spacing: -0.03em !important; text-transform: none !important; }
+#track em, #track .slide em, #calc-modal em { font-style: normal !important; font-weight: inherit !important; letter-spacing: inherit !important; font-family: 'Inter', sans-serif !important; }
 .pace-title-line1 em { font-size: 1.15em !important; font-weight: 600 !important; }
 #track .icp-quote em { font-size: inherit !important; }
 .pr-v, .vv-big, .stat-number { font-weight: 700 !important; letter-spacing: -0.03em !important; }
+html body .slide .hero-heading-main, html body .slide h1, html body .slide h2 { font-weight: 900 !important; }
+html body .slide .eyebrow, html body .slide h3, html body .slide .flow-copy-title, html body .slide .hero-heading-kicker,
+html body .slide .hero-heading-sub, html body .slide .pace-title-line1, html body .slide .pace-row-label, html body .slide .cs-k,
+html body .slide .pr-name, html body .slide .dl-t, html body .slide .mx-ad-tag, html body .slide .hero-badge { font-weight: 700 !important; }
+html body .slide .flow-copy-title { font-weight: 900 !important; }
+html body .slide .flow-copy-title em, html body .slide .section-title em, html body .slide h2 em { font-weight: inherit !important; }
+#track p, #track li, #track .icp-quote, #track .cs-about, #track .pace-row-desc, #track .pr-cash, #track .cs-sub { font-weight: 400; }
 </style>
 </head>
 <body>
@@ -5351,10 +5358,9 @@ html body .slide .flow-title, html body .slide .flow-copy-title, html body .pace
     <div class="slide-inner hero-content hero-premium">
       <span class="hero-badge">+185 escritórios escalados no país</span>
       <h1 class="hero-heading">
-        <span class="hero-line hero-heading-kicker" style="--d:0.25s"><span>A maior assessoria de</span></span>
-        <span class="hero-line hero-heading-main" style="--d:0.45s"><span>Marketing <span class="text-accent">e vendas</span></span></span>
-        <span class="hero-line hero-heading-sub" style="--d:0.7s"><span>para escritórios de advocacia</span></span>
-        <span class="hero-line hero-heading-sub hero-sub-em" style="--d:0.9s"><span><em>de todo o Brasil</em></span></span>
+        <span class="hero-line hero-heading-kicker" style="--d:0.25s"><span>A maior aceleradora de</span></span>
+        <span class="hero-line hero-heading-main" style="--d:0.45s"><span>Escritórios <span class="text-accent">jurídicos</span></span></span>
+        <span class="hero-line hero-heading-sub hero-sub-em" style="--d:0.7s"><span><em>do Brasil</em></span></span>
       </h1>
     </div>
     <div class="scroll-hint">role para descer</div>
@@ -5965,6 +5971,31 @@ html body .slide .flow-title, html body .slide .flow-copy-title, html body .pace
           <div class="mx-ad mx-ad-static" data-niche="Bancário" data-hook="Empréstimos que nunca terminam?">
             <img src="../img/criativos/criativo-bancario-emprestimos.jpg" alt="Criativo estático · Bancário" loading="lazy">
             <span class="mx-ad-tag">Estático · Bancário</span>
+          </div>
+          <div class="mx-ad" data-niche="Trabalhista · Andrade &amp; Ferreira" data-hook="“Se você recebe ordens e cumpre horário, merece ter a carteira assinada.”">
+            <video src="../vid/andrade-vinculo.mp4" poster="../vid/andrade-vinculo.jpg" playsinline preload="none"></video>
+            <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="mx-ad-tag">Vídeo · Trabalhista</span>
+          </div>
+          <div class="mx-ad" data-niche="Trabalhista" data-hook="“Você foi demitido da usina e passava o dia exposto a ruído e calor?”">
+            <video src="../vid/insalubridade-usina.mp4" poster="../vid/insalubridade-usina.jpg" playsinline preload="none"></video>
+            <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="mx-ad-tag">Vídeo · Trabalhista</span>
+          </div>
+          <div class="mx-ad" data-niche="Trabalhista" data-hook="“A empresa chama você de freelancer, mas exige horário fixo?”">
+            <video src="../vid/vinculo-freelance.mp4" poster="../vid/vinculo-freelance.jpg" playsinline preload="none"></video>
+            <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="mx-ad-tag">Vídeo · Trabalhista</span>
+          </div>
+          <div class="mx-ad" data-niche="Trabalhista bancário" data-hook="“Voltou do afastamento médico e foi demitido do banco?”">
+            <video src="../vid/bancario-estabilidade.mp4" poster="../vid/bancario-estabilidade.jpg" playsinline preload="none"></video>
+            <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="mx-ad-tag">Vídeo · Bancário</span>
+          </div>
+          <div class="mx-ad" data-niche="Previdenciário" data-hook="“O INSS não quer que você saiba disso.”">
+            <video src="../vid/auxilio-acidente.mp4" poster="../vid/auxilio-acidente.jpg" playsinline preload="none"></video>
+            <span class="mx-ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="mx-ad-tag">Vídeo · Previdenciário</span>
           </div>
           <div class="mx-ad" data-niche="Previdenciário" data-hook="“Você já sofreu um acidente no decorrer da sua vida?”">
             <video src="../vid/pinheiro.mp4" poster="../vid/pinheiro.jpg" playsinline preload="none"></video>
