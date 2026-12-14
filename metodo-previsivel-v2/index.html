@@ -5319,6 +5319,9 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
 
 /* ===== Painéis dos 3 princípios ===== */
 .sub-slide:not(.sub-open) { display: none !important; }
+.sub-slide.sub-open { position: fixed !important; inset: 0; width: 100vw; height: 100vh; z-index: 40; background: var(--bg); animation: subIn .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes subIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+body.sub-showing #track { overflow-y: hidden; }
 .hub-layout { max-width: 1240px; }
 .hub-head { text-align: center; margin-bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .hub-pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(238,204,17,0.4); background: rgba(238,204,17,0.08); padding: 6px 14px; border-radius: 999px; }
@@ -5445,6 +5448,25 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
 
 <nav class="dots" id="dots"></nav>
 
+<script>
+// Telas de detalhe abrem por cima da apresentação (position: fixed). Observadores que usam a rolagem
+// da apresentação como referência passam a usar a tela inteira quando o alvo é uma dessas telas.
+(function () {
+  const IO = window.IntersectionObserver;
+  if (!IO) return;
+  window.IntersectionObserver = function (cb, opts) {
+    const real = new IO(cb, opts);
+    if (!opts || !opts.root) return real;
+    const vp = new IO(cb, Object.assign({}, opts, { root: null }));
+    return {
+      observe(t) { (t.closest && t.closest('.sub-slide') ? vp : real).observe(t); },
+      unobserve(t) { real.unobserve(t); vp.unobserve(t); },
+      disconnect() { real.disconnect(); vp.disconnect(); },
+      takeRecords() { return real.takeRecords().concat(vp.takeRecords()); },
+    };
+  };
+})();
+</script>
 <main id="track">
 
   <section class="slide" id="slide-1" data-label="Início">
@@ -7007,7 +7029,7 @@ function updateActiveSlide() {
   if (!slideHeight) return;
   // Versão enxuta: contador, bolinhas e barra contam só os slides visíveis
   // (os de reserva ficam escondidos até apertar Shift).
-  const visible = slides.filter((sl) => getComputedStyle(sl).display !== 'none');
+  const visible = slides.filter((sl) => getComputedStyle(sl).display !== 'none' && !sl.classList.contains('sub-slide'));
   dots.forEach((d, i) => { d.style.display = visible.includes(slides[i]) ? '' : 'none'; });
   counterTotal.textContent = String(visible.length).padStart(2, '0');
   const index = Math.round(track.scrollTop / slideHeight);
@@ -9025,53 +9047,68 @@ window.calcSeries = (r) => {
 
 
 // ===== Painéis dos 3 princípios =====
-// As telas de detalhe (.sub-slide) ficam fora da sequência: só aparecem ao clicar no item do painel.
-// Rolar para fora de uma tela de detalhe (ou clicar em voltar) fecha a tela e segue para o próximo princípio.
+// As telas de detalhe (.sub-slide) nunca entram na sequência da apresentação.
+// Clicar no item do painel abre a tela por cima (como uma camada); a rolagem de fundo não muda.
+// Voltar, Esc ou rolar para cima fecham e deixam você no painel; rolar para baixo fecha e segue para o próximo princípio.
 (function () {
   const subs = Array.from(document.querySelectorAll('.sub-slide'));
-  const jump = (top) => track.scrollTo({ top, behavior: 'instant' });
-  const closeSub = (sub) => {
-    if (!sub.classList.contains('sub-open')) return;
-    const above = sub.offsetTop < track.scrollTop;
-    const h = sub.offsetHeight;
-    const top = track.scrollTop;
-    sub.classList.remove('sub-open');
-    if (above) jump(top - h);
+  let open = null, parent = null, lock = 0;
+  const visibleSlides = () => slides.filter((sl) => getComputedStyle(sl).display !== 'none' && !sl.classList.contains('sub-slide'));
+  const close = (dir) => {
+    if (!open) return;
+    open.classList.remove('sub-open');
+    open = null;
+    document.body.classList.remove('sub-showing');
+    if (dir > 0 && parent) {
+      const vis = visibleSlides();
+      const next = vis[vis.indexOf(parent) + 1];
+      if (next) next.scrollIntoView({ behavior: 'smooth' });
+    }
     updateActiveSlide();
   };
-  const current = () => {
-    const visible = slides.filter((sl) => getComputedStyle(sl).display !== 'none');
-    return visible[Math.round(track.scrollTop / (track.clientHeight || window.innerHeight))];
+  const show = (sub) => {
+    if (open) open.classList.remove('sub-open');
+    const back = sub.querySelector('.hub-back');
+    parent = back ? document.getElementById(back.dataset.go) : null;
+    sub.classList.add('sub-open', 'is-live');
+    open = sub;
+    document.body.classList.add('sub-showing');
+    lock = Date.now() + 700;
   };
-  let opening = null, openTimer;
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-go]');
     if (!el) return;
     const target = document.getElementById(el.dataset.go);
     if (!target) return;
     e.preventDefault();
-    if (target.classList.contains('sub-slide')) {
-      subs.forEach((s) => { if (s !== target) closeSub(s); });
-      target.classList.add('sub-open');
-      updateActiveSlide();
-      opening = target;
-      clearTimeout(openTimer);
-      openTimer = setTimeout(() => { opening = null; }, 1500);
-      requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth' }));
-    } else {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (target.classList.contains('sub-slide')) { show(target); return; }
+    if (open) { close(0); if (target === parent) return; }
+    target.scrollIntoView({ behavior: 'smooth' });
   });
-  // Quando a rolagem para num slide que não é a tela de detalhe aberta, ela se fecha.
-  let t;
-  track.addEventListener('scroll', () => {
-    clearTimeout(t);
-    t = setTimeout(() => {
-      const cur = current();
-      if (opening) { if (cur === opening) opening = null; else return; }
-      subs.forEach((s) => { if (s !== cur) closeSub(s); });
-    }, 180);
-  });
+  // Com a tela aberta, rolagem e setas não mexem no fundo: só fecham a tela.
+  window.addEventListener('wheel', (e) => {
+    if (!open) return;
+    e.preventDefault();
+    if (Date.now() < lock || Math.abs(e.deltaY) < 12) return;
+    lock = Date.now() + 900;
+    close(e.deltaY > 0 ? 1 : -1);
+  }, { passive: false, capture: true });
+  window.addEventListener('keydown', (e) => {
+    if (!open) return;
+    const down = ['ArrowDown', 'PageDown', ' ', 'ArrowRight'].includes(e.key);
+    const up = ['ArrowUp', 'PageUp', 'ArrowLeft', 'Escape', 'Backspace'].includes(e.key);
+    if (!down && !up) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    close(down ? 1 : -1);
+  }, true);
+  let ty = null;
+  window.addEventListener('touchstart', (e) => { if (open) ty = e.touches[0].clientY; }, { passive: true, capture: true });
+  window.addEventListener('touchend', (e) => {
+    if (!open || ty === null) return;
+    const dy = ty - e.changedTouches[0].clientY; ty = null;
+    if (Math.abs(dy) > 60) close(dy > 0 ? 1 : -1);
+  }, { passive: true, capture: true });
 })();
 </script>
 </body>
