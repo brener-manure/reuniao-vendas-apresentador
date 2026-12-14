@@ -4540,7 +4540,11 @@ body::after {
   background: linear-gradient(135deg, rgba(238,204,17,0.2), rgba(156,122,0,0.05)); box-shadow: 0 14px 40px -16px rgba(238,204,17,0.6); }
 .mx-train b { display: block; color: var(--accent-light); font-size: 15px; margin-bottom: 4px; }
 .mx-train span { font-size: 13px; color: var(--white); line-height: 1.5; }
-.method-detail-slide#slide-12 .letter-text-col { max-width: 560px; }
+.method-detail-slide#slide-12 .letter-text-col { max-width: 580px; }
+#slide-12 .icp-quote { font-size: 16px; }
+#slide-12 .bo-list { margin-top: 16px; gap: 8px; }
+#slide-12 .bo-list li { padding: 10px 12px 10px 14px; }
+@media (max-height: 820px) { #slide-12 .bo-list span { display: none; } #slide-12 .section-title { font-size: 44px; } }
 #slide-12 .section-title { margin-bottom: 14px; }
 #slide-12 .mx-flow { gap: 6px; margin-top: 16px; }
 #slide-12 .mx-flow li { padding: 7px 14px 7px 50px; }
@@ -5312,6 +5316,68 @@ html body .slide .cs-big { font-size: 38px !important; letter-spacing: -0.02em; 
 html body .slide .flow-copy-title { font-weight: 900 !important; }
 html body .slide .flow-copy-title em, html body .slide .section-title em, html body .slide h2 em { font-weight: inherit !important; }
 #track p, #track li, #track .icp-quote, #track .cs-about, #track .pace-row-desc, #track .pr-cash, #track .cs-sub { font-weight: 400; }
+
+/* ===== Painéis dos 3 princípios ===== */
+.hub-layout { max-width: 1240px; }
+.hub-head { text-align: center; margin-bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.hub-pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(238,204,17,0.4); background: rgba(238,204,17,0.08); padding: 6px 14px; border-radius: 999px; }
+.hub-slide .section-title { margin: 0; }
+.hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+.hub-card, .hub-row, .hub-back { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.hub-card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 30px 32px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.09); background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)); box-shadow: 0 30px 70px -30px rgba(0,0,0,0.9); transition: transform .35s cubic-bezier(.2,.9,.3,1.2), border-color .3s ease, box-shadow .3s ease, background .3s ease; }
+.hub-card:hover { transform: translateY(-6px); border-color: rgba(238,204,17,0.55); background: linear-gradient(160deg, rgba(238,204,17,0.1), rgba(255,255,255,0.015)); box-shadow: 0 30px 80px -24px rgba(238,204,17,0.35); }
+.hub-card h3 { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.hub-card p { font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+.hub-icon { width: 44px; height: 44px; flex: 0 0 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(238,204,17,0.1); border: 1px solid rgba(238,204,17,0.3); color: var(--accent); }
+.hub-icon svg { width: 22px; height: 22px; }
+.hub-go { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--accent); }
+.hub-go svg { width: 16px; height: 16px; transition: transform .3s ease; }
+.hub-card:hover .hub-go svg, .hub-row:hover .hub-arrow svg { transform: translateX(5px); }
+.hub-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hub-chips i { font-style: normal; font-size: 12px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.8); }
+.hub-chips i:last-child { border-style: dashed; color: var(--text-muted); }
+.hub-panel { display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.09); background: linear-gradient(160deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)); }
+.hub-panel-title { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,0.75); padding: 2px 6px 6px; }
+.hub-row { flex: 1; display: flex; align-items: center; gap: 16px; padding: 20px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.07); background: rgba(10,10,11,0.5); transition: transform .3s cubic-bezier(.2,.9,.3,1.2), border-color .3s ease, background .3s ease; }
+.hub-row:hover { transform: translateX(6px); border-color: rgba(238,204,17,0.55); background: rgba(238,204,17,0.07); }
+.hub-row-text { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.hub-row-text b { font-size: 19px; font-weight: 700; }
+.hub-row-text span { font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+.hub-arrow { color: var(--accent); display: inline-flex; }
+.hub-arrow svg { width: 20px; height: 20px; transition: transform .3s ease; }
+.hub-split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
+.hub-text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.hub-quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 20px; display: flex; flex-direction: column; gap: 8px; }
+.hub-quote p { font-size: 17px; line-height: 1.55; color: rgba(255,255,255,0.78); }
+.hub-quote strong { font-size: 20px; line-height: 1.4; font-weight: 700; color: var(--white); }
+.hub-stack { display: flex; flex-direction: column; gap: 18px; }
+.hub-stack .hub-card { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 16px; padding: 26px 28px; }
+.hub-stack .hub-card h3 { flex: 1; }
+.hub-stack .hub-card p, .hub-stack .hub-card .hub-go { flex-basis: 100%; }
+.hub-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.hub-list li { display: flex; align-items: center; gap: 14px; font-size: 15.5px; color: rgba(255,255,255,0.85); }
+.hub-list .hub-icon { width: 36px; height: 36px; flex-basis: 36px; border-radius: 10px; }
+.hub-list .hub-icon svg { width: 18px; height: 18px; }
+.hub-engine { padding: 34px 34px 30px; border-color: rgba(238,204,17,0.3); background: linear-gradient(160deg, rgba(238,204,17,0.09), rgba(255,255,255,0.015) 60%); }
+.hub-gargalos { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding: 20px 22px; border-radius: 16px; background: rgba(10,10,11,0.6); border: 1px solid rgba(255,255,255,0.07); }
+.hub-gl-title { font-size: 11.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 2px; }
+.hub-gargalos div { display: flex; align-items: baseline; gap: 8px; font-size: 14.5px; }
+.hub-gargalos div::before { content: "›"; color: var(--accent); font-weight: 700; }
+.hub-gargalos div b { font-weight: 600; color: var(--white); }
+.hub-gargalos div span { color: var(--text-muted); }
+.hub-gargalos div span::before { content: "· "; }
+.hub-gargalos em { font-style: normal; margin-top: 8px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.hub-back { position: absolute; bottom: 30px; left: 40px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(10,10,11,0.6); font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.8); transition: border-color .25s ease, color .25s ease; }
+.hub-back svg { width: 15px; height: 15px; }
+.hub-back:hover { border-color: var(--accent); color: var(--accent); }
+.pace-card[data-go] { cursor: pointer; }
+/* Blindagem de objeções: lista de entregáveis */
+.bo-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.bo-list li { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); }
+.bo-list b { font-size: 13.5px; font-weight: 700; color: var(--white); }
+.bo-list span { font-size: 12px; line-height: 1.45; color: var(--text-muted); }
+#slide-12 .letter-text-col { max-width: 560px; }
+@media (max-width: 1100px) { .hub-grid, .hub-split { grid-template-columns: 1fr; gap: 20px; } .bo-list { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -5494,20 +5560,52 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
       </div>
       <div class="letter-card-col">
         <div class="pace-story">
-          <div class="pace-card" style="--i:0">
+          <div class="pace-card" style="--i:0" data-go="slide-p1">
             <span class="pace-row-badge">1</span>
             <span class="pace-row-content"><span class="pace-row-label">Inteligência de demanda qualificada</span><span class="pace-row-desc">A demanda certa, do cliente que pode fechar, na sua região</span></span>
           </div>
           <span class="icp-link" aria-hidden="true"></span>
-          <div class="pace-card" style="--i:1">
+          <div class="pace-card" style="--i:1" data-go="slide-p2">
             <span class="pace-row-badge">2</span>
             <span class="pace-row-content"><span class="pace-row-label">Comercial preparado</span><span class="pace-row-desc">Atendimento, qualificação e fechamento com processo</span></span>
           </div>
           <span class="icp-link" aria-hidden="true"></span>
-          <div class="pace-card" style="--i:2">
+          <div class="pace-card" style="--i:2" data-go="slide-p3">
             <span class="pace-row-badge">3</span>
             <span class="pace-row-content"><span class="pace-row-label">Previsibilidade matemática</span><span class="pace-row-desc">Números em cada etapa para saber quantos contratos vêm no mês</span></span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide hub-slide" id="slide-p1" data-label="Inteligência de demanda qualificada">
+    <div class="glow glow-orange top-left"></div>
+    <div class="slide-inner hub-layout">
+      <div class="hub-head">
+        <span class="hub-pill">Princípio 01</span>
+        <h2 class="section-title">Inteligência de <em>demanda qualificada</em></h2>
+      </div>
+      <div class="hub-grid">
+        <button type="button" class="hub-card hub-main" data-go="slide-9">
+          <span class="hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
+          <h3>Mapeamento do cliente ideal</h3>
+          <p>O erro número 1 na advocacia é atrair curiosos. A gente define a tese e desenha tudo para falar só com quem tem a dor que o seu escritório resolve.</p>
+          <span class="hub-chips"><i>Previdenciário</i><i>Trabalhista</i><i>Bancário</i><i>Família</i><i>Saúde</i><i>Tributário</i><i>Criminal</i><i>+ outras</i></span>
+          <span class="hub-go">Ver tese e cliente ideal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+        <div class="hub-panel">
+          <p class="hub-panel-title">Arquitetura de atração</p>
+          <button type="button" class="hub-row" data-go="slide-11">
+            <span class="hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+            <span class="hub-row-text"><b>Geração de autoridade</b><span>Quem vê o anúncio abre o seu perfil e encontra um especialista na causa dele, antes do primeiro contato.</span></span>
+            <span class="hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
+          <button type="button" class="hub-row" data-go="slide-10">
+            <span class="hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></span>
+            <span class="hub-row-text"><b>Estratégia de anúncios</b><span>Vídeos e criativos no Instagram e no Google que falam da dor do cliente e filtram quem pode fechar.</span></span>
+            <span class="hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </button>
         </div>
       </div>
     </div>
@@ -5617,11 +5715,12 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
         <circle cx="380.9" cy="722.5" r="3.6" fill="white" fill-opacity="0.18"/>
       </svg></div>
     <div class="glow glow-orange bottom-left"></div>
+    <button type="button" class="hub-back" data-go="slide-p1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Inteligência de demanda</button>
     <div class="slide-inner letter-layout">
       <div class="letter-text-col">
         <span class="step-number">01.</span>
-        <p class="eyebrow">Aquisição Jurídica Previsível</p>
-        <h2 class="section-title">Tese e <em>cliente ideal</em></h2>
+        <p class="eyebrow">Inteligência de demanda qualificada</p>
+        <h2 class="section-title">Mapeamento do <em>cliente ideal</em></h2>
         <p class="icp-quote">Antes de anunciar, a gente define <em>qual ação</em> vender e quem tem a dor que o seu escritório resolve.</p>
       </div>
       <div class="letter-card-col">
@@ -5645,7 +5744,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
           <div class="icp-stage icp-stage-niches">
             <span class="icp-step">02 · Teses com potencial</span>
             <div class="icp-chips">
-              <span data-icp="prev">Previdenciário</span><span data-icp="trab">Trabalhista</span><span data-icp="banc">Bancário</span><span data-icp="fam">Família</span><span data-icp="hold">Holding</span><span data-icp="inv">Inventário</span><span data-icp="civ">Cível</span><span data-icp="imob">Imobiliário</span><span class="more">+10</span>
+              <span data-icp="prev">Previdenciário</span><span data-icp="trab">Trabalhista</span><span data-icp="banc">Bancário</span><span data-icp="fam">Família</span><span data-icp="hold">Holding</span><span data-icp="inv">Inventário</span><span data-icp="civ">Cível</span><span data-icp="imob">Imobiliário</span><span data-icp="saude">Saúde</span><span data-icp="seg">Securitário</span><span data-icp="trib">Tributário</span><span data-icp="crim">Criminal</span><span data-icp="emp">Empresarial</span><span data-icp="serv">Servidor público</span><span class="more">+ outras</span>
             </div>
           </div>
           <span class="icp-link" aria-hidden="true"></span>
@@ -5769,10 +5868,11 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
         <circle cx="380.9" cy="722.5" r="3.6" fill="white" fill-opacity="0.18"/>
       </svg></div>
     <div class="glow glow-orange bottom-right"></div>
+    <button type="button" class="hub-back" data-go="slide-p1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Inteligência de demanda</button>
     <div class="slide-inner letter-layout">
       <div class="letter-text-col">
         <span class="step-number">02.</span>
-        <p class="eyebrow">Aquisição Jurídica Previsível</p>
+        <p class="eyebrow">Inteligência de demanda qualificada</p>
         <h2 class="section-title"><em>Autoridade</em></h2>
         <p class="icp-quote">Quando a comunicação é específica, o lead para de te ver como <em>mais um advogado</em> e passa a te ver como especialista.</p>
         <ol class="mx-steps">
@@ -5911,10 +6011,11 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
         <circle cx="380.9" cy="722.5" r="3.6" fill="white" fill-opacity="0.18"/>
       </svg></div>
     <div class="glow glow-orange top-right"></div>
+    <button type="button" class="hub-back" data-go="slide-p1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Inteligência de demanda</button>
     <div class="slide-inner letter-layout">
       <div class="letter-text-col">
         <span class="step-number">03.</span>
-        <p class="eyebrow">Aquisição Jurídica Previsível</p>
+        <p class="eyebrow">Inteligência de demanda qualificada</p>
         <h2 class="section-title">Anúncio <em>estratégico</em></h2>
         <p class="icp-quote">O anúncio não fala do seu escritório. Fala da <em>dor</em> do cliente, no canal onde ele já está.</p>
         <div class="mx-channels"><span><b>Instagram</b> Reels, Stories e Feed</span><span><b>Google</b> Pesquisa</span></div>
@@ -5997,7 +6098,53 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
     </div>
   </section>
 
-  <section class="slide method-detail-slide" id="slide-12" data-label="Estruturação comercial">
+  <section class="slide hub-slide" id="slide-p2" data-label="Comercial preparado">
+    <div class="glow glow-orange top-left"></div>
+    <div class="slide-inner hub-layout hub-split">
+      <div class="hub-text">
+        <span class="hub-pill">Princípio 02</span>
+        <h2 class="section-title">Comercial <em>preparado</em></h2>
+        <div class="hub-quote">
+          <p>A indicação já chega vendida. O lead da internet chega desconfiado.</p>
+          <strong>Atender os dois do mesmo jeito é o que derruba a sua conversão.</strong>
+        </div>
+      </div>
+      <div class="hub-stack">
+        <button type="button" class="hub-card" data-go="slide-crm">
+          <span class="hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6 6 0 0 1 3.5 5.5"/></svg></span>
+          <h3>Equipe preparada</h3>
+          <p>Um CRM onde cada lead tem dono, etapa e próximo passo. Sua equipe sabe com quem falar, e nada se perde entre o anúncio e a consulta.</p>
+          <span class="hub-go">Ver o CRM <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+        <button type="button" class="hub-card" data-go="slide-12">
+          <span class="hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <h3>Blindagem de objeções</h3>
+          <p>Treinamento ao vivo, scripts de WhatsApp e de ligação, quebra de objeções e acompanhamento semanal com a sua equipe.</p>
+          <span class="hub-go">Ver o treinamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide crm-slide" id="slide-crm" data-label="Equipe preparada: o CRM">
+    <div class="glow glow-orange top-right"></div>
+    <button type="button" class="hub-back" data-go="slide-p2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Comercial preparado</button>
+    <div class="slide-inner crm-layout">
+      <div class="crm-head">
+        <div>
+          <p class="eyebrow">Comercial preparado · Equipe preparada</p>
+          <h2 class="section-title">O CRM da sua <em>equipe</em></h2>
+        </div>
+        <a class="crm-live" href="https://app.manure.marketing" target="_blank" rel="noopener">ver no sistema real ↗</a>
+      </div>
+      <div class="crm-browser">
+        <div class="crm-bar"><i></i><i></i><i></i><span>app.manure.marketing/ferraz-lima/leads</span></div>
+        <div class="crm-view"><iframe data-src="../crm.html" title="CRM"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide method-detail-slide" id="slide-12" data-label="Blindagem de objeções">
     <div class="globe-bg globe-bg-soft"><svg viewBox="0 0 1600 900" fill="none">
         <circle cx="284.2" cy="292.2" r="2.7" fill="white" fill-opacity="0.14"/>
         <circle cx="286.0" cy="232.6" r="4.2" fill="white" fill-opacity="0.12"/>
@@ -6101,19 +6248,21 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
         <circle cx="380.9" cy="722.5" r="3.6" fill="white" fill-opacity="0.18"/>
       </svg></div>
     <div class="glow glow-orange top-left"></div>
+    <button type="button" class="hub-back" data-go="slide-p2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Comercial preparado</button>
     <div class="slide-inner letter-layout">
       <div class="letter-text-col">
-        <span class="step-number">04.</span>
-        <p class="eyebrow">Aquisição Jurídica Previsível</p>
-        <h2 class="section-title">Estruturação <em>comercial</em></h2>
-        <p class="icp-quote">Nós treinamos toda a equipe para atender, conduzir a consulta e o <em>fechamento</em>. Cada etapa vira número, e você sabe exatamente onde melhorar.</p>
-        <ol class="mx-flow" title="Clique em uma etapa">
-          <li data-step="0"><b>Qualificação</b><span>Atendimento em até 5 minutos, ligação e o caso registrado no CRM</span></li>
-          <li data-step="1"><b>Agendamento</b><span>Consulta marcada com o advogado, com data e horário</span></li>
-          <li data-step="2"><b>Consulta</b><span>O advogado analisa o caso com o script de fechamento</span></li>
-          <li data-step="3"><b>Fechamento</b><span>Link de assinatura na conversa, assinado pelo celular</span></li>
-        </ol>
-        <div class="mx-train"><b>Treinamento do seu atendimento</b><span>Advogado e secretária treinados ao vivo, com scripts de ligação e de WhatsApp, e acompanhamento no grupo.</span></div>
+        <span class="step-number">02.</span>
+        <p class="eyebrow">Comercial preparado</p>
+        <h2 class="section-title">Blindagem de <em>objeções</em></h2>
+        <p class="icp-quote">A gente treina a sua equipe para atender, conduzir a consulta e <em>fechar</em>, e acompanha de perto até virar rotina.</p>
+        <ul class="bo-list">
+          <li><b>Treinamento comercial ao vivo</b><span>Advogado e secretária treinados na prática, com casos reais do escritório</span></li>
+          <li><b>Script de atendimento no WhatsApp</b><span>Da primeira mensagem ao agendamento, com áudio e perguntas de qualificação</span></li>
+          <li><b>Script de ligação</b><span>Como ligar em até 5 minutos, o que perguntar e como marcar a consulta</span></li>
+          <li><b>Quebra de objeções</b><span>Respostas para “está caro”, “vou pensar” e “preciso falar com a família”</span></li>
+          <li><b>Acompanhamento semanal</b><span>Análise das conversas e dos números da semana, com ajustes no grupo</span></li>
+          <li><b>Reunião com a equipe do escritório</b><span>Encontro personalizado com o seu time para corrigir o que trava o fechamento</span></li>
+        </ul>
       </div>
             <div class="letter-card-col">
         <div class="mx-wa" id="mx-wa">
@@ -6147,19 +6296,103 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
     </div>
   </section>
 
-  <section class="slide crm-slide" id="slide-35" data-label="Estruturação comercial na prática">
+  <section class="slide hub-slide" id="slide-p3" data-label="Previsibilidade matemática">
+    <div class="glow glow-orange top-left"></div>
+    <div class="slide-inner hub-layout hub-split">
+      <div class="hub-text">
+        <span class="hub-pill">Princípio 03</span>
+        <h2 class="section-title">Previsibilidade <em>matemática</em></h2>
+        <div class="hub-quote">
+          <p>Não é possível melhorar o que não se mede.</p>
+          <strong>Sem números claros, um resultado ruim é um mistério e um resultado bom é pura sorte.</strong>
+        </div>
+        <ul class="hub-list">
+          <li><span class="hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11"/></svg></span>Clareza do custo de aquisição</li>
+          <li><span class="hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>Os gargalos da operação à mostra</li>
+          <li><span class="hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>O investimento certo para cada novo contrato</li>
+        </ul>
+      </div>
+      <button type="button" class="hub-card hub-engine" data-go="slide-35">
+        <h3>A engenharia da previsibilidade</h3>
+        <p>O marketing do escritório deixa de ser uma despesa e passa a ser uma máquina de investimento.</p>
+        <div class="hub-gargalos">
+          <span class="hub-gl-title">Encontrando gargalos</span>
+          <div><b>Leads sem agenda</b><span>filtro ruim</span></div>
+          <div><b>Agenda com faltas</b><span>follow-up fraco</span></div>
+          <div><b>Consulta sem fechamento</b><span>script mal conduzido</span></div>
+          <em>Onde tudo é rastreável, existe escala.</em>
+        </div>
+        <span class="hub-go">Ver os números do escritório <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="slide crm-slide" id="slide-35" data-label="Os números do escritório">
     <div class="glow glow-orange top-right"></div>
+    <button type="button" class="hub-back" data-go="slide-p3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previsibilidade matemática</button>
     <div class="slide-inner crm-layout">
       <div class="crm-head">
         <div>
-          <p class="eyebrow">04 · No sistema</p>
-          <h2 class="section-title">Estruturação comercial <em>na prática</em></h2>
+          <p class="eyebrow">Previsibilidade matemática · Dados</p>
+          <h2 class="section-title">Os números do seu <em>escritório</em></h2>
         </div>
         <a class="crm-live" href="https://app.manure.marketing" target="_blank" rel="noopener">ver no sistema real ↗</a>
       </div>
       <div class="crm-browser">
         <div class="crm-bar"><i></i><i></i><i></i><span>app.manure.marketing/ferraz-lima/metricas</span></div>
         <div class="crm-view"><iframe data-src="../metricas.html" title="CRM"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-15" data-label="Quanto vale?">
+    <div class="glow glow-orange top-right"></div>
+    <div class="slide-inner impl-layout">
+      <div class="impl-text-col">
+        <h2 class="impl-title">Quanto<br><em>vale?</em></h2>
+      </div>
+      <div class="impl-steps reveal-steps">
+        <div class="impl-step"><span class="impl-tab"></span><span class="impl-label">Quanto vale você saber, com base em dados, o número de contratos que vai fechar no próximo mês?</span></div>
+        <div class="impl-step"><span class="impl-tab"></span><span class="impl-label">Quanto vale ter uma equipe que entende exatamente como funciona a advocacia?</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-29" data-label="A conta do seu escritório">
+    <div class="glow glow-orange top-right"></div>
+    <div class="slide-inner calc-layout">
+      <p class="eyebrow">Previsibilidade matemática</p>
+      <h2 class="section-title">A conta <em>do seu escritório</em></h2>
+      <div class="calc-grid" id="calc">
+        <div class="calc-card calc-inputs">
+          <div class="calc-in"><span class="calc-k">Honorário médio recebido <small class="calc-k-sub">por contrato</small></span><label class="calc-num"><small>R$</small><input type="number" data-sim="ticket" min="1000" step="500"></label><input type="range" class="calc-rng" data-sim="ticket" min="1000" max="50000" step="500"></div>
+          <div class="calc-in"><span class="calc-k">Anúncios por mês</span><label class="calc-num"><small>R$</small><input type="number" data-sim="verba" min="300" step="100"></label><input type="range" class="calc-rng" data-sim="verba" min="300" max="10000" step="100"></div>
+          <div class="calc-in"><span class="calc-k">Custo por lead</span><label class="calc-num"><small>R$</small><input type="number" data-sim="cpl" min="3" step="1"></label><input type="range" class="calc-rng" data-sim="cpl" min="3" max="150" step="1"></div>
+          <div class="calc-in calc-in-q"><span class="calc-k">Quantos contratos fecha hoje? <small class="calc-k-sub">por mês, sem a Manure</small></span><label class="calc-num"><input type="number" data-sim="atual" min="0" step="1"></label><input type="range" class="calc-rng" data-sim="atual" min="0" max="60" step="1"></div>
+        </div>
+        <div class="calc-card calc-funnel">
+          <div class="calc-row">
+            <div class="calc-row-top"><span>Leads <small>anúncios ÷ custo por lead</small></span><b id="calc-leads">0</b></div>
+            <div class="calc-bar"><i style="width:100%"></i></div>
+          </div>
+          <div class="calc-row" data-k="agend">
+            <div class="calc-row-top"><span>Agendam <em><input type="number" data-rate="agend" min="0" max="100">%</em></span><b data-ratec="agend">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="agend"></i></div><input type="range" class="calc-rng" data-rate="agend" min="0" max="100" step="1"></div>
+          </div>
+          <div class="calc-row" data-k="pres">
+            <div class="calc-row-top"><span>Comparecem <em><input type="number" data-rate="pres" min="0" max="100">%</em></span><b data-ratec="pres">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="pres"></i></div><input type="range" class="calc-rng" data-rate="pres" min="0" max="100" step="1"></div>
+          </div>
+          <div class="calc-row" data-k="fech">
+            <div class="calc-row-top"><span>Fecham <em><input type="number" data-rate="fech" min="0" max="100">%</em></span><b data-ratec="fech">0</b></div>
+            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="fech"></i></div><input type="range" class="calc-rng" data-rate="fech" min="0" max="100" step="1"></div>
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="calc-card calc-hero"><span class="calc-k">Contratos por mês</span><b id="calc-ct">0</b></div>
+          <div class="calc-card"><span class="calc-k">Faturamento por mês</span><b class="calc-fat" id="calc-fat">R$ 0</b></div>
+          <div class="calc-card"><span class="calc-k">Custo por contrato</span><b id="calc-cac">R$ 0</b></div>
+        </div>
       </div>
     </div>
   </section>
@@ -6178,7 +6411,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
             </span>
             <span class="flow-node-info">
               <span class="flow-node-num">01</span>
-              <span class="flow-node-label">Perfil de cliente</span>
+              <span class="flow-node-label">Cliente ideal</span>
             </span>
           </button>
           <span class="flow-connector"><span class="flow-connector-line"></span></span>
@@ -6229,7 +6462,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
 
         <div class="flow-stage">
           <div class="flow-copy" aria-live="polite">
-            <span class="flow-copy-tag"><b class="flow-copy-pillar">T</b><span class="flow-copy-num">Etapa 01</span></span>
+            <span class="flow-copy-tag"><b class="flow-copy-pillar">T</b><span class="flow-copy-num">Etapa 01 · Inteligência de demanda</span></span>
             <h3 class="flow-copy-title">Definimos <em>quem</em> você quer atender</h3>
             <p class="flow-copy-desc">Tese, público, idade e região: o anúncio só aparece pra quem tem a dor que o seu escritório resolve.</p>
           </div>
@@ -6341,58 +6574,6 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
 
           </div>
         </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" id="slide-15" data-label="Quanto vale?">
-    <div class="glow glow-orange top-right"></div>
-    <div class="slide-inner impl-layout">
-      <div class="impl-text-col">
-        <h2 class="impl-title">Quanto<br><em>vale?</em></h2>
-      </div>
-      <div class="impl-steps reveal-steps">
-        <div class="impl-step"><span class="impl-tab"></span><span class="impl-label">Quanto vale você saber, com base em dados, o número de contratos que vai fechar no próximo mês?</span></div>
-        <div class="impl-step"><span class="impl-tab"></span><span class="impl-label">Quanto vale ter uma equipe que entende exatamente como funciona a advocacia?</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" id="slide-29" data-label="A conta do seu escritório">
-    <div class="glow glow-orange top-right"></div>
-    <div class="slide-inner calc-layout">
-      <p class="eyebrow">Previsibilidade matemática</p>
-      <h2 class="section-title">A conta <em>do seu escritório</em></h2>
-      <div class="calc-grid" id="calc">
-        <div class="calc-card calc-inputs">
-          <div class="calc-in"><span class="calc-k">Honorário médio recebido <small class="calc-k-sub">por contrato</small></span><label class="calc-num"><small>R$</small><input type="number" data-sim="ticket" min="1000" step="500"></label><input type="range" class="calc-rng" data-sim="ticket" min="1000" max="50000" step="500"></div>
-          <div class="calc-in"><span class="calc-k">Anúncios por mês</span><label class="calc-num"><small>R$</small><input type="number" data-sim="verba" min="300" step="100"></label><input type="range" class="calc-rng" data-sim="verba" min="300" max="10000" step="100"></div>
-          <div class="calc-in"><span class="calc-k">Custo por lead</span><label class="calc-num"><small>R$</small><input type="number" data-sim="cpl" min="3" step="1"></label><input type="range" class="calc-rng" data-sim="cpl" min="3" max="150" step="1"></div>
-          <div class="calc-in calc-in-q"><span class="calc-k">Quantos contratos fecha hoje? <small class="calc-k-sub">por mês, sem a Manure</small></span><label class="calc-num"><input type="number" data-sim="atual" min="0" step="1"></label><input type="range" class="calc-rng" data-sim="atual" min="0" max="60" step="1"></div>
-        </div>
-        <div class="calc-card calc-funnel">
-          <div class="calc-row">
-            <div class="calc-row-top"><span>Leads <small>anúncios ÷ custo por lead</small></span><b id="calc-leads">0</b></div>
-            <div class="calc-bar"><i style="width:100%"></i></div>
-          </div>
-          <div class="calc-row" data-k="agend">
-            <div class="calc-row-top"><span>Agendam <em><input type="number" data-rate="agend" min="0" max="100">%</em></span><b data-ratec="agend">0</b></div>
-            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="agend"></i></div><input type="range" class="calc-rng" data-rate="agend" min="0" max="100" step="1"></div>
-          </div>
-          <div class="calc-row" data-k="pres">
-            <div class="calc-row-top"><span>Comparecem <em><input type="number" data-rate="pres" min="0" max="100">%</em></span><b data-ratec="pres">0</b></div>
-            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="pres"></i></div><input type="range" class="calc-rng" data-rate="pres" min="0" max="100" step="1"></div>
-          </div>
-          <div class="calc-row" data-k="fech">
-            <div class="calc-row-top"><span>Fecham <em><input type="number" data-rate="fech" min="0" max="100">%</em></span><b data-ratec="fech">0</b></div>
-            <div class="calc-row-ctl"><div class="calc-bar"><i data-rateb="fech"></i></div><input type="range" class="calc-rng" data-rate="fech" min="0" max="100" step="1"></div>
-          </div>
-        </div>
-        <div class="calc-out">
-          <div class="calc-card calc-hero"><span class="calc-k">Contratos por mês</span><b id="calc-ct">0</b></div>
-          <div class="calc-card"><span class="calc-k">Faturamento por mês</span><b class="calc-fat" id="calc-fat">R$ 0</b></div>
-          <div class="calc-card"><span class="calc-k">Custo por contrato</span><b id="calc-cac">R$ 0</b></div>
         </div>
       </div>
     </div>
@@ -7274,6 +7455,7 @@ if (flowDiagram) {
     { pillar: 'E', title: 'Consultas <em>agendadas</em> na sua semana', desc: 'Seu time atende com os scripts e o treinamento ao vivo, e já marca a consulta. A agenda não fica lotada de curioso: fica com quem tem direito e perfil para fechar.' },
     { pillar: 'E', title: 'Contrato assinado <em>na hora</em>', desc: 'O link de assinatura vai na própria conversa e o cliente assina pelo celular, no momento da decisão. E o fechamento do escritório cresce mês a mês.' },
   ];
+  const FLOW_PRINCIPIO = ['Inteligência de demanda', 'Inteligência de demanda', 'Comercial preparado', 'Comercial preparado', 'Previsibilidade matemática'];
   const flowCopy = document.querySelector('.flow-copy');
 
   // Animação de cada tela (fx-*): roda só na etapa aberta, em loop, e para ao trocar de etapa ou sair do slide.
@@ -7413,7 +7595,7 @@ if (flowDiagram) {
     if (flowCopy) {
       const c = FLOW_COPY[index];
       flowCopy.querySelector('.flow-copy-pillar').textContent = c.pillar;
-      flowCopy.querySelector('.flow-copy-num').textContent = `Etapa ${String(index + 1).padStart(2, '0')}`;
+      flowCopy.querySelector('.flow-copy-num').textContent = `Etapa ${String(index + 1).padStart(2, '0')} · ${FLOW_PRINCIPIO[index]}`;
       flowCopy.querySelector('.flow-copy-title').innerHTML = c.title;
       flowCopy.querySelector('.flow-copy-desc').textContent = c.desc;
       flowCopy.classList.remove('mock-fade');
@@ -7651,6 +7833,48 @@ const ICP_PERSONAS = [
     today: 'comprou na planta e a obra atrasou, ou tem imóvel sem escritura',
     pain: 'medo de perder o dinheiro investido',
     wants: 'regularizar o imóvel ou receber o que pagou',
+  },
+  {
+    key: 'saude',
+    name: 'Paciente com tratamento negado',
+    today: 'o plano de saúde recusou a cirurgia ou o remédio',
+    pain: 'não pode esperar e não sabe a quem recorrer',
+    wants: 'conseguir o tratamento com uma liminar rápida',
+  },
+  {
+    key: 'seg',
+    name: 'Segurado com indenização recusada',
+    today: 'a seguradora negou o seguro de vida ou do carro',
+    pain: 'pagou anos e na hora que precisou ficou sem nada',
+    wants: 'receber a indenização que contratou',
+  },
+  {
+    key: 'trib',
+    name: 'Empresário pagando imposto demais',
+    today: 'a empresa recolhe tributos sem revisão há anos',
+    pain: 'a margem some e o caixa vive apertado',
+    wants: 'recuperar o que pagou a mais e pagar menos',
+  },
+  {
+    key: 'crim',
+    name: 'Família com alguém preso ou investigado',
+    today: 'recebeu uma intimação ou teve um familiar detido',
+    pain: 'medo, urgência e nenhuma orientação',
+    wants: 'um criminalista que aja agora',
+  },
+  {
+    key: 'emp',
+    name: 'Sócio de empresa em crescimento',
+    today: 'contratos, sociedade e dívidas sem estrutura jurídica',
+    pain: 'risco de perder dinheiro em uma briga ou um processo',
+    wants: 'proteger a empresa e crescer com segurança',
+  },
+  {
+    key: 'serv',
+    name: 'Servidor público com direito atrasado',
+    today: 'tem progressão, adicional ou reajuste que não foi pago',
+    pain: 'acha que brigar com o governo não dá em nada',
+    wants: 'receber os valores atrasados com correção',
   },
 ];
 if (icpFunnel) {
@@ -8701,11 +8925,11 @@ window.calcSeries = (r) => {
 
 // ===== O CRM na prática: o clone do sistema só carrega quando o slide chega perto =====
 (function () {
-  const f = document.querySelector('#slide-35 iframe[data-src]');
-  if (!f) return;
-  new IntersectionObserver(([e], obs) => {
-    if (e.isIntersecting) { f.src = f.dataset.src; obs.disconnect(); }
-  }, { root: document.getElementById('track'), rootMargin: '100% 0px' }).observe(f.closest('.slide'));
+  document.querySelectorAll('.crm-slide iframe[data-src]').forEach((f) => {
+    new IntersectionObserver(([e], obs) => {
+      if (e.isIntersecting) { f.src = f.dataset.src; obs.disconnect(); }
+    }, { root: document.getElementById('track'), rootMargin: '100% 0px' }).observe(f.closest('.slide'));
+  });
 })();
 
 // ===== O que você recebe: um módulo por clique, → ↓ ou Enter (↑ ← voltam) =====
@@ -8787,6 +9011,16 @@ window.calcSeries = (r) => {
   }, true);
 })();
 
+
+// ===== Painéis dos 3 princípios: clicar num item abre a tela dele; "voltar" retorna ao painel =====
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-go]');
+  if (!el) return;
+  const target = document.getElementById(el.dataset.go);
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: 'smooth' });
+});
 </script>
 </body>
 </html>
