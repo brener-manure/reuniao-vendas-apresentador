@@ -9,6 +9,8 @@ Apresentação da reunião de vendas, publicada no GitHub Pages. Abra o `index.h
 - **Versão do método AJP (`metodo-previsivel/`):** cópia da `enxuta/` com o método "AJP · Aquisição Jurídica Previsível" no lugar do Método TESE: 1 Tese e cliente ideal, 2 Autoridade, 3 Anúncio estratégico e 4 Estruturação comercial (treinamento e fechamento), seguida de "Estruturação comercial na prática" com o sistema aberto nas métricas.
 - **Cópia do método AJP (`metodo-previsivel-v2/`):** cópia da `metodo-previsivel/` reorganizada nos 3 princípios (Inteligência de demanda qualificada, Comercial preparado, Previsibilidade matemática), cada um com um painel; as telas de detalhe (.sub-slide) nunca entram na sequência: abrem por cima ao clicar no item do painel e fecham com voltar, Esc ou rolagem.
 
+- **Versão para o cliente (`cliente/`):** cópia da apresentação principal para mandar ao cliente. Sem a conta do seu escritório (calculadora), sem a garantia de 60%, sem o "Quanto vale" com os cases, sem "E para você?", sem condição da reunião, próximos passos, encerramento e objeções. "O que você recebe" entra no lugar da conta do escritório, e o investimento é o último slide.
+
 - **Teclas:** setas passam os slides, `1`, `2` e `3` trocam a faixa de preço, `A` e `B` trocam o perfil do lead, `C` esconde ou mostra a calculadora e o bloco "Quanto vale", `P` abre o modo apresentador, `N` as notas e `M` o mapa.
 - **Preços:** objeto `TIERS` em `index.html`.
 - **Clones do app Manure AI:** `crm.html` e `metricas.html`, com o layout em `app.js` e `app.css`.
