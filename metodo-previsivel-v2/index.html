@@ -5318,6 +5318,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
 #track p, #track li, #track .icp-quote, #track .cs-about, #track .pace-row-desc, #track .pr-cash, #track .cs-sub { font-weight: 400; }
 
 /* ===== Painéis dos 3 princípios ===== */
+.sub-slide:not(.sub-open) { display: none !important; }
 .hub-layout { max-width: 1240px; }
 .hub-head { text-align: center; margin-bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .hub-pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(238,204,17,0.4); background: rgba(238,204,17,0.08); padding: 6px 14px; border-radius: 999px; }
@@ -5611,7 +5612,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
     </div>
   </section>
 
-  <section class="slide method-detail-slide" id="slide-9" data-label="Tese">
+  <section class="slide method-detail-slide sub-slide" id="slide-9" data-label="Tese">
     <div class="globe-bg globe-bg-soft"><svg viewBox="0 0 1600 900" fill="none">
         <circle cx="284.2" cy="292.2" r="2.7" fill="white" fill-opacity="0.14"/>
         <circle cx="286.0" cy="232.6" r="4.2" fill="white" fill-opacity="0.12"/>
@@ -5764,7 +5765,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
     </div>
   </section>
 
-  <section class="slide method-detail-slide" id="slide-11" data-label="Autoridade">
+  <section class="slide method-detail-slide sub-slide" id="slide-11" data-label="Autoridade">
     <div class="globe-bg globe-bg-soft"><svg viewBox="0 0 1600 900" fill="none">
         <circle cx="284.2" cy="292.2" r="2.7" fill="white" fill-opacity="0.14"/>
         <circle cx="286.0" cy="232.6" r="4.2" fill="white" fill-opacity="0.12"/>
@@ -5907,7 +5908,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
     </div>
   </section>
 
-  <section class="slide method-detail-slide" id="slide-10" data-label="Anúncio estratégico">
+  <section class="slide method-detail-slide sub-slide" id="slide-10" data-label="Anúncio estratégico">
     <div class="globe-bg globe-bg-soft"><svg viewBox="0 0 1600 900" fill="none">
         <circle cx="284.2" cy="292.2" r="2.7" fill="white" fill-opacity="0.14"/>
         <circle cx="286.0" cy="232.6" r="4.2" fill="white" fill-opacity="0.12"/>
@@ -6126,7 +6127,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
     </div>
   </section>
 
-  <section class="slide crm-slide" id="slide-crm" data-label="Equipe preparada: o CRM">
+  <section class="slide crm-slide sub-slide" id="slide-crm" data-label="Equipe preparada: o CRM">
     <div class="glow glow-orange top-right"></div>
     <button type="button" class="hub-back" data-go="slide-p2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Comercial preparado</button>
     <div class="slide-inner crm-layout">
@@ -6144,7 +6145,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
     </div>
   </section>
 
-  <section class="slide method-detail-slide" id="slide-12" data-label="Blindagem de objeções">
+  <section class="slide method-detail-slide sub-slide" id="slide-12" data-label="Blindagem de objeções">
     <div class="globe-bg globe-bg-soft"><svg viewBox="0 0 1600 900" fill="none">
         <circle cx="284.2" cy="292.2" r="2.7" fill="white" fill-opacity="0.14"/>
         <circle cx="286.0" cy="232.6" r="4.2" fill="white" fill-opacity="0.12"/>
@@ -6327,7 +6328,7 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
     </div>
   </section>
 
-  <section class="slide crm-slide" id="slide-35" data-label="Os números do escritório">
+  <section class="slide crm-slide sub-slide" id="slide-35" data-label="Os números do escritório">
     <div class="glow glow-orange top-right"></div>
     <button type="button" class="hub-back" data-go="slide-p3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previsibilidade matemática</button>
     <div class="slide-inner crm-layout">
@@ -9012,15 +9013,55 @@ window.calcSeries = (r) => {
 })();
 
 
-// ===== Painéis dos 3 princípios: clicar num item abre a tela dele; "voltar" retorna ao painel =====
-document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-go]');
-  if (!el) return;
-  const target = document.getElementById(el.dataset.go);
-  if (!target) return;
-  e.preventDefault();
-  target.scrollIntoView({ behavior: 'smooth' });
-});
+// ===== Painéis dos 3 princípios =====
+// As telas de detalhe (.sub-slide) ficam fora da sequência: só aparecem ao clicar no item do painel.
+// Rolar para fora de uma tela de detalhe (ou clicar em voltar) fecha a tela e segue para o próximo princípio.
+(function () {
+  const subs = Array.from(document.querySelectorAll('.sub-slide'));
+  const jump = (top) => track.scrollTo({ top, behavior: 'instant' });
+  const closeSub = (sub) => {
+    if (!sub.classList.contains('sub-open')) return;
+    const above = sub.offsetTop < track.scrollTop;
+    const h = sub.offsetHeight;
+    const top = track.scrollTop;
+    sub.classList.remove('sub-open');
+    if (above) jump(top - h);
+    updateActiveSlide();
+  };
+  const current = () => {
+    const visible = slides.filter((sl) => getComputedStyle(sl).display !== 'none');
+    return visible[Math.round(track.scrollTop / (track.clientHeight || window.innerHeight))];
+  };
+  let opening = null, openTimer;
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-go]');
+    if (!el) return;
+    const target = document.getElementById(el.dataset.go);
+    if (!target) return;
+    e.preventDefault();
+    if (target.classList.contains('sub-slide')) {
+      subs.forEach((s) => { if (s !== target) closeSub(s); });
+      target.classList.add('sub-open');
+      updateActiveSlide();
+      opening = target;
+      clearTimeout(openTimer);
+      openTimer = setTimeout(() => { opening = null; }, 1500);
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth' }));
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  // Quando a rolagem para num slide que não é a tela de detalhe aberta, ela se fecha.
+  let t;
+  track.addEventListener('scroll', () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const cur = current();
+      if (opening) { if (cur === opening) opening = null; else return; }
+      subs.forEach((s) => { if (s !== cur) closeSub(s); });
+    }, 180);
+  });
+})();
 </script>
 </body>
 </html>
