@@ -8,7 +8,7 @@
 <title>Manure · Apresentação Comercial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #0A0A0B;
@@ -5379,6 +5379,23 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
 .bo-list span { font-size: 12px; line-height: 1.45; color: var(--text-muted); }
 #slide-12 .letter-text-col { max-width: 560px; }
 @media (max-width: 1100px) { .hub-grid, .hub-split { grid-template-columns: 1fr; gap: 20px; } .bo-list { grid-template-columns: 1fr; } }
+
+/* ===== Os 3 princípios (visual da apresentação antiga) ===== */
+.pr3-layout { max-width: 1360px; display: flex; flex-direction: column; align-items: center; gap: 64px; }
+.pr3-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(40px, 4.6vw, 76px); line-height: 1.1; letter-spacing: -0.01em; color: #fff; text-align: center; }
+.pr3-title em { font-style: italic; color: #F4CD3F; text-shadow: 0 0 34px rgba(244,205,63,0.45); }
+.pr3-cards { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.pr3-card { font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; min-height: 380px; padding: 48px 44px; border-radius: 36px; border: 1px solid rgba(238,204,17,0.14); background: linear-gradient(170deg, rgba(24,24,30,0.92), rgba(12,12,15,0.92)); box-shadow: 0 40px 80px -40px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.04); transition: transform .35s cubic-bezier(.2,.9,.3,1.2), border-color .3s ease, box-shadow .3s ease; }
+.pr3-card:hover { transform: translateY(-8px); border-color: rgba(238,204,17,0.5); box-shadow: 0 40px 90px -30px rgba(238,204,17,0.28); }
+.pr3-num { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 56px; line-height: 1; color: #E6B93A; }
+.pr3-name { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: clamp(26px, 2.4vw, 38px); line-height: 1.15; color: #fff; max-width: 11ch; }
+.pr3-desc { font-family: 'Inter', sans-serif; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.55); max-width: 30ch; }
+@media (max-height: 820px) { .pr3-layout { gap: 40px; } .pr3-card { min-height: 0; padding: 36px 32px; gap: 16px; } .pr3-num { font-size: 46px; } }
+@media (max-width: 1000px) { .pr3-cards { grid-template-columns: 1fr; } }
+#track .pr3-title, #track .pr3-num, #track .pr3-name { font-family: 'Playfair Display', Georgia, serif !important; text-transform: none !important; letter-spacing: -0.005em !important; }
+#track .pr3-title { font-weight: 900 !important; }
+#track .pr3-title em { font-family: 'Playfair Display', Georgia, serif !important; font-style: italic !important; font-weight: 900 !important; }
+#track .pr3-desc { font-family: 'Inter', sans-serif !important; }
 </style>
 </head>
 <body>
@@ -5552,30 +5569,24 @@ html body .slide .flow-copy-title em, html body .slide .section-title em, html b
     </div>
     <div class="pace-glow"></div>
     <div class="glow glow-orange top-left"></div>
-    <div class="slide-inner letter-layout pace-layout">
-      <div class="letter-text-col">
-        <h2 class="pace-title-line2 text-accent"><span style="font-size:96px;line-height:.95">Os 3 princípios</span></h2>
-        <h2 class="pace-title-line1" style="margin:6px 0 14px"><em style="font-size:1.15em;white-space:nowrap">para escalar um escritório</em></h2>
-        <span class="pace-tagline">Para escritórios de advocacia</span>
-        <p class="icp-quote">Três princípios trabalhando juntos para o cliente certo chegar, confiar e <em>assinar</em>, todos os meses.</p>
-      </div>
-      <div class="letter-card-col">
-        <div class="pace-story">
-          <div class="pace-card" style="--i:0" data-go="slide-p1">
-            <span class="pace-row-badge">1</span>
-            <span class="pace-row-content"><span class="pace-row-label">Inteligência de demanda qualificada</span><span class="pace-row-desc">A demanda certa, do cliente que pode fechar, na sua região</span></span>
-          </div>
-          <span class="icp-link" aria-hidden="true"></span>
-          <div class="pace-card" style="--i:1" data-go="slide-p2">
-            <span class="pace-row-badge">2</span>
-            <span class="pace-row-content"><span class="pace-row-label">Comercial preparado</span><span class="pace-row-desc">Atendimento, qualificação e fechamento com processo</span></span>
-          </div>
-          <span class="icp-link" aria-hidden="true"></span>
-          <div class="pace-card" style="--i:2" data-go="slide-p3">
-            <span class="pace-row-badge">3</span>
-            <span class="pace-row-content"><span class="pace-row-label">Previsibilidade matemática</span><span class="pace-row-desc">Números em cada etapa para saber quantos contratos vêm no mês</span></span>
-          </div>
-        </div>
+    <div class="slide-inner pr3-layout">
+      <h2 class="pr3-title">Os 3 princípios para <em>escalar o escritório</em></h2>
+      <div class="pr3-cards">
+        <button type="button" class="pr3-card" data-go="slide-p1" style="--i:0">
+          <span class="pr3-num">1</span>
+          <span class="pr3-name">Inteligência de demanda qualificada</span>
+          <span class="pr3-desc">Captação focada em pessoas que têm a dor e o problema que você resolve.</span>
+        </button>
+        <button type="button" class="pr3-card" data-go="slide-p2" style="--i:1">
+          <span class="pr3-num">2</span>
+          <span class="pr3-name">Comercial preparado</span>
+          <span class="pr3-desc">Treinamento e acompanhamento para garantir a conversão no atendimento.</span>
+        </button>
+        <button type="button" class="pr3-card" data-go="slide-p3" style="--i:2">
+          <span class="pr3-num">3</span>
+          <span class="pr3-name">Previsibilidade matemática</span>
+          <span class="pr3-desc">Decisões baseadas em números reais e clareza de quanto investir para escalar.</span>
+        </button>
       </div>
     </div>
   </section>
