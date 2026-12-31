@@ -135,6 +135,34 @@ video.frente{cursor:pointer}
 .vai .frente,.volta .frente{animation:passa .5s cubic-bezier(.2,.8,.2,1) backwards}
 .vai .atras,.volta .atras{animation:passa .6s cubic-bezier(.2,.8,.2,1) .08s backwards}
 .vai .play,.volta .play{animation:entra .3s ease-out .45s backwards}
+/* calculadora do escritorio */
+.calc{position:absolute;left:128px;top:226px;width:1664px;height:716px;display:grid;grid-template-columns:440px 1fr 400px;gap:28px}
+.calc p{color:#CFCAB4;font-size:26px;line-height:1.3}.calc small{font-size:22px;color:#A8A38C}
+.calc input[type=number]{border:0;border-bottom:2px dashed #7A6A12;background:none;color:#F6F3E6;font:700 46px/1.2 Sora,sans-serif;width:220px;padding:0;outline:0;appearance:textfield;-moz-appearance:textfield}
+.calc input::-webkit-outer-spin-button,.calc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.calc input[type=number]:focus{border-bottom:2px solid #EECC11}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;margin:0;border-radius:9px;background:linear-gradient(90deg,#EECC11 var(--p,0%),#3A3512 var(--p,0%));cursor:pointer;outline-offset:8px}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#EECC11;border:6px solid #14130A;box-shadow:0 0 0 3px #EECC11}
+.calc input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#EECC11;border:6px solid #14130A;box-shadow:0 0 0 3px #EECC11}
+.col-e{padding:32px 36px;display:flex;flex-direction:column;justify-content:space-between}
+.ent label{display:flex;align-items:baseline;gap:12px;margin:4px 0 16px}.ent label span{font-size:28px;color:#A8A38C}
+.col-f{padding:36px 40px;display:flex;flex-direction:column;justify-content:space-between}
+.topo-l{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.topo-l p{font-size:32px;color:#F6F3E6;font-weight:600}.topo-l small{font-weight:400}.topo-l b{font-size:58px;line-height:1}
+.topo-l label{margin-left:10px;color:#EECC11}.topo-l input[type=number]{width:62px;font-size:32px;color:#EECC11;text-align:right}
+.ctl-l{display:grid;grid-template-columns:1fr 200px;gap:28px;align-items:center}
+.barra-l{height:44px;border-radius:14px;background:#2A270F;overflow:hidden}.barra-l i{display:block;height:100%;border-radius:14px;background:linear-gradient(90deg,#8A760D,#EECC11);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.col-r{display:flex;flex-direction:column;gap:24px}.col-r>div{padding:28px 32px}.col-r b{display:block;margin-top:8px;font-size:50px;line-height:1.1;white-space:nowrap}
+.col-r .destaque{flex:1;display:flex;flex-direction:column;justify-content:center;border-radius:36px}.destaque b{font-size:140px;line-height:1;letter-spacing:-5px;color:#EECC11;text-shadow:0 0 50px rgba(238,204,17,.45)}.destaque small{margin-top:14px;line-height:1.35}
+.lin[data-k],.col-r{transition:opacity .55s,translate .55s cubic-bezier(.2,.8,.2,1)}
+[data-e="0"] .lin[data-k],[data-e="1"] .lin[data-k=pres],[data-e="1"] .lin[data-k=fech],[data-e="2"] .lin[data-k=fech],[data-e="0"] .col-r,[data-e="1"] .col-r,[data-e="2"] .col-r{opacity:0;translate:0 26px;pointer-events:none}
+.passo-v{transition:opacity .6s,translate .6s cubic-bezier(.2,.8,.2,1)}
+[data-e="0"] .passo-v,[data-e="1"] .passo-v:not([data-p="1"]),[data-e="2"] .passo-v[data-p="3"]{opacity:0;translate:0 30px}
+.valor{display:block;font-size:120px;line-height:1.1;letter-spacing:-4px;white-space:nowrap}.valor.y{text-shadow:0 0 50px rgba(238,204,17,.45)}
+.docs{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.doc{width:112px;height:128px;border-radius:18px;background:linear-gradient(160deg,#F7DC3E,#A98A06);color:#080805;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700}
+.doc svg{width:42px;height:42px}
+[data-e]:not([data-e="0"]) .doc{animation:sobe .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d)*60ms)}
 /* controles */
 #ctl{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:4px 8px;border-radius:14px;background:rgba(20,19,10,.92);border:1px solid #4A400C;font-size:13px;color:#CFCAB4;opacity:0;transition:opacity .3s}
 .mexeu #ctl,#ctl:focus-within{opacity:1}
@@ -216,6 +244,19 @@ video.frente{cursor:pointer}
 <p class="apoio">Sem números claros, um resultado ruim é um mistério e um resultado bom é pura sorte.</p>
 <ul class="lista"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.700 2.700L16 9.500"/></svg>Clareza do custo de aquisição</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.700 2.700L16 9.500"/></svg>Gargalos da operação identificados</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.700 2.700L16 9.500"/></svg>Investimento necessário para cada novo contrato</li></ul>
 <button class="sistema" type="button" data-tela="metricas"><b>A engenharia da previsibilidade</b><span>O digital deixa de ser uma despesa e passa a ser uma máquina de investimento.</span><strong>Encontrando gargalos</strong><i>Leads sem agenda<u>filtro ruim</u></i><i>Agenda com faltas<u>follow-up deficiente</u></i><i>Reuniões sem fechamento<u>script mal conduzido</u></i><em>Onde tudo é rastreável, existe escala</em></button>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-conta-escritorio" class="slide" data-s="conta-escritorio" data-etapas="3">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<h2 class="t">A conta <span class="y">do seu escritório</span></h2>
+<div class="calc" id="calc">
+<div class="line col-e"><div class="ent"><p>Honorário por contrato</p><label><span>R$</span><input type="number" data-sim="ticket" min="1000" step="500" aria-label="Honorário médio"></label><input type="range" data-sim="ticket" min="1000" max="50000" step="500" aria-label="Honorário médio"></div><div class="ent"><p>Anúncios por mês</p><label><span>R$</span><input type="number" data-sim="verba" min="300" step="100" aria-label="Anúncios por mês"></label><input type="range" data-sim="verba" min="300" max="10000" step="100" aria-label="Anúncios por mês"></div><div class="ent"><p>Custo por lead</p><label><span>R$</span><input type="number" data-sim="cpl" min="3" step="1" aria-label="Custo por lead"></label><input type="range" data-sim="cpl" min="3" max="150" step="1" aria-label="Custo por lead"></div><div class="ent"><p>Contratos por mês hoje</p><label><input type="number" data-sim="atual" min="0" step="1" aria-label="Contratos que fecha hoje"></label><input type="range" data-sim="atual" min="0" max="60" step="1" aria-label="Contratos que fecha hoje"></div></div>
+<div class="line col-f"><div class="lin"><div class="topo-l"><p>Leads <small>anúncios ÷ custo por lead</small></p><b id="c-leads">0</b></div><div class="barra-l"><i style="width:100%"></i></div></div><div class="lin" data-k="agend"><div class="topo-l"><p>Agendam <label><input type="number" data-taxa="agend" min="0" max="100" aria-label="Agendam, em %">%</label></p><b data-n="agend">0</b></div><div class="ctl-l"><div class="barra-l"><i data-b="agend"></i></div><input type="range" data-taxa="agend" min="0" max="100" step="1" aria-label="Agendam, em %"></div></div><div class="lin" data-k="pres"><div class="topo-l"><p>Comparecem <label><input type="number" data-taxa="pres" min="0" max="100" aria-label="Comparecem, em %">%</label></p><b data-n="pres">0</b></div><div class="ctl-l"><div class="barra-l"><i data-b="pres"></i></div><input type="range" data-taxa="pres" min="0" max="100" step="1" aria-label="Comparecem, em %"></div></div><div class="lin" data-k="fech"><div class="topo-l"><p>Fecham <label><input type="number" data-taxa="fech" min="0" max="100" aria-label="Fecham, em %">%</label></p><b data-n="fech">0</b></div><div class="ctl-l"><div class="barra-l"><i data-b="fech"></i></div><input type="range" data-taxa="fech" min="0" max="100" step="1" aria-label="Fecham, em %"></div></div></div>
+<div class="col-r"><div class="glow destaque"><p>Contratos por mês</p><b id="c-ct">0</b><small id="c-dif"></small></div><div class="line"><p>Faturamento por mês</p><b class="y" id="c-fat">R$ 0</b></div><div class="line"><p>Custo por contrato</p><b id="c-cac">R$ 0</b></div></div>
+</div>
+<p class="small abs" style="left:1130px;top:968px;width:530px;text-align:right;line-height:1.35">Simulação com os números que você informou. Não é promessa de resultado.</p>
 <p class="foot">Aquisição Jurídica Previsível</p>
 <div class="pg"></div>
 </section>
@@ -328,6 +369,18 @@ video.frente{cursor:pointer}
 <div class="line abs up" style="left:128px;top:300px;width:470px;height:480px;padding:48px 40px"><svg class="ic" style="width:84px;height:84px;color:#EECC11" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /> <path d="M22 16v-1a3 3 0 0 0-3-3h-4" /> <circle cx="16" cy="5" r="3" /> <circle cx="8" cy="11" r="3" /></svg><h3 class="h3" style="margin-top:32px">Assessoria Manure</h3><p class="body" style="margin-top:16px">Estratégia, criativos, campanhas, CRM e treinamento do seu time.</p></div><p class="abs" style="left:598px;top:480px;width:127px;text-align:center;font-size:96px;line-height:110px;font-weight:800;color:#EECC11">+</p><div class="line abs up" style="left:725px;top:300px;width:470px;height:480px;padding:48px 40px"><svg class="ic" style="width:84px;height:84px;color:#EECC11" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg><h3 class="h3" style="margin-top:32px">Verba de anúncios</h3><p class="body" style="margin-top:16px">Paga direto ao Meta e ao Google. Não passa pela Manure.</p></div><p class="abs" style="left:1195px;top:480px;width:127px;text-align:center;font-size:96px;line-height:110px;font-weight:800;color:#EECC11">=</p>
 <div class="glow abs up" style="--i:2;left:1322px;top:300px;width:470px;height:480px;padding:48px 40px"><svg class="ic" style="width:84px;height:84px;color:#EECC11" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg><h3 class="h3" style="margin-top:32px">Consultas na sua agenda</h3><p class="body" style="margin-top:16px">Com o custo de cada uma medido, para você decidir quanto acelerar.</p></div>
 <p class="abs" style="left:128px;top:830px;width:1664px;box-sizing:border-box;padding:22px 40px;border:2px solid #EECC11;border-radius:50px;font-size:30px;line-height:42px;text-align:center">Verba de anúncios mínima recomendada: <b>R$ 900 por mês</b></p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-quanto-vale" class="slide" data-s="quanto-vale" data-etapas="3">
+<img loading="lazy" class="bg" src="img/bg-esq.jpg" alt="">
+<img class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="body abs" style="left:128px;top:112px;width:1300px;color:#EECC11;font-weight:700">Com os números que você nos passou</p>
+<h2 class="abs" style="left:128px;top:160px;width:1440px">Quanto vale o que vamos<br><span class="y">estruturar</span> no seu escritório</h2>
+<div class="abs passo-v" data-p="1" style="left:128px;top:350px;width:1664px"><p id="v-linha" style="font-size:38px;line-height:1.35;color:#CFCAB4"></p><div class="docs" id="v-docs"></div></div>
+<div class="abs passo-v" data-p="2" style="left:128px;top:730px;width:760px"><b class="valor" id="v-1"></b><p class="unit" style="font-size:36px;color:#CFCAB4">no 1º mês</p></div>
+<div class="abs passo-v" data-p="3" style="left:928px;top:730px;width:864px"><b class="valor y" id="v-6"></b><p class="unit" style="font-size:36px;color:#CFCAB4">em 6 meses <span style="font-size:26px;font-weight:400">com os anúncios crescendo 10% ao mês</span></p></div>
+<p class="small abs" style="left:1130px;top:968px;width:530px;text-align:right;line-height:1.35">Simulação com os números que você informou. Não é promessa de resultado.</p>
 <p class="foot">Aquisição Jurídica Previsível</p>
 <div class="pg"></div>
 </section>
@@ -646,7 +699,7 @@ let atual=''
 document.querySelectorAll('.slide').forEach(s=>{
   let n=0
   for(const e of s.children){
-    if(e.matches('.bg,.logo,.foot,.pg,.up,.atras,.frente,.play,.seta'))continue
+    if(e.matches('.bg,.logo,.foot,.pg,.up,.atras,.frente,.play,.seta,.passo-v'))continue
     e.classList.add('sobe');e.style.setProperty('--n',Math.min(n++,7))
   }
   // blocos internos entram um a um, sem mexer no efeito do mouse
@@ -671,12 +724,20 @@ const ir=(s,lado=0)=>{
   if(mesmo&&!lado)lado=Number(/\d+$/.exec(s)[0])>Number(/\d+$/.exec(atual)[0])?1:-1
   el.classList.remove('abre','vai','volta');el.classList.add(mesmo?(lado>0?'vai':'volta'):'abre','on');atual=s
   pagina(el)
+  // slides por partes: comecam do inicio quando se avanca e completos quando se volta
+  if(el.dataset.etapas)el.dataset.e=lado<0?el.dataset.etapas:0
   const l=grupo(s)?todos.filter(x=>grupo(x)===grupo(s)):fluxo
   $('num').textContent=(l.indexOf(s)+1)+' / '+l.length
   history.replaceState(null,'','#'+s)
 }
+const parte=n=>{
+  const s=$('s-'+atual);if(!s.dataset.etapas)return false
+  const e=Number(s.dataset.e)+n;if(e<0||e>Number(s.dataset.etapas))return false
+  s.dataset.e=e;return true
+}
 const passo=n=>{
   if($('sis').classList.contains('on'))fecha()
+  else if(parte(n))return
   const g=grupo(atual),l=g?todos.filter(x=>grupo(x)===g):fluxo,i=l.indexOf(atual)+n
   ir(g?l[(i+l.length)%l.length]:l[Math.max(0,Math.min(l.length-1,i))],n)
 }
@@ -690,7 +751,9 @@ palco.addEventListener('click',e=>{
   const t=e.target.closest('[data-tela]');if(t)return abre(t.dataset.tela)
   if(e.target.closest('a'))return
   const u=e.target.closest('[data-url]');if(u)return void open(u.dataset.url,'_blank','noopener')
-  const a=e.target.closest('[data-ir]');if(a)ir(a.dataset.ir,a.matches('.seta')?(a.textContent==='›'?1:-1):a.matches('.atras')?(a.matches('.d')?1:-1):0)
+  const a=e.target.closest('[data-ir]')
+  if(!a&&!e.target.closest('input,label,button'))parte(1)
+  if(a)ir(a.dataset.ir,a.matches('.seta')?(a.textContent==='›'?1:-1):a.matches('.atras')?(a.matches('.d')?1:-1):0)
 })
 $('fechar').onclick=fecha;$('ant').onclick=()=>passo(-1);$('prox').onclick=()=>passo(1)
 const cheia=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
@@ -706,6 +769,8 @@ const tecla=k=>{
 }
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('video'))return
+  // digitando na calculadora, as setas mexem no campo
+  if(e.target.matches?.('input')){if(e.key==='Enter'||e.key==='Escape')e.target.blur();return}
   if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('[data-ir]')){e.preventDefault();return ir(e.target.closest('[data-ir]').dataset.ir)}
   if(e.key===' '&&!e.target.closest?.('button,a')){e.preventDefault();return passo(1)}
   if(tecla(e.key))e.preventDefault()
@@ -713,8 +778,33 @@ addEventListener('keydown',e=>{
 // o CRM repassa as setas para a apresentacao
 addEventListener('message',e=>{if(e.source===$('sis-f').contentWindow&&typeof e.data?.deckKey==='string')tecla(e.data.deckKey)})
 let x0=null
-addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true})
+addEventListener('touchstart',e=>{x0=e.target.closest?.('input')?null:e.touches[0].clientX},{passive:true})
 addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60)passo(d<0?1:-1)},{passive:true})
+// ---- calculadora: mesma conta das outras apresentacoes ----
+const calc=$('calc'),D={ticket:7000,verba:1200,cpl:12,atual:3},T={agend:25,pres:55,fech:50}
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR'),um=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1})
+const mil=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+(v<2e6?' milhão':' milhões'):v>=1000?'R$ '+um(v/1000)+' mil':brl(v)
+const DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6m-6 4h6M7 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6l6 6v10a2 2 0 0 1-2 2z"/></svg>'
+const conta=()=>{
+  const at=document.activeElement
+  calc.querySelectorAll('input').forEach(i=>{const v=i.dataset.sim?D[i.dataset.sim]:T[i.dataset.taxa];if(i!==at)i.value=v;if(i.type==='range')i.style.setProperty('--p',Math.min(100,(v-i.min)/(i.max-i.min)*100)+'%')})
+  const leads=D.cpl>0?D.verba/D.cpl:0,agend=leads*T.agend/100,pres=agend*T.pres/100,fech=pres*T.fech/100,fat=fech*D.ticket
+  $('c-leads').textContent=Math.round(leads).toLocaleString('pt-BR')
+  for(const[k,v]of Object.entries({agend,pres,fech})){calc.querySelector(`[data-n=${k}]`).textContent=um(v);calc.querySelector(`[data-b=${k}]`).style.width=(leads?Math.max(2,v/leads*100):2)+'%'}
+  $('c-ct').textContent=um(fech);$('c-fat').textContent=brl(fat);$('c-cac').textContent=fech>0?brl(D.verba/fech):'—'
+  $('c-dif').textContent=D.atual?`Hoje você fecha ${um(D.atual)}`:''
+  $('v-linha').innerHTML=`<b style="color:#F6F3E6">${um(fech)} contratos fechados</b> por mês × ${brl(D.ticket)}`
+  const n=Math.min(24,Math.max(1,Math.round(fech))),val=mil(D.ticket).replace('R$ ','')
+  $('v-docs').innerHTML=Array.from({length:n},(_,i)=>`<div class="doc" style="--d:${i}">${DOC}${val}</div>`).join('')
+  $('v-1').textContent=mil(fat);
+  // 6 meses com os anuncios crescendo 10% ao mes, como nas outras apresentacoes
+  $('v-6').textContent=mil([0,1,2,3,4,5].reduce((s,i)=>s+fat*1.1**i,0))
+}
+calc.addEventListener('input',e=>{const i=e.target,v=Number(i.value);if(!Number.isFinite(v))return;if(i.dataset.sim)D[i.dataset.sim]=Math.max(0,v);else T[i.dataset.taxa]=Math.min(100,Math.max(0,v));conta()})
+// soltou o controle: o teclado volta a passar os slides
+calc.addEventListener('pointerup',e=>{if(e.target.type==='range')e.target.blur()})
+calc.addEventListener('focusout',()=>setTimeout(conta))
+conta()
 let tm;const mexe=()=>{document.body.classList.add('mexeu');clearTimeout(tm);tm=setTimeout(()=>document.body.classList.remove('mexeu'),2200)}
 addEventListener('mousemove',mexe);addEventListener('touchstart',mexe,{passive:true})
 // ?escritorio=Nome aparece na capa
