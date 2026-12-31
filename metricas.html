@@ -44,7 +44,7 @@
           <div class="max-w-7xl mx-auto">
             <div class="flex flex-wrap gap-2 justify-between mt-10 mb-10">
               <h2 class="text-3xl font-black leading-tight">Painel comercial</h2>
-              <a href="crm.html" class="p-btn p-btn-outlined !text-base !px-4 !py-2"><i class="pi pi-filter"></i>Ver leads</a>
+              <a href="crm.html" data-crm class="p-btn p-btn-outlined !text-base !px-4 !py-2"><i class="pi pi-filter"></i>Ver leads</a>
             </div>
             <div id="page" class="min-w-0 flex flex-col gap-6 pb-12"></div>
           </div>
@@ -52,9 +52,10 @@
       </div>
     </div>
 
-    <script src="app.js?v=semtarefas"></script>
+    <script src="app.js?v=mensagens"></script>
     <script>
       // Modo sem tarefas (?semtarefas): o CRM aparece só como organização do funil.
+      document.querySelector('[data-crm]').href += APP_QUERY
       const SEM_TAREFAS = new URLSearchParams(location.search).has('semtarefas')
       appLayout('metricas')
 
@@ -300,7 +301,7 @@
               ${MEETINGS.map(
                 ([name, d, time]) => `<div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50">
                 <span class="shrink-0 w-12 text-center rounded-lg py-1 bg-[var(--brand)] text-[var(--on-brand)]"><span class="block text-lg font-black leading-none">${String(meetingDate(d).getDate()).padStart(2, '0')}</span><span class="block text-[10px] uppercase">${meetingDate(d).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</span></span>
-                <a href="crm.html" class="flex-1 min-w-0"><p class="font-semibold text-gray-900 truncate">${name}</p><p class="text-xs text-gray-500">${meetingDate(d).toLocaleDateString('pt-BR', { weekday: 'long' })}, ${time}</p></a>
+                <a href="crm.html${APP_QUERY}" class="flex-1 min-w-0"><p class="font-semibold text-gray-900 truncate">${name}</p><p class="text-xs text-gray-500">${meetingDate(d).toLocaleDateString('pt-BR', { weekday: 'long' })}, ${time}</p></a>
                 <button class="p-btn p-btn-text p-btn-rounded p-btn-icon !text-green-600"><i class="pi pi-whatsapp"></i></button>
               </div>`
               ).join('')}`)}
@@ -353,7 +354,7 @@
                     ['Natália Vieira', 'Juliana Rocha', '3 min'],
                     ['Diego Correia', 'Bruno Matos', '7 min']
                   ]
-                    .map(([n, u, t]) => `<a href="crm.html" class="flex items-center gap-3 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors"><i class="pi pi-clock text-gray-400"></i><span class="flex-1 min-w-0"><span class="block font-semibold text-gray-900 truncate">${n}</span><span class="block text-xs text-gray-500">${u}</span></span><span class="text-sm font-semibold text-gray-700">há ${t}</span></a>`)
+                    .map(([n, u, t]) => `<a href="crm.html${APP_QUERY}" class="flex items-center gap-3 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors"><i class="pi pi-clock text-gray-400"></i><span class="flex-1 min-w-0"><span class="block font-semibold text-gray-900 truncate">${n}</span><span class="block text-xs text-gray-500">${u}</span></span><span class="text-sm font-semibold text-gray-700">há ${t}</span></a>`)
                     .join('')}`)}
               </div>
               ${card(`<div><h3 class="font-bold text-gray-900">Tempo médio de resposta por dia</h3><p class="text-sm text-gray-500">Média de todas as respostas do dia, em minutos</p></div>

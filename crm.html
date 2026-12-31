@@ -60,10 +60,12 @@
 
     <div id="modal" class="p-mask" hidden></div>
 
-    <script src="app.js?v=semtarefas"></script>
+    <script src="app.js?v=mensagens"></script>
     <script>
       // Modo sem tarefas (?semtarefas): o CRM aparece só como organização do funil.
       const SEM_TAREFAS = new URLSearchParams(location.search).has('semtarefas')
+      // ?semtarefas&mensagens: sem nenhuma tarefa, mas com as mensagens prontas de cada etapa para enviar ao lead (usado pela versão neon).
+      const MENSAGENS = SEM_TAREFAS && new URLSearchParams(location.search).has('mensagens')
       appLayout('leads')
 
       const TEAM = { jr: 'Juliana Rocha', bm: 'Bruno Matos', cf: 'Camila Ferraz', rl: 'Rafael Lima' }
@@ -410,6 +412,31 @@
         </section>`
       }
 
+      // Mensagens prontas da etapa, na ordem de envio, sem data, prazo nem marcação de tarefa
+      const messagesOf = L => (CADENCE[L.stage === 'new' ? 'try' : L.stage] || []).filter(s => s.message)
+      function messagesHTML(L) {
+        const list = messagesOf(L)
+        if (!list.length) return ''
+        L.sent ||= {}
+        const sent = (L.sent[L.stage] ||= Array.from({ length: L.stage === 'new' ? 0 : Math.min(L.stepIndex || 0, list.length - 1) }, (_, i) => i))
+        const cur = L.msgStage === L.stage && L.msg != null ? L.msg : Math.max(0, list.findIndex((_, i) => !sent.includes(i)))
+        const label = s => s.title.split(':')[0]
+        return `<section class="flex flex-col gap-3 p-4 rounded-2xl border-2 border-[#eecc11] bg-yellow-50/60">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold uppercase text-gray-700"><i class="pi pi-whatsapp text-[11px] text-green-600"></i> Mensagens prontas para enviar</p>
+            <span class="text-xs font-semibold text-gray-500">${stageOf(L.stage).name}</span>
+          </div>
+          <div class="flex flex-wrap gap-1">${list
+            .map((s, i) => `<button data-msg="${i}" class="p-btn ${i === cur ? 'p-btn-primary' : 'p-btn-secondary'}">${sent.includes(i) ? '<i class="pi pi-check"></i>' : ''}${label(s)}</button>`)
+            .join('')}</div>
+          <div class="p-3 rounded-xl bg-green-50 border border-green-100 text-sm text-gray-800 whitespace-pre-line">${fill(list[cur].message, L)}</div>
+          <div class="flex flex-wrap items-center gap-1">
+            <button data-sendmsg="${cur}" class="p-btn p-btn-success"><i class="pi pi-send"></i>Enviar mensagem</button>
+            <button data-toast="Mensagem copiada" class="p-btn p-btn-text"><i class="pi pi-copy"></i>Copiar mensagem</button>
+          </div>
+        </section>`
+      }
+
       function sheetHTML(L) {
         const stage = stageOf(L.stage)
         const cur = stageIndex(L.stage)
@@ -448,7 +475,7 @@
                       </div>`
                     : ''
                 }
-                ${SEM_TAREFAS ? '' : nextStepHTML(L)}
+                ${MENSAGENS ? messagesHTML(L) : SEM_TAREFAS ? '' : nextStepHTML(L)}
                 <div class="flex flex-col gap-2 p-3 rounded-xl border border-gray-200">
                   <textarea id="note" rows="2" placeholder="Anotação: o que conversaram, o que combinaram..." class="p-input w-full resize-none"></textarea>
                   <div class="flex items-center justify-between gap-2">
@@ -596,6 +623,23 @@
           if (!text) return
           current().extra.unshift({ note: text.replace(/</g, '&lt;'), by: APP_USER, min: 0.1 })
           return openLead(openId)
+        }
+        const ms = e.target.closest('[data-msg]')
+        if (ms) {
+          const L = current()
+          L.msg = +ms.dataset.msg
+          L.msgStage = L.stage
+          return openLead(L.id, pending)
+        }
+        const go = e.target.closest('[data-sendmsg]')
+        if (go) {
+          const L = current()
+          const i = +go.dataset.sendmsg
+          L.chat.push({ text: fill(messagesOf(L)[i].message, L), time: new Date().toTimeString().slice(0, 5) })
+          if (!L.sent[L.stage].includes(i)) L.sent[L.stage].push(i)
+          L.msg = null
+          openLead(L.id, pending)
+          return appToast('Mensagem enviada')
         }
         if (e.target.closest('[data-send]')) return sendChat()
         const tt = e.target.closest('[data-toast]')

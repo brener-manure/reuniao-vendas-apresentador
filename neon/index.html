@@ -48,7 +48,6 @@ h2{font-size:60px;line-height:1.15;font-weight:700;letter-spacing:-1px}
 .ico .ic{width:34px;height:34px;color:#EECC11;flex-shrink:0;margin-top:2px}
 .h3{font-size:38px;line-height:1.2;font-weight:700}
 @keyframes up{from{opacity:0;transform:translateY(40px)}}
-.up{animation:up 500ms ease-out both;animation-delay:calc(var(--i,0) * 120ms)}
 .btn{padding:10px 26px;border-radius:40px;background:#EECC11;color:#080805;font-size:26px;line-height:36px;font-weight:700;text-align:center;white-space:nowrap}
 .btn a{color:#080805;text-decoration:none}
 .back{position:absolute;left:1300px;top:982px;width:360px;height:52px;box-sizing:border-box;border:2px solid #EECC11;border-radius:40px;font-size:24px;line-height:48px;text-align:center;color:#EECC11;font-weight:600}
@@ -112,6 +111,30 @@ video.frente{cursor:pointer}
 #sis .link a{color:#EECC11;margin-left:22px}
 #sis .moldura{position:absolute;left:128px;top:140px;width:1664px;height:880px;box-sizing:border-box;border:3px solid #EECC11;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 0 90px rgba(238,204,17,.34)}
 #sis iframe{border:0;width:1440px;height:760px;transform:scale(1.152);transform-origin:0 0}
+/* pagina de verdade, com rolagem, dentro do slide */
+.nav{left:880px;top:180px;width:840px;height:670px;border-radius:28px;overflow:hidden;background:#14130A}
+.nav p{height:46px;padding:0 24px;font-size:22px;line-height:46px;color:#CFCAB4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rola{position:relative;width:834px;height:618px;overflow:hidden;background:#fff}
+.rola img{width:834px;height:auto}
+.rola iframe{position:absolute;left:0;top:0;border:0;width:1280px;height:949px;transform:scale(.6516);transform-origin:0 0;background:#fff}
+/* entrada em sequencia, igual em todos os slides */
+@keyframes sobe{from{opacity:0;translate:0 44px}}
+@keyframes frente{from{opacity:0;translate:0 90px;scale:.9}}
+@keyframes leque{from{opacity:0;translate:var(--de) 30px;rotate:var(--gira);scale:.86}}
+@keyframes passa{from{opacity:0;translate:var(--vem) 0;scale:.93}}
+.sobe{animation:sobe .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*90ms)}
+.up{animation:sobe .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*120ms + 120ms)}
+.abre .frente{animation:frente .7s cubic-bezier(.2,.8,.2,1) .15s backwards}
+.abre .play{animation:entra .4s ease-out .75s backwards}
+.abre .atras{animation:leque .75s cubic-bezier(.2,.8,.2,1) .45s backwards}
+.abre .atras.e{--de:170px;--gira:6deg}.abre .atras.d{--de:-170px;--gira:-6deg}
+.abre .seta{animation:entra .5s ease-out .8s backwards}
+.vai{--vem:190px}.volta{--vem:-190px}
+.vai.on,.volta.on{animation:none}
+.vai .sobe,.volta .sobe{animation:none}
+.vai .frente,.volta .frente{animation:passa .5s cubic-bezier(.2,.8,.2,1) backwards}
+.vai .atras,.volta .atras{animation:passa .6s cubic-bezier(.2,.8,.2,1) .08s backwards}
+.vai .play,.volta .play{animation:entra .3s ease-out .45s backwards}
 /* controles */
 #ctl{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:4px 8px;border-radius:14px;background:rgba(20,19,10,.92);border:1px solid #4A400C;font-size:13px;color:#CFCAB4;opacity:0;transition:opacity .3s}
 .mexeu #ctl,#ctl:focus-within{opacity:1}
@@ -574,14 +597,15 @@ video.frente{cursor:pointer}
 <img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
 <p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
 <h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Páginas de<br><span class="y">alta conversão</span></h2>
-<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">Sem distrações, feita para celular e com um só caminho: <span class="y">falar com você.</span></p></div>
+<div class="fala" style="top:506px;width:600px"><p style="font-size:34px;line-height:1.4">Sem distrações, feita para celular e com um só caminho: <span class="y">falar com você.</span></p></div>
 <p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>1 de 2</b> · Divórcio consensual</p>
 <p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
-<img loading="lazy" class="atras" data-ir="paginas2" role="button" tabindex="0" style="left:968px;top:176px;width:740px;height:462px;border-radius:28px;transform:rotate(5deg)" src="img/lp-souza.jpg" alt="Página da Souza &amp; Nunes: sua família vai herdar um patrimônio ou um inventário?">
-<img loading="lazy" class="frente" data-url="https://natalia-yamamoto-advocacia.falarcomadvogado.com.br" style="left:900px;top:270px;width:800px;height:500px;border-radius:28px" src="img/lp-natalia.jpg" alt="Página da Natalia Yamamoto: quer um divórcio amigável e sem complicações?">
-<p class="btn abs" style="left:1100px;top:806px;width:400px;box-sizing:border-box;padding:14px 26px;font-size:28px;line-height:38px"><a target="_blank" rel="noopener" href="https://natalia-yamamoto-advocacia.falarcomadvogado.com.br">Abrir a página</a></p>
-<p class="seta" data-ir="paginas2" role="button" tabindex="0" style="left:858px;top:478px">‹</p>
-<p class="seta" data-ir="paginas2" role="button" tabindex="0" style="left:1658px;top:478px">›</p>
+<img loading="lazy" class="atras" data-ir="paginas2" role="button" tabindex="0" style="left:950px;top:138px;width:760px;height:560px;border-radius:28px;transform:rotate(5deg)" src="img/lp-souza.jpg" alt="Página da Souza &amp; Nunes: sua família vai herdar um patrimônio ou um inventário?">
+<div class="frente nav" data-pagina="https://natalia-yamamoto-advocacia.falarcomadvogado.com.br"><p>natalia-yamamoto-advocacia.falarcomadvogado.com.br</p><div class="rola"><img loading="lazy" src="img/lp-natalia.jpg" alt=""></div></div>
+<p class="small abs" style="left:880px;top:884px;width:520px">Role para ver a página inteira</p>
+<p class="btn abs" style="left:1440px;top:872px;width:280px;box-sizing:border-box"><a target="_blank" rel="noopener" href="https://natalia-yamamoto-advocacia.falarcomadvogado.com.br">Abrir em nova aba</a></p>
+<p class="seta" data-ir="paginas2" role="button" tabindex="0" style="left:772px;top:478px">‹</p>
+<p class="seta" data-ir="paginas2" role="button" tabindex="0" style="left:1744px;top:478px">›</p>
 <p class="foot">Aquisição Jurídica Previsível</p>
 <div class="pg"></div>
 </section>
@@ -590,14 +614,15 @@ video.frente{cursor:pointer}
 <img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
 <p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
 <h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Páginas de<br><span class="y">alta conversão</span></h2>
-<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">Sem distrações, feita para celular e com um só caminho: <span class="y">falar com você.</span></p></div>
+<div class="fala" style="top:506px;width:600px"><p style="font-size:34px;line-height:1.4">Sem distrações, feita para celular e com um só caminho: <span class="y">falar com você.</span></p></div>
 <p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>2 de 2</b> · Holding familiar</p>
 <p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
-<img loading="lazy" class="atras" data-ir="paginas1" role="button" tabindex="0" style="left:968px;top:176px;width:740px;height:462px;border-radius:28px;transform:rotate(5deg)" src="img/lp-natalia.jpg" alt="Página da Natalia Yamamoto: quer um divórcio amigável e sem complicações?">
-<img loading="lazy" class="frente" data-url="https://braco.falarcomadvogado.com.br" style="left:900px;top:270px;width:800px;height:500px;border-radius:28px" src="img/lp-souza.jpg" alt="Página da Souza &amp; Nunes: sua família vai herdar um patrimônio ou um inventário?">
-<p class="btn abs" style="left:1100px;top:806px;width:400px;box-sizing:border-box;padding:14px 26px;font-size:28px;line-height:38px"><a target="_blank" rel="noopener" href="https://braco.falarcomadvogado.com.br">Abrir a página</a></p>
-<p class="seta" data-ir="paginas1" role="button" tabindex="0" style="left:858px;top:478px">‹</p>
-<p class="seta" data-ir="paginas1" role="button" tabindex="0" style="left:1658px;top:478px">›</p>
+<img loading="lazy" class="atras" data-ir="paginas1" role="button" tabindex="0" style="left:950px;top:138px;width:760px;height:560px;border-radius:28px;transform:rotate(5deg)" src="img/lp-natalia.jpg" alt="Página da Natalia Yamamoto: quer um divórcio amigável e sem complicações?">
+<div class="frente nav" data-pagina="https://braco.falarcomadvogado.com.br"><p>braco.falarcomadvogado.com.br</p><div class="rola"><img loading="lazy" src="img/lp-souza.jpg" alt=""></div></div>
+<p class="small abs" style="left:880px;top:884px;width:520px">Role para ver a página inteira</p>
+<p class="btn abs" style="left:1440px;top:872px;width:280px;box-sizing:border-box"><a target="_blank" rel="noopener" href="https://braco.falarcomadvogado.com.br">Abrir em nova aba</a></p>
+<p class="seta" data-ir="paginas1" role="button" tabindex="0" style="left:772px;top:478px">‹</p>
+<p class="seta" data-ir="paginas1" role="button" tabindex="0" style="left:1744px;top:478px">›</p>
 <p class="foot">Aquisição Jurídica Previsível</p>
 <div class="pg"></div>
 </section>
@@ -618,14 +643,34 @@ const todos=[...document.querySelectorAll('.slide')].map(s=>s.dataset.s)
 const grupo=s=>(/^(videos|estaticos|paginas)\d+$/.exec(s)||[])[1]||''
 const fluxo=todos.filter(s=>!grupo(s))
 let atual=''
+document.querySelectorAll('.slide').forEach(s=>{
+  let n=0
+  for(const e of s.children){
+    if(e.matches('.bg,.logo,.foot,.pg,.up,.atras,.frente,.play,.seta'))continue
+    e.classList.add('sobe');e.style.setProperty('--n',Math.min(n++,7))
+  }
+  // blocos internos entram um a um, sem mexer no efeito do mouse
+  s.querySelectorAll('.cards>*').forEach((c,k)=>{c.classList.add('sobe');c.style.setProperty('--n',k+2)})
+  const a=s.querySelectorAll('.atras');if(a[0])a[0].classList.add(a[1]?'e':'d');if(a[1])a[1].classList.add('d')
+})
+const pagina=s=>{
+  const c=s.querySelector('[data-pagina]');if(!c||c.querySelector('iframe'))return
+  const f=document.createElement('iframe');f.title='Página ao vivo';f.src=c.dataset.pagina
+  c.querySelector('.rola').append(f)
+  // devolve o teclado para a apresentacao quando o mouse sai da pagina
+  c.addEventListener('mouseleave',()=>{f.blur();focus()})
+}
 const ajusta=()=>{const e=Math.min(innerWidth/1920,innerHeight/1080);palco.style.transform=`translate(${(innerWidth-1920*e)/2}px,${(innerHeight-1080*e)/2}px) scale(${e})`}
 ajusta();addEventListener('resize',ajusta)
 todos.forEach(s=>{const p=$('s-'+s).querySelector('.pg');if(p)p.textContent=grupo(s)?todos.filter(x=>grupo(x)===grupo(s)).indexOf(s)+1:fluxo.indexOf(s)+1})
-const ir=s=>{
+const ir=(s,lado=0)=>{
   if(!todos.includes(s)||s===atual)return
   document.querySelectorAll('video').forEach(v=>{v.pause();v.classList.remove('tocando');v.controls=false})
   if(atual)$('s-'+atual).classList.remove('on')
-  $('s-'+s).classList.add('on');atual=s
+  const el=$('s-'+s),mesmo=grupo(s)&&grupo(s)===grupo(atual)
+  if(mesmo&&!lado)lado=Number(/\d+$/.exec(s)[0])>Number(/\d+$/.exec(atual)[0])?1:-1
+  el.classList.remove('abre','vai','volta');el.classList.add(mesmo?(lado>0?'vai':'volta'):'abre','on');atual=s
+  pagina(el)
   const l=grupo(s)?todos.filter(x=>grupo(x)===grupo(s)):fluxo
   $('num').textContent=(l.indexOf(s)+1)+' / '+l.length
   history.replaceState(null,'','#'+s)
@@ -633,9 +678,9 @@ const ir=s=>{
 const passo=n=>{
   if($('sis').classList.contains('on'))fecha()
   const g=grupo(atual),l=g?todos.filter(x=>grupo(x)===g):fluxo,i=l.indexOf(atual)+n
-  ir(g?l[(i+l.length)%l.length]:l[Math.max(0,Math.min(l.length-1,i))])
+  ir(g?l[(i+l.length)%l.length]:l[Math.max(0,Math.min(l.length-1,i))],n)
 }
-const TELAS={crm:['Sistema de <span class="y">acompanhamento</span>','../crm.html?semtarefas'],metricas:['As métricas <span class="y">do escritório</span>','../metricas.html?semtarefas']}
+const TELAS={crm:['Sistema de <span class="y">acompanhamento</span>','../crm.html?semtarefas&mensagens'],metricas:['As métricas <span class="y">do escritório</span>','../metricas.html?semtarefas&mensagens']}
 const abre=k=>{$('sis-t').innerHTML=TELAS[k][0];$('sis-f').src=TELAS[k][1];$('sis').classList.add('on');$('sis').setAttribute('aria-hidden','false');$('fechar').focus()}
 const fecha=()=>{$('sis').classList.remove('on');$('sis').setAttribute('aria-hidden','true');focus()}
 const volta=()=>$('sis').classList.contains('on')?fecha():grupo(atual)&&ir('pilar1')
@@ -645,7 +690,7 @@ palco.addEventListener('click',e=>{
   const t=e.target.closest('[data-tela]');if(t)return abre(t.dataset.tela)
   if(e.target.closest('a'))return
   const u=e.target.closest('[data-url]');if(u)return void open(u.dataset.url,'_blank','noopener')
-  const a=e.target.closest('[data-ir]');if(a)ir(a.dataset.ir)
+  const a=e.target.closest('[data-ir]');if(a)ir(a.dataset.ir,a.matches('.seta')?(a.textContent==='›'?1:-1):a.matches('.atras')?(a.matches('.d')?1:-1):0)
 })
 $('fechar').onclick=fecha;$('ant').onclick=()=>passo(-1);$('prox').onclick=()=>passo(1)
 const cheia=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
