@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manure · Aquisição Jurídica Previsível</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#080805;overflow:hidden;color-scheme:dark}
+body{font-family:'Sora',Verdana,sans-serif;color:#F6F3E6}
+h1,h2,h3,p{margin:0}
+img,svg,video{display:block}
+[hidden]{display:none!important}
+#palco{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#080805}
+.slide{position:absolute;inset:0;display:none;background:#080805}
+.slide.on{display:block;animation:entra .35s ease-out}
+@keyframes entra{from{opacity:0}}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[data-ir],[data-url]{cursor:pointer}
+[data-ir]:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid #FFE45C;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.logo{position:absolute;left:1592px;top:56px;width:200px;height:57px;object-fit:contain}
+.foot{position:absolute;left:128px;top:982px;padding:8px 26px;border:2px solid #7A6A12;border-radius:40px;font-size:24px;line-height:32px;color:#CFCAB4;white-space:nowrap}
+.pg{position:absolute;left:1692px;top:982px;width:100px;height:52px;box-sizing:border-box;border:2px solid #EECC11;border-radius:40px;font-size:24px;line-height:48px;text-align:center;color:#EECC11}
+h2{font-size:60px;line-height:1.15;font-weight:700;letter-spacing:-1px}
+.y{color:#EECC11}
+.t{position:absolute;left:128px;top:120px;width:1400px}
+.bar{position:absolute;width:150px;height:6px;border-radius:6px;background:#EECC11;box-shadow:0 0 26px #EECC11}
+.glow{border:3px solid #EECC11;border-radius:44px;box-shadow:0 0 70px rgba(238,204,17,.32);background:#14130A;box-sizing:border-box}
+.line{border:2px solid #7A6A12;border-radius:36px;background:#14130A;box-sizing:border-box}
+.abs{position:absolute}
+.body{font-size:28px;line-height:1.45;color:#CFCAB4}
+.small{font-size:24px;line-height:1.4;color:#CFCAB4}
+.pill{position:absolute;padding:12px 32px;border-radius:40px;background:#EECC11;color:#080805;font-size:28px;line-height:36px;font-weight:700;white-space:nowrap}
+.big{font-weight:800;font-size:220px;line-height:1;letter-spacing:-8px;color:#EECC11;text-shadow:0 0 50px rgba(238,204,17,.45)}
+.unit{font-size:60px;line-height:1.1;font-weight:700}
+.quote{font-size:28px;line-height:1.45;color:#F6F3E6}
+.ba{position:absolute;display:flex;gap:28px}
+.ba .box{width:370px;padding:26px 30px}
+.tag{font-size:24px;line-height:32px;font-weight:700;letter-spacing:2px;color:#CFCAB4;margin-bottom:12px}
+.box .on{color:#EECC11}
+.ba .txt{font-size:28px;line-height:1.35;font-weight:600}
+.ba .past{color:#CFCAB4;font-weight:400}
+.ico{display:flex;gap:20px;align-items:flex-start}
+.ico .ic{width:34px;height:34px;color:#EECC11;flex-shrink:0;margin-top:2px}
+.h3{font-size:38px;line-height:1.2;font-weight:700}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.up{animation:up 500ms ease-out both;animation-delay:calc(var(--i,0) * 120ms)}
+.btn{padding:10px 26px;border-radius:40px;background:#EECC11;color:#080805;font-size:26px;line-height:36px;font-weight:700;text-align:center;white-space:nowrap}
+.btn a{color:#080805;text-decoration:none}
+.back{position:absolute;left:1300px;top:982px;width:360px;height:52px;box-sizing:border-box;border:2px solid #EECC11;border-radius:40px;font-size:24px;line-height:48px;text-align:center;color:#EECC11;font-weight:600}
+.seta{position:absolute;width:84px;height:84px;box-sizing:border-box;border-radius:42px;border:4px solid #7A6A12;background:#EECC11;color:#080805;font-size:60px;line-height:76px;font-weight:700;text-align:center;box-shadow:0 0 34px rgba(238,204,17,.35)}
+.atras{position:absolute;object-fit:cover;border-radius:36px;opacity:.5}
+.frente{position:absolute;object-fit:cover;border-radius:40px;border:3px solid #EECC11;box-sizing:border-box;box-shadow:0 0 90px rgba(238,204,17,.34);background:#14130A}
+.fala{position:absolute;left:128px;width:640px;border-left:5px solid #EECC11;padding-left:32px;box-sizing:border-box}
+.viva_{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;background:#080805}
+#s-pilar2 .tag{position:absolute;left:128px;top:112px;padding:8px 28px;border-radius:40px;background:#EECC11;color:#080805;font-size:26px;line-height:36px;font-weight:700}
+#s-pilar2 h1{position:absolute;left:128px;top:186px;font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-2px}
+#s-pilar2 .barra{position:absolute;left:128px;top:396px;width:150px;height:6px;border-radius:6px;background:#EECC11;box-shadow:0 0 26px #EECC11}
+#s-pilar2 .frase{position:absolute;left:128px;top:460px;width:760px;font-size:48px;line-height:1.3;font-weight:700}
+#s-pilar2 .apoio{position:absolute;left:128px;top:690px;width:740px;font-size:32px;line-height:1.45;color:#CFCAB4}
+#s-pilar2 .cards{position:absolute;left:960px;top:200px;width:832px;height:736px;display:flex;flex-direction:column;gap:24px}
+#s-pilar2 .card{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;padding:0 44px;border:2px solid #7A6A12;border-radius:36px;background:#14130A;color:inherit;font:inherit;text-align:left;transition:background .28s,border-color .28s,box-shadow .28s,transform .28s}
+#s-pilar2 .card b{display:flex;align-items:center;gap:22px;font-size:36px;line-height:1.2;transition:color .28s}
+#s-pilar2 .card svg{width:50px;height:50px;flex:none;fill:none;stroke:#EECC11;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#s-pilar2 .card span{display:block;margin-top:16px;font-size:28px;line-height:1.42;color:#CFCAB4;transition:color .28s}
+#s-pilar2 .card:hover,#s-pilar2 .card:focus-visible,#s-pilar2 .card.on{background:#4A400C;border-color:#EECC11;box-shadow:0 0 70px rgba(238,204,17,.38);transform:translateX(-14px);outline:0}
+#s-pilar2 .card:hover b,#s-pilar2 .card:focus-visible b,#s-pilar2 .card.on b{color:#FFE45C}
+#s-pilar2 .card:hover span,#s-pilar2 .card:focus-visible span,#s-pilar2 .card.on span{color:#F6F3E6}
+#s-pilar2 .sistema{cursor:pointer}
+#s-pilar3 .tag{position:absolute;left:128px;top:112px;padding:8px 28px;border-radius:40px;background:#EECC11;color:#080805;font-size:26px;line-height:36px;font-weight:700}
+#s-pilar3 h1{position:absolute;left:128px;top:186px;font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-2px}
+#s-pilar3 .barra{position:absolute;left:128px;top:396px;width:150px;height:6px;border-radius:6px;background:#EECC11;box-shadow:0 0 26px #EECC11}
+#s-pilar3 .frase{position:absolute;left:128px;top:440px;width:780px;font-size:44px;line-height:1.3;font-weight:700}
+#s-pilar3 .apoio{position:absolute;left:128px;top:574px;width:760px;font-size:28px;line-height:1.45;color:#CFCAB4}
+#s-pilar3 .lista{position:absolute;left:128px;top:712px;display:grid;gap:20px;padding:0;list-style:none;font-size:28px;line-height:1.4}
+#s-pilar3 .lista li{display:flex;gap:20px;align-items:center}
+#s-pilar3 svg{width:34px;height:34px;flex:none;fill:none;stroke:#EECC11;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#s-pilar3 .sistema{position:absolute;left:960px;top:220px;width:832px;height:716px;padding:0 48px;display:flex;flex-direction:column;justify-content:center;border:3px solid #EECC11;border-radius:44px;background:#14130A;box-shadow:0 0 70px rgba(238,204,17,.32);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .28s,box-shadow .28s,transform .28s}
+#s-pilar3 .sistema b{font-size:38px;line-height:1.2;transition:color .28s}
+#s-pilar3 .sistema>span{margin-top:12px;font-size:28px;line-height:1.45;color:#CFCAB4}
+#s-pilar3 .sistema>strong{margin-top:32px;font-size:30px;line-height:1.3;color:#EECC11}
+#s-pilar3 .sistema i{font-style:normal;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:16px;padding:20px 28px;border-radius:24px;background:#2A270F;font-size:28px;line-height:1.3;font-weight:700;transition:background .28s,color .28s}
+#s-pilar3 .sistema i u{text-decoration:none;font-weight:400;font-size:26px;color:#CFCAB4}
+#s-pilar3 .sistema em{font-style:normal;margin-top:32px;font-size:32px;line-height:1.3;font-weight:700}
+#s-pilar3 .sistema:hover,#s-pilar3 .sistema:focus-visible{background:#342D0A;box-shadow:0 0 110px rgba(238,204,17,.5);transform:translateX(-14px);outline:0}
+#s-pilar3 .sistema:hover b{color:#FFE45C}
+#s-pilar3 .sistema i:hover{background:#6B5B0E;color:#FFE45C}
+
+/* itens clicaveis e blocos acendem com o mouse */
+.item{margin-left:-20px;margin-right:-20px;padding:14px 20px;border-radius:26px;cursor:pointer;transition:background .25s}
+.item:hover{background:#4A400C}
+.item:hover p:first-child{color:#FFE45C}
+#s-pilar1 .line{transition:background .25s,border-color .25s}
+#s-pilar1 .line:hover{background:#4A400C;border-color:#EECC11}
+.seta,.btn,.back{cursor:pointer;transition:filter .2s,transform .2s}
+.seta:hover,.btn:hover,.back:hover{filter:brightness(1.18)}
+.atras{transition:opacity .25s}.atras:hover{opacity:.75}
+video.frente{cursor:pointer}
+.play{position:absolute;left:1267px;top:467px;width:100px;height:100px;border-radius:50%;background:rgba(8,8,5,.72);pointer-events:none}
+.play::after{content:'';position:absolute;left:39px;top:29px;border-left:32px solid #EECC11;border-top:21px solid transparent;border-bottom:21px solid transparent}
+.tocando+.play{display:none}
+/* sistema aberto por cima */
+#sis{position:absolute;inset:0;background:#080805 url(img/bg-esq.jpg);opacity:0;visibility:hidden;transform:scale(.95);transition:opacity .3s,transform .4s,visibility .3s}
+#sis.on{opacity:1;visibility:visible;transform:none}
+#sis h2{position:absolute;left:330px;top:58px;font-size:42px;line-height:1.2;white-space:nowrap}
+#fechar{position:absolute;left:128px;top:52px;height:62px;padding:0 32px;border:0;border-radius:40px;background:#EECC11;color:#080805;font:700 26px Sora,sans-serif;cursor:pointer}
+#sis .link{position:absolute;right:400px;top:70px;font-size:22px;color:#CFCAB4;white-space:nowrap}
+#sis .link a{color:#EECC11;margin-left:22px}
+#sis .moldura{position:absolute;left:128px;top:140px;width:1664px;height:880px;box-sizing:border-box;border:3px solid #EECC11;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 0 90px rgba(238,204,17,.34)}
+#sis iframe{border:0;width:1440px;height:760px;transform:scale(1.152);transform-origin:0 0}
+/* controles */
+#ctl{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:4px 8px;border-radius:14px;background:rgba(20,19,10,.92);border:1px solid #4A400C;font-size:13px;color:#CFCAB4;opacity:0;transition:opacity .3s}
+.mexeu #ctl,#ctl:focus-within{opacity:1}
+#ctl button{width:44px;height:40px;border:0;border-radius:10px;background:none;color:#EECC11;font:700 20px Sora,sans-serif;cursor:pointer}
+#ctl button:hover{background:#4A400C}
+#ctl span{min-width:58px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="palco">
+<section id="s-capa" class="slide" data-s="capa">
+<img class="bg" src="img/capa.jpg" alt="Os dois sócios da Manure, de camisa social, em fundo escuro">
+<img class="abs" style="left:128px;top:96px;width:280px;height:80px;object-fit:contain" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<h1 class="abs" style="left:128px;top:282px;width:940px;font-size:88px;line-height:1.08;font-weight:800;letter-spacing:-2px">A maior aceleradora de <span class="y">escritórios de advocacia</span></h1>
+<div class="bar" style="left:128px;top:610px"></div>
+<div class="abs" style="left:128px;top:672px;display:flex;gap:72px">
+<div><p style="font-size:76px;line-height:1.1;font-weight:800;color:#EECC11">+185</p><p class="body">escritórios escalados</p></div>
+<div><p style="font-size:76px;line-height:1.1;font-weight:800;color:#EECC11">20</p><p class="body">estados</p></div>
+</div>
+<p class="foot" id="preparado" hidden>Preparado para <span id="para"></span></p>
+</section>
+<section id="s-metodo" class="slide" data-s="metodo">
+<img loading="lazy" class="bg" src="img/bg-esq.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<h2 class="t">Os 3 princípios para <span class="y">escalar o escritório</span></h2>
+<div class="glow up abs" style="--i:0;left:128px;top:330px;width:528px;height:606px;border-radius:240px 240px 44px 44px;padding:64px 36px 0;text-align:center">
+<p style="font-size:120px;line-height:1;font-weight:800;color:#EECC11">1</p>
+<h3 style="margin-top:24px;font-size:40px;line-height:1.2;font-weight:700">Inteligência de demanda qualificada</h3>
+<p class="body" style="margin-top:20px;font-size:30px">Captação focada em pessoas que possuem a dor e o problema que você resolve.</p>
+</div>
+<div class="glow up abs" style="--i:1;left:696px;top:290px;width:528px;height:646px;border-radius:240px 240px 44px 44px;padding:64px 36px 0;text-align:center">
+<p style="font-size:144px;line-height:1;font-weight:800;color:#EECC11">2</p>
+<h3 style="margin-top:24px;font-size:40px;line-height:1.2;font-weight:700">Arsenal comercial</h3>
+<p class="body" style="margin-top:20px;font-size:30px">Treinamento e acompanhamento para garantir a conversão no atendimento.</p>
+</div>
+<div class="glow up abs" style="--i:2;left:1264px;top:250px;width:528px;height:686px;border-radius:240px 240px 44px 44px;padding:64px 36px 0;text-align:center">
+<p style="font-size:168px;line-height:1;font-weight:800;color:#EECC11">3</p>
+<h3 style="margin-top:24px;font-size:40px;line-height:1.2;font-weight:700">Previsibilidade matemática</h3>
+<p class="body" style="margin-top:20px;font-size:30px">Decisões baseadas em números reais e clareza de quanto investir para escalar.</p>
+</div>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-pilar1" class="slide" data-s="pilar1">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:112px;padding:8px 28px;border-radius:40px;background:#EECC11;color:#080805;font-size:26px;line-height:36px;font-weight:700">Pilar 01</p>
+<h2 class="t" style="top:180px;width:1664px;font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-2px">Inteligência de <span class="y">Demanda Qualificada</span></h2>
+<div class="line abs up" style="--i:0;left:128px;top:312px;width:780px;height:300px;padding:38px 40px"><div style="display:flex;gap:22px;align-items:center"><svg class="ic" style="width:48px;height:48px;color:#EECC11;flex-shrink:0" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><h3 style="font-size:36px;line-height:1.2;font-weight:700">Mapeamento de tese e cliente ideal</h3></div><p class="body" style="margin-top:18px">Primeiro a estratégia: qual tese tem mais demanda e melhor retorno para o seu escritório, e quem é a pessoa com a dor que ela resolve.</p></div>
+<div class="line abs up" style="--i:1;left:128px;top:636px;width:780px;height:300px;padding:38px 40px"><div style="display:flex;gap:22px;align-items:center"><svg class="ic" style="width:48px;height:48px;color:#EECC11;flex-shrink:0" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg><h3 style="font-size:36px;line-height:1.2;font-weight:700">Gestão de anúncios</h3></div><p class="body" style="margin-top:18px">Você aparece onde o cliente está, com anúncios que preservam a sua autoridade e filtram o nível da demanda.</p></div>
+<div class="glow abs up" style="--i:2;left:940px;top:312px;width:852px;height:624px;padding:40px 48px"><h3 class="h3">Arquitetura de atração</h3><div class="item" data-ir="videos1" role="button" tabindex="0" style="display:flex;gap:26px;margin-top:16px"><svg class="ic" style="width:48px;height:48px;color:#EECC11;flex-shrink:0" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg><div><p style="font-size:32px;line-height:1.3;font-weight:700">Vídeos de alta retenção</p><p class="body" style="margin-top:4px">Criam conexão imediata e elevam a percepção de valor do escritório.</p></div></div><div class="item" data-ir="estaticos1" role="button" tabindex="0" style="display:flex;gap:26px;margin-top:16px"><svg class="ic" style="width:48px;height:48px;color:#EECC11;flex-shrink:0" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg><div><p style="font-size:32px;line-height:1.3;font-weight:700">Criativos estáticos de elite</p><p class="body" style="margin-top:4px">Focados na dor da tese e na solução, para reter o lead certo.</p></div></div><div class="item" data-ir="paginas1" role="button" tabindex="0" style="display:flex;gap:26px;margin-top:16px"><svg class="ic" style="width:48px;height:48px;color:#EECC11;flex-shrink:0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg><div><p style="font-size:32px;line-height:1.3;font-weight:700">Landing page de alta conversão</p><p class="body" style="margin-top:4px">Sem distrações, com texto voltado às dores do cliente ideal e feita para celular.</p></div></div></div>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-pilar2" class="slide" data-s="pilar2">
+<img loading="lazy" class="bg" src="img/bg-esq.jpg" alt="">
+<img class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="tag">Pilar 02</p>
+<h1>Arsenal<br><span class="y">Comercial</span></h1>
+<div class="barra"></div>
+<p class="frase">A indicação já chega vendida. O lead da internet chega <span class="y">cético.</span></p>
+<p class="apoio">Atender ambos do mesmo jeito é o que destrói suas conversões.</p>
+<div class="cards">
+<button class="card" type="button"><b><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.4 2.6-5.6 6-5.6s6 2.2 6 5.6zM16 5.4a2.8 2.8 0 0 1 0 5.4M17.6 13.8c2.2.6 3.6 2.4 3.6 5.2h-3"/></svg>Equipe preparada</b><span>Linha de frente capacitada para a triagem e sócios preparados para o fechamento, com autoridade imediata na reunião.</span></button>
+<button class="card" type="button"><b><svg viewBox="0 0 24 24"><path d="M12 3l7.5 2.6v5.6c0 4.6-3.1 8-7.5 9.8-4.400-1.800-7.500-5.200-7.500-9.800V5.600zM8.800 12l2.300 2.300 4.300-4.500"/></svg>Blindagem de objeções</b><span>Contornar objeções de forma ética, posicionando o serviço como um investimento indispensável.</span></button>
+<button class="card sistema" type="button" data-tela="crm"><b><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.400"/><rect x="9.500" y="4" width="5" height="11" rx="1.400"/><rect x="16" y="4" width="5" height="7" rx="1.400"/></svg>Sistema de acompanhamento</b><span>Todo lead registrado no CRM, etapa por etapa, até o contrato assinado.</span></button>
+</div>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-pilar3" class="slide" data-s="pilar3">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="tag">Pilar 03</p>
+<h1>Previsibilidade<br><span class="y">Matemática</span></h1>
+<div class="barra"></div>
+<p class="frase">Não é possível melhorar o que <span class="y">não se mede.</span></p>
+<p class="apoio">Sem números claros, um resultado ruim é um mistério e um resultado bom é pura sorte.</p>
+<ul class="lista"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.700 2.700L16 9.500"/></svg>Clareza do custo de aquisição</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.700 2.700L16 9.500"/></svg>Gargalos da operação identificados</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.700 2.700L16 9.500"/></svg>Investimento necessário para cada novo contrato</li></ul>
+<button class="sistema" type="button" data-tela="metricas"><b>A engenharia da previsibilidade</b><span>O digital deixa de ser uma despesa e passa a ser uma máquina de investimento.</span><strong>Encontrando gargalos</strong><i>Leads sem agenda<u>filtro ruim</u></i><i>Agenda com faltas<u>follow-up deficiente</u></i><i>Reuniões sem fechamento<u>script mal conduzido</u></i><em>Onde tudo é rastreável, existe escala</em></button>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-pinheiro" class="slide" data-s="pinheiro">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<img loading="lazy" class="glow abs" style="left:128px;top:128px;width:760px;height:564px;object-fit:cover" src="../img/pinheiro-socios.jpg" alt="Sócios do escritório Pinheiro &amp; Pinheiro">
+<h2 class="pill" style="left:172px;top:662px;letter-spacing:0">Pinheiro &amp; Pinheiro</h2>
+<p class="quote abs" style="left:128px;top:752px;width:760px">“Pela primeira vez em 12 anos de escritório, eu SEI quanto vou faturar nos próximos 3 meses. Isso mudou tudo.”</p>
+<p class="small abs" style="left:128px;top:890px;width:760px">Dr. Douglas</p>
+<p class="big abs" style="left:968px;top:170px;width:420px;font-size:280px">38</p>
+<p class="unit abs" style="left:968px;top:462px;width:824px">contratos no mês</p>
+<p class="body abs" style="left:968px;top:546px;width:800px">com R$ 2.280 investidos em anúncios.</p>
+<div class="ba" style="left:968px;top:640px">
+<div class="line box"><p class="tag">ANTES</p><p class="txt past">100% dependência de indicação. Estagnado.</p></div>
+<div class="glow box" style="border-radius:36px"><p class="tag on">DEPOIS</p><p class="txt">Faturamento triplicado. ROI acima de 100x.</p></div>
+</div>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-conta" class="slide" data-s="conta">
+<img loading="lazy" class="bg" src="img/bg-esq.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<h2 class="t">A conta do <span class="y">Pinheiro &amp; Pinheiro</span></h2>
+<p class="body abs" style="left:128px;top:206px;width:1300px">Um mês, com R$ 2.280 em anúncios</p>
+<div class="abs" style="left:128px;top:270px;width:860px;height:670px">
+<svg style="position:absolute;left:0;top:0" width="860" height="670" viewBox="0 0 860 670" aria-label="Barras proporcionais: 285 leads, 71 consultas e 38 contratos"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EECC11"/><stop offset="1" stop-color="#EECC11" stop-opacity=".25"/></linearGradient></defs><path d="M0 550V250a130 130 0 0 1 130 -130h0a130 130 0 0 1 130 130V550z" fill="url(#a)"/><path d="M300 550V496a54 54 0 0 1 54 -54h153a54 54 0 0 1 54 54V550z" fill="url(#a)"/><path d="M600 550V521a29 29 0 0 1 29 -29h203a29 29 0 0 1 29 29V550z" fill="url(#a)"/><path d="M0 551H860" stroke="#7A6A12" stroke-width="2"/></svg>
+<p style="position:absolute;margin:0;left:0px;top:28px;width:260px;text-align:center;font-size:76px;line-height:80px;font-weight:800">285</p>
+<p style="position:absolute;margin:0;left:0px;top:568px;width:260px;text-align:center;font-size:32px;line-height:40px;font-weight:600">leads</p>
+<p style="position:absolute;margin:0;left:0px;top:612px;width:260px;text-align:center;font-size:26px;line-height:36px;color:#CFCAB4">R$ 8 cada</p>
+<p style="position:absolute;margin:0;left:300px;top:351px;width:260px;text-align:center;font-size:76px;line-height:80px;font-weight:800">71</p>
+<p style="position:absolute;margin:0;left:300px;top:568px;width:260px;text-align:center;font-size:32px;line-height:40px;font-weight:600">consultas</p>
+<p style="position:absolute;margin:0;left:300px;top:612px;width:260px;text-align:center;font-size:26px;line-height:36px;color:#CFCAB4">R$ 32 cada</p>
+<p style="position:absolute;margin:0;left:600px;top:401px;width:260px;text-align:center;font-size:76px;line-height:80px;font-weight:800">38</p>
+<p style="position:absolute;margin:0;left:600px;top:568px;width:260px;text-align:center;font-size:32px;line-height:40px;font-weight:600">contratos</p>
+<p style="position:absolute;margin:0;left:600px;top:612px;width:260px;text-align:center;font-size:26px;line-height:36px;color:#CFCAB4">R$ 60 cada</p>
+</div>
+<div class="glow abs up" style="left:1080px;top:270px;width:712px;height:560px;padding:56px">
+<p class="body">Valor dos contratos fechados</p>
+<p style="font-size:104px;line-height:1.1;font-weight:800;color:#EECC11;letter-spacing:-3px;white-space:nowrap">R$ 380 mil</p>
+<hr style="margin:44px 0;border:0;border-top:2px solid #7A6A12">
+<p class="body">Para cada R$ 1 em anúncio</p>
+<p style="font-size:84px;line-height:1.15;font-weight:800;white-space:nowrap">R$ 166</p>
+<p class="body">em contratos</p>
+</div>
+<p class="small abs" style="left:1080px;top:854px;width:712px">Valor = contratos × ticket médio. Retorno sobre a verba de anúncios. Resultado passado não garante repetição.</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-janina" class="slide" data-s="janina">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<img loading="lazy" class="glow abs" style="left:128px;top:128px;width:620px;height:792px;object-fit:cover;border-radius:300px 300px 44px 44px" src="img/janina.jpg" alt="Dra. Janina Valente">
+<h2 class="pill" style="left:172px;top:850px;letter-spacing:0">Janina Valente</h2>
+<p class="big abs" style="left:848px;top:150px;width:800px">70%</p>
+<p class="unit abs" style="left:848px;top:382px;width:900px">de conversão</p>
+<p class="body abs" style="left:848px;top:462px;width:900px">Direito previdenciário</p>
+<div class="ba" style="left:848px;top:520px">
+<div class="line box"><p class="tag">ANTES</p><p class="txt past">Sem escritório físico. Desesperada por clientes.</p></div>
+<div class="glow box" style="border-radius:36px"><p class="tag on">DEPOIS</p><p class="txt">Conversão de 70%. Equipe expandida.</p></div>
+</div>
+<p class="quote abs" style="left:848px;top:770px;width:940px">“O cliente já chega na reunião dizendo ‘vi seus vídeos, confio em você, como a gente começa?’ Nunca imaginei que seria assim.”</p>
+<p class="small abs" style="left:848px;top:856px;width:900px">Dra. Janina</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-natalia" class="slide" data-s="natalia">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<img loading="lazy" class="glow abs" style="left:128px;top:200px;width:640px;height:640px;object-fit:cover;border-radius:320px" src="img/natalia.jpg" alt="Dra. Natália Yamamoto, de blazer cinza">
+<h2 class="pill" style="left:262px;top:806px;letter-spacing:0">Natália Yamamoto</h2>
+<p class="big abs" style="left:868px;top:150px;width:240px;font-size:280px">7</p>
+<p class="unit abs" style="left:1090px;top:240px;width:700px">contratos<br>no mês</p>
+<p class="body abs" style="left:868px;top:456px;width:900px">Família e Cível</p>
+<div class="abs" style="left:868px;top:510px;width:924px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div class="line" style="padding:26px 34px"><p style="font-size:52px;line-height:1.15;font-weight:800;color:#EECC11;white-space:nowrap">R$ 1.450</p><p class="body">em anúncios</p></div>
+<div class="line" style="padding:26px 34px"><p style="font-size:52px;line-height:1.15;font-weight:800;color:#EECC11;white-space:nowrap">71</p><p class="body">leads</p></div>
+<div class="line" style="padding:26px 34px"><p style="font-size:52px;line-height:1.15;font-weight:800;color:#EECC11;white-space:nowrap">20</p><p class="body">consultas</p></div>
+<div class="line" style="padding:26px 34px"><p style="font-size:52px;line-height:1.15;font-weight:800;color:#EECC11;white-space:nowrap">R$ 42 mil</p><p class="body">em contratos</p></div>
+</div>
+<p class="small abs" style="left:868px;top:884px;width:924px">Valor = contratos × ticket médio. Resultado passado não garante repetição.</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-painel" class="slide" data-s="painel">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<h2 class="t">Você vê <span class="y">para onde vai cada real</span></h2>
+<div class="glow abs" style="left:128px;top:270px;width:1000px;height:636px;padding:18px"><img loading="lazy" style="width:958px;height:594px;object-fit:cover;border-radius:26px" src="../img/dash-anuncios.jpg" alt="Painel de campanhas com investimento, leads, custo por lead e cliques"></div>
+<div class="line abs up" style="--i:0;left:1168px;top:270px;width:624px;height:200px;padding:30px 32px;display:flex;gap:26px"><svg class="ic" style="width:52px;height:52px;color:#EECC11;flex-shrink:0" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></svg><div><h3 style="font-size:30px;line-height:1.25;font-weight:700">Custo por lead e por contrato</h3><p class="small" style="margin-top:8px;font-size:26px">Relatório com os números de cada campanha.</p></div></div>
+<div class="line abs up" style="--i:1;left:1168px;top:488px;width:624px;height:200px;padding:30px 32px;display:flex;gap:26px"><svg class="ic" style="width:52px;height:52px;color:#EECC11;flex-shrink:0" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><div><h3 style="font-size:30px;line-height:1.25;font-weight:700">Testes A/B</h3><p class="small" style="margin-top:8px;font-size:26px">A verba vai para o anúncio que traz mais consulta.</p></div></div>
+<div class="line abs up" style="--i:2;left:1168px;top:706px;width:624px;height:200px;padding:30px 32px;display:flex;gap:26px"><svg class="ic" style="width:52px;height:52px;color:#EECC11;flex-shrink:0" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /> <path d="M22 16v-1a3 3 0 0 0-3-3h-4" /> <circle cx="16" cy="5" r="3" /> <circle cx="8" cy="11" r="3" /></svg><div><h3 style="font-size:30px;line-height:1.25;font-weight:700">Reuniões periódicas</h3><p class="small" style="margin-top:8px;font-size:26px">A gente analisa o resultado junto com você.</p></div></div>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-entregaveis" class="slide" data-s="entregaveis">
+<img loading="lazy" class="bg" src="img/bg-esq.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<h2 class="t">Tudo o que <span class="y">o seu escritório recebe</span></h2>
+<div class="line abs up" style="--i:0;left:128px;top:250px;width:528px;height:680px;overflow:hidden"><h3 style="background:#EECC11;color:#080805;padding:24px 36px;font-size:34px;line-height:44px;font-weight:700">Fundação Digital</h3><div style="padding:36px;display:flex;flex-direction:column;gap:28px"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Posicionamento e oferta do escritório</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Landing page de alta conversão</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Arquitetura de criativos e roteiros</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Edição de todos os vídeos</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">3 publicações por mês: 2 vídeos e 1 imagem</p></div></div></div>
+<div class="line abs up" style="--i:1;left:696px;top:250px;width:528px;height:680px;overflow:hidden"><h3 style="background:#EECC11;color:#080805;padding:24px 36px;font-size:34px;line-height:44px;font-weight:700">Máquina de Aquisição</h3><div style="padding:36px;display:flex;flex-direction:column;gap:28px"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Gestão de tráfego no Meta e no Google</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Testes A/B e otimização de verba</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Relatórios de custo por lead e por contrato</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /> <path d="M22 16v-1a3 3 0 0 0-3-3h-4" /> <circle cx="16" cy="5" r="3" /> <circle cx="8" cy="11" r="3" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Reuniões periódicas de resultado</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Gestão durante todo o contrato</p></div></div></div>
+<div class="line abs up" style="--i:2;left:1264px;top:250px;width:528px;height:680px;overflow:hidden"><h3 style="background:#EECC11;color:#080805;padding:24px 36px;font-size:34px;line-height:44px;font-weight:700">Motor Comercial</h3><div style="padding:36px;display:flex;flex-direction:column;gap:28px"><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Implementação de CRM e funil</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Scripts de abordagem e fechamento</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">Treinamento comercial da equipe</p></div><div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><p class="small" style="color:#F6F3E6;font-size:28px">2 treinamentos + 2 acompanhamentos</p></div></div></div>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-investimentos" class="slide" data-s="investimentos">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<h2 class="t">O investimento tem <span class="y">duas partes</span></h2>
+<div class="line abs up" style="left:128px;top:300px;width:470px;height:480px;padding:48px 40px"><svg class="ic" style="width:84px;height:84px;color:#EECC11" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" /> <path d="M22 16v-1a3 3 0 0 0-3-3h-4" /> <circle cx="16" cy="5" r="3" /> <circle cx="8" cy="11" r="3" /></svg><h3 class="h3" style="margin-top:32px">Assessoria Manure</h3><p class="body" style="margin-top:16px">Estratégia, criativos, campanhas, CRM e treinamento do seu time.</p></div><p class="abs" style="left:598px;top:480px;width:127px;text-align:center;font-size:96px;line-height:110px;font-weight:800;color:#EECC11">+</p><div class="line abs up" style="left:725px;top:300px;width:470px;height:480px;padding:48px 40px"><svg class="ic" style="width:84px;height:84px;color:#EECC11" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg><h3 class="h3" style="margin-top:32px">Verba de anúncios</h3><p class="body" style="margin-top:16px">Paga direto ao Meta e ao Google. Não passa pela Manure.</p></div><p class="abs" style="left:1195px;top:480px;width:127px;text-align:center;font-size:96px;line-height:110px;font-weight:800;color:#EECC11">=</p>
+<div class="glow abs up" style="--i:2;left:1322px;top:300px;width:470px;height:480px;padding:48px 40px"><svg class="ic" style="width:84px;height:84px;color:#EECC11" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg><h3 class="h3" style="margin-top:32px">Consultas na sua agenda</h3><p class="body" style="margin-top:16px">Com o custo de cada uma medido, para você decidir quanto acelerar.</p></div>
+<p class="abs" style="left:128px;top:830px;width:1664px;box-sizing:border-box;padding:22px 40px;border:2px solid #EECC11;border-radius:50px;font-size:30px;line-height:42px;text-align:center">Verba de anúncios mínima recomendada: <b>R$ 900 por mês</b></p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-mensalidade" class="slide" data-s="mensalidade">
+<img loading="lazy" class="bg" src="img/bg-esq.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<h2 class="t">A sua <span class="y">mensalidade</span></h2>
+<div class="line abs up" style="--i:0;left:128px;top:270px;width:812px;height:530px;overflow:hidden;border-radius:44px"><h3 style="background:#2A270F;color:#F6F3E6;padding:26px 48px;font-size:40px;line-height:52px;font-weight:700">Plano Semestral</h3><div style="padding:48px"><p style="font-size:128px;line-height:1.05;font-weight:800;letter-spacing:-4px;white-space:nowrap;color:#F6F3E6">R$ 2.900</p><p class="unit" style="font-size:40px">por mês</p><p class="body" style="margin-top:32px;font-size:30px">6x no cartão de crédito<br>ou R$ 15.700 à vista</p></div></div><div class="glow abs up" style="--i:1;left:980px;top:270px;width:812px;height:530px;overflow:hidden;border-radius:44px"><h3 style="background:#EECC11;color:#080805;padding:26px 48px;font-size:40px;line-height:52px;font-weight:700">Plano Anual</h3><div style="padding:48px"><p style="font-size:128px;line-height:1.05;font-weight:800;letter-spacing:-4px;white-space:nowrap;color:#EECC11">R$ 2.600</p><p class="unit" style="font-size:40px">por mês</p><p class="body" style="margin-top:32px;font-size:30px">12x no cartão de crédito<br>ou R$ 28.000 à vista</p></div></div>
+<p class="body abs" style="left:128px;top:836px;width:1664px">Os dois planos incluem Fundação Digital, Máquina de Aquisição e Motor Comercial. Verba de anúncios à parte.</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-etapas" class="slide" data-s="etapas">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<h2 class="t">Do contrato assinado <span class="y">às campanhas no ar</span></h2>
+<div class="line abs up" style="--i:0;left:128px;top:290px;width:488px;height:460px;border-radius:44px;padding:44px 40px"><p style="font-size:84px;line-height:1;font-weight:800;color:#EECC11">1</p><h3 class="h3" style="margin-top:28px">Onboarding estratégico</h3><p class="body" style="margin-top:18px">Reunião de partida, acessos e definição da oferta do escritório.</p></div>
+<div class="abs" style="left:634px;top:500px;width:64px;height:36px;background:#EECC11;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)"></div>
+<div class="line abs up" style="--i:1;left:716px;top:290px;width:488px;height:460px;border-radius:44px;padding:44px 40px"><p style="font-size:84px;line-height:1;font-weight:800;color:#EECC11">2</p><h3 class="h3" style="margin-top:28px">Arquitetura de conversão</h3><p class="body" style="margin-top:18px">Landing page, roteiros, criativos, CRM e scripts prontos.</p></div>
+<div class="abs" style="left:1222px;top:500px;width:64px;height:36px;background:#EECC11;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)"></div>
+<div class="glow abs up" style="--i:2;left:1304px;top:290px;width:488px;height:460px;border-radius:44px;padding:44px 40px"><p style="font-size:84px;line-height:1;font-weight:800;color:#EECC11">3</p><h3 class="h3" style="margin-top:28px">Máquina ligada</h3><p class="body" style="margin-top:18px">Campanhas no ar, primeiros leads e ajustes com os números na mão.</p></div>
+<p class="abs" style="left:128px;top:800px;width:1664px;font-size:52px;line-height:1.2;font-weight:700">Campanhas no ar em <span class="y">até 10 dias</span></p>
+<p class="body abs" style="left:128px;top:876px;width:1664px">Prazo a contar dos acessos, da gravação e das aprovações do escritório.</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-videos1" class="slide" data-s="videos1">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Vídeos de<br><span class="y">alta retenção</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O vídeo cria conexão antes da consulta e fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>1 de 8</b> · clique no vídeo para assistir</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="videos8" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../vid/pinheiro.jpg" alt="Já sofreu um acidente no decorrer da sua vida?">
+<img loading="lazy" class="atras" data-ir="videos2" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../vid/auxilio-acidente.jpg" alt="Sofreu um acidente, ficou com limitações e voltou a trabalhar?">
+<video class="frente" style="left:1096px;top:124px;width:442px;height:786px" poster="../vid/andrade-vinculo.jpg" src="../vid/andrade-vinculo.mp4" aria-label="Cumpre horário e recebe ordens, mas não tem carteira assinada?" playsinline preload="none"></video><span class="play"></span>
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Trabalhista</p>
+<p class="seta" data-ir="videos8" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="videos2" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-videos2" class="slide" data-s="videos2">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Vídeos de<br><span class="y">alta retenção</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O vídeo cria conexão antes da consulta e fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>2 de 8</b> · clique no vídeo para assistir</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="videos1" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../vid/andrade-vinculo.jpg" alt="Cumpre horário e recebe ordens, mas não tem carteira assinada?">
+<img loading="lazy" class="atras" data-ir="videos3" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../vid/guilherme.jpg" alt="Seu planejamento sucessório foi feito com regras que podem não valer mais?">
+<video class="frente" style="left:1096px;top:124px;width:442px;height:786px" poster="../vid/auxilio-acidente.jpg" src="../vid/auxilio-acidente.mp4" aria-label="Sofreu um acidente, ficou com limitações e voltou a trabalhar?" playsinline preload="none"></video><span class="play"></span>
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Previdenciário</p>
+<p class="seta" data-ir="videos1" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="videos3" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-videos3" class="slide" data-s="videos3">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Vídeos de<br><span class="y">alta retenção</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O vídeo cria conexão antes da consulta e fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>3 de 8</b> · clique no vídeo para assistir</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="videos2" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../vid/auxilio-acidente.jpg" alt="Sofreu um acidente, ficou com limitações e voltou a trabalhar?">
+<img loading="lazy" class="atras" data-ir="videos4" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../vid/insalubridade-usina.jpg" alt="Seu holerite incluía adicional pelo calor e pelo ruído da usina?">
+<video class="frente" style="left:1096px;top:124px;width:442px;height:786px" poster="../vid/guilherme.jpg" src="../vid/guilherme.mp4" aria-label="Seu planejamento sucessório foi feito com regras que podem não valer mais?" playsinline preload="none"></video><span class="play"></span>
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Holding</p>
+<p class="seta" data-ir="videos2" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="videos4" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-videos4" class="slide" data-s="videos4">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Vídeos de<br><span class="y">alta retenção</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O vídeo cria conexão antes da consulta e fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>4 de 8</b> · clique no vídeo para assistir</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="videos3" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../vid/guilherme.jpg" alt="Seu planejamento sucessório foi feito com regras que podem não valer mais?">
+<img loading="lazy" class="atras" data-ir="videos5" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../vid/debora.jpg" alt="Recebeu uma notificação do banco e teme perder seu carro?">
+<video class="frente" style="left:1096px;top:124px;width:442px;height:786px" poster="../vid/insalubridade-usina.jpg" src="../vid/insalubridade-usina.mp4" aria-label="Seu holerite incluía adicional pelo calor e pelo ruído da usina?" playsinline preload="none"></video><span class="play"></span>
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Trabalhista</p>
+<p class="seta" data-ir="videos3" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="videos5" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-videos5" class="slide" data-s="videos5">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Vídeos de<br><span class="y">alta retenção</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O vídeo cria conexão antes da consulta e fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>5 de 8</b> · clique no vídeo para assistir</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="videos4" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../vid/insalubridade-usina.jpg" alt="Seu holerite incluía adicional pelo calor e pelo ruído da usina?">
+<img loading="lazy" class="atras" data-ir="videos6" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../vid/vinculo-freelance.jpg" alt="Trabalha como MEI, mas tem chefe e cumpre horário?">
+<video class="frente" style="left:1096px;top:124px;width:442px;height:786px" poster="../vid/debora.jpg" src="../vid/debora.mp4" aria-label="Recebeu uma notificação do banco e teme perder seu carro?" playsinline preload="none"></video><span class="play"></span>
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Bancário</p>
+<p class="seta" data-ir="videos4" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="videos6" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-videos6" class="slide" data-s="videos6">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Vídeos de<br><span class="y">alta retenção</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O vídeo cria conexão antes da consulta e fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>6 de 8</b> · clique no vídeo para assistir</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="videos5" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../vid/debora.jpg" alt="Recebeu uma notificação do banco e teme perder seu carro?">
+<img loading="lazy" class="atras" data-ir="videos7" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../vid/bancario-estabilidade.jpg" alt="Retornou ao banco após o afastamento médico e teme uma demissão?">
+<video class="frente" style="left:1096px;top:124px;width:442px;height:786px" poster="../vid/vinculo-freelance.jpg" src="../vid/vinculo-freelance.mp4" aria-label="Trabalha como MEI, mas tem chefe e cumpre horário?" playsinline preload="none"></video><span class="play"></span>
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Trabalhista</p>
+<p class="seta" data-ir="videos5" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="videos7" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-videos7" class="slide" data-s="videos7">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Vídeos de<br><span class="y">alta retenção</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O vídeo cria conexão antes da consulta e fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>7 de 8</b> · clique no vídeo para assistir</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="videos6" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../vid/vinculo-freelance.jpg" alt="Trabalha como MEI, mas tem chefe e cumpre horário?">
+<img loading="lazy" class="atras" data-ir="videos8" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../vid/pinheiro.jpg" alt="Já sofreu um acidente no decorrer da sua vida?">
+<video class="frente" style="left:1096px;top:124px;width:442px;height:786px" poster="../vid/bancario-estabilidade.jpg" src="../vid/bancario-estabilidade.mp4" aria-label="Retornou ao banco após o afastamento médico e teme uma demissão?" playsinline preload="none"></video><span class="play"></span>
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Bancário</p>
+<p class="seta" data-ir="videos6" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="videos8" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-videos8" class="slide" data-s="videos8">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Vídeos de<br><span class="y">alta retenção</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O vídeo cria conexão antes da consulta e fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>8 de 8</b> · clique no vídeo para assistir</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="videos7" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../vid/bancario-estabilidade.jpg" alt="Retornou ao banco após o afastamento médico e teme uma demissão?">
+<img loading="lazy" class="atras" data-ir="videos1" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../vid/andrade-vinculo.jpg" alt="Cumpre horário e recebe ordens, mas não tem carteira assinada?">
+<video class="frente" style="left:1096px;top:124px;width:442px;height:786px;object-fit:contain" poster="../vid/pinheiro.jpg" src="../vid/pinheiro.mp4" aria-label="Já sofreu um acidente no decorrer da sua vida?" playsinline preload="none"></video><span class="play"></span>
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Previdenciário</p>
+<p class="seta" data-ir="videos7" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="videos1" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-estaticos1" class="slide" data-s="estaticos1">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Criativos<br><span class="y">estáticos</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O anúncio não fala do seu escritório. Fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>1 de 6</b> · criativo de elite</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="estaticos6" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../img/criativos/criativo-3.jpg" alt="O banco está pressionando para renegociar o financiamento rural?">
+<img loading="lazy" class="atras" data-ir="estaticos2" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../img/criativos/criativo-andrade-cargo-confianca.jpg" alt="Cargo de confiança trabalhando 12 horas?">
+<img loading="lazy" class="frente" style="left:1096px;top:124px;width:442px;height:786px" src="../img/criativos/criativo-saude.jpg" alt="Remédio de câncer negado pelo SUS?">
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Saúde</p>
+<p class="seta" data-ir="estaticos6" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="estaticos2" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-estaticos2" class="slide" data-s="estaticos2">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Criativos<br><span class="y">estáticos</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O anúncio não fala do seu escritório. Fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>2 de 6</b> · criativo de elite</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="estaticos1" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../img/criativos/criativo-saude.jpg" alt="Remédio de câncer negado pelo SUS?">
+<img loading="lazy" class="atras" data-ir="estaticos3" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../img/criativos/criativo-seguradora.jpg" alt="A seguradora está demorando para pagar sua indenização?">
+<img loading="lazy" class="frente" style="left:1096px;top:124px;width:442px;height:786px" src="../img/criativos/criativo-andrade-cargo-confianca.jpg" alt="Cargo de confiança trabalhando 12 horas?">
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Trabalhista</p>
+<p class="seta" data-ir="estaticos1" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="estaticos3" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-estaticos3" class="slide" data-s="estaticos3">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Criativos<br><span class="y">estáticos</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O anúncio não fala do seu escritório. Fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>3 de 6</b> · criativo de elite</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="estaticos2" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../img/criativos/criativo-andrade-cargo-confianca.jpg" alt="Cargo de confiança trabalhando 12 horas?">
+<img loading="lazy" class="atras" data-ir="estaticos4" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../img/criativos/criativo-bancario-emprestimos.jpg" alt="Empréstimos que nunca terminam?">
+<img loading="lazy" class="frente" style="left:1096px;top:124px;width:442px;height:786px" src="../img/criativos/criativo-seguradora.jpg" alt="A seguradora está demorando para pagar sua indenização?">
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Securitário</p>
+<p class="seta" data-ir="estaticos2" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="estaticos4" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-estaticos4" class="slide" data-s="estaticos4">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Criativos<br><span class="y">estáticos</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O anúncio não fala do seu escritório. Fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>4 de 6</b> · criativo de elite</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="estaticos3" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../img/criativos/criativo-seguradora.jpg" alt="A seguradora está demorando para pagar sua indenização?">
+<img loading="lazy" class="atras" data-ir="estaticos5" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../img/criativos/criativo-auxilio-acidente.jpg" alt="Sofreu um acidente e ficou com sequela permanente?">
+<img loading="lazy" class="frente" style="left:1096px;top:124px;width:442px;height:786px" src="../img/criativos/criativo-bancario-emprestimos.jpg" alt="Empréstimos que nunca terminam?">
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Bancário</p>
+<p class="seta" data-ir="estaticos3" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="estaticos5" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-estaticos5" class="slide" data-s="estaticos5">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Criativos<br><span class="y">estáticos</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O anúncio não fala do seu escritório. Fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>5 de 6</b> · criativo de elite</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="estaticos4" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../img/criativos/criativo-bancario-emprestimos.jpg" alt="Empréstimos que nunca terminam?">
+<img loading="lazy" class="atras" data-ir="estaticos6" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../img/criativos/criativo-3.jpg" alt="O banco está pressionando para renegociar o financiamento rural?">
+<img loading="lazy" class="frente" style="left:1096px;top:124px;width:442px;height:786px" src="../img/criativos/criativo-auxilio-acidente.jpg" alt="Sofreu um acidente e ficou com sequela permanente?">
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Previdenciário</p>
+<p class="seta" data-ir="estaticos4" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="estaticos6" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-estaticos6" class="slide" data-s="estaticos6">
+<img loading="lazy" class="bg" src="img/bg-dir.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Criativos<br><span class="y">estáticos</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">O anúncio não fala do seu escritório. Fala da <span class="y">dor</span> do cliente.</p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>6 de 6</b> · criativo de elite</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="estaticos5" role="button" tabindex="0" style="left:1000px;top:180px;width:374px;height:664px;transform:rotate(-6deg)" src="../img/criativos/criativo-auxilio-acidente.jpg" alt="Sofreu um acidente e ficou com sequela permanente?">
+<img loading="lazy" class="atras" data-ir="estaticos1" role="button" tabindex="0" style="left:1260px;top:180px;width:374px;height:664px;transform:rotate(6deg)" src="../img/criativos/criativo-saude.jpg" alt="Remédio de câncer negado pelo SUS?">
+<img loading="lazy" class="frente" style="left:1096px;top:124px;width:442px;height:786px" src="../img/criativos/criativo-3.jpg" alt="O banco está pressionando para renegociar o financiamento rural?">
+<p class="abs" style="left:1096px;top:926px;width:442px;text-align:center;font-size:28px;line-height:38px;font-weight:700;color:#EECC11">Agrário</p>
+<p class="seta" data-ir="estaticos5" role="button" tabindex="0" style="left:868px;top:458px">‹</p>
+<p class="seta" data-ir="estaticos1" role="button" tabindex="0" style="left:1682px;top:458px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-paginas1" class="slide" data-s="paginas1">
+<img loading="lazy" class="bg" src="img/bg-esq.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Páginas de<br><span class="y">alta conversão</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">Sem distrações, feita para celular e com um só caminho: <span class="y">falar com você.</span></p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>1 de 2</b> · Divórcio consensual</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="paginas2" role="button" tabindex="0" style="left:968px;top:176px;width:740px;height:462px;border-radius:28px;transform:rotate(5deg)" src="img/lp-souza.jpg" alt="Página da Souza &amp; Nunes: sua família vai herdar um patrimônio ou um inventário?">
+<img loading="lazy" class="frente" data-url="https://natalia-yamamoto-advocacia.falarcomadvogado.com.br" style="left:900px;top:270px;width:800px;height:500px;border-radius:28px" src="img/lp-natalia.jpg" alt="Página da Natalia Yamamoto: quer um divórcio amigável e sem complicações?">
+<p class="btn abs" style="left:1100px;top:806px;width:400px;box-sizing:border-box;padding:14px 26px;font-size:28px;line-height:38px"><a target="_blank" rel="noopener" href="https://natalia-yamamoto-advocacia.falarcomadvogado.com.br">Abrir a página</a></p>
+<p class="seta" data-ir="paginas2" role="button" tabindex="0" style="left:858px;top:478px">‹</p>
+<p class="seta" data-ir="paginas2" role="button" tabindex="0" style="left:1658px;top:478px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<section id="s-paginas2" class="slide" data-s="paginas2">
+<img loading="lazy" class="bg" src="img/bg-esq.jpg" alt="">
+<img loading="lazy" class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<p class="abs" style="left:128px;top:236px;width:640px;font-size:26px;line-height:36px;font-weight:700;color:#CFCAB4">Arquitetura de atração</p>
+<h2 class="abs" style="left:128px;top:284px;width:720px;font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-2px">Páginas de<br><span class="y">alta conversão</span></h2>
+<div class="fala" style="top:506px"><p style="font-size:34px;line-height:1.4">Sem distrações, feita para celular e com um só caminho: <span class="y">falar com você.</span></p></div>
+<p class="line abs" style="left:128px;top:706px;padding:14px 30px;font-size:28px;line-height:38px"><b>2 de 2</b> · Holding familiar</p>
+<p class="btn abs" data-ir="pilar1" role="button" tabindex="0" style="left:128px;top:806px;padding:14px 34px">Voltar à estratégia</p>
+<img loading="lazy" class="atras" data-ir="paginas1" role="button" tabindex="0" style="left:968px;top:176px;width:740px;height:462px;border-radius:28px;transform:rotate(5deg)" src="img/lp-natalia.jpg" alt="Página da Natalia Yamamoto: quer um divórcio amigável e sem complicações?">
+<img loading="lazy" class="frente" data-url="https://braco.falarcomadvogado.com.br" style="left:900px;top:270px;width:800px;height:500px;border-radius:28px" src="img/lp-souza.jpg" alt="Página da Souza &amp; Nunes: sua família vai herdar um patrimônio ou um inventário?">
+<p class="btn abs" style="left:1100px;top:806px;width:400px;box-sizing:border-box;padding:14px 26px;font-size:28px;line-height:38px"><a target="_blank" rel="noopener" href="https://braco.falarcomadvogado.com.br">Abrir a página</a></p>
+<p class="seta" data-ir="paginas1" role="button" tabindex="0" style="left:858px;top:478px">‹</p>
+<p class="seta" data-ir="paginas1" role="button" tabindex="0" style="left:1658px;top:478px">›</p>
+<p class="foot">Aquisição Jurídica Previsível</p>
+<div class="pg"></div>
+</section>
+<div id="sis" aria-hidden="true">
+<button id="fechar" type="button">‹ Voltar</button>
+<h2 id="sis-t"></h2>
+<p class="link">Dados de exemplo<a href="https://app.manure.marketing" target="_blank" rel="noopener">ver no sistema real</a></p>
+<img class="logo" src="../nova/logo-manure.svg" alt="Manure Marketing">
+<div class="moldura"><iframe id="sis-f" title="Sistema Manure de demonstração"></iframe></div>
+</div>
+</main>
+<nav id="ctl" aria-label="Controles"><button id="ant" type="button" aria-label="Anterior">‹</button><span id="num"></span><button id="prox" type="button" aria-label="Próximo">›</button><button id="cheia" type="button" aria-label="Tela cheia">⛶</button></nav>
+<script>
+{
+const $=i=>document.getElementById(i),palco=$('palco')
+const todos=[...document.querySelectorAll('.slide')].map(s=>s.dataset.s)
+// carrosseis (videos1, estaticos1, paginas1...) ficam fora da sequencia: abrem pelo Pilar 01
+const grupo=s=>(/^(videos|estaticos|paginas)\d+$/.exec(s)||[])[1]||''
+const fluxo=todos.filter(s=>!grupo(s))
+let atual=''
+const ajusta=()=>{const e=Math.min(innerWidth/1920,innerHeight/1080);palco.style.transform=`translate(${(innerWidth-1920*e)/2}px,${(innerHeight-1080*e)/2}px) scale(${e})`}
+ajusta();addEventListener('resize',ajusta)
+todos.forEach(s=>{const p=$('s-'+s).querySelector('.pg');if(p)p.textContent=grupo(s)?todos.filter(x=>grupo(x)===grupo(s)).indexOf(s)+1:fluxo.indexOf(s)+1})
+const ir=s=>{
+  if(!todos.includes(s)||s===atual)return
+  document.querySelectorAll('video').forEach(v=>{v.pause();v.classList.remove('tocando');v.controls=false})
+  if(atual)$('s-'+atual).classList.remove('on')
+  $('s-'+s).classList.add('on');atual=s
+  const l=grupo(s)?todos.filter(x=>grupo(x)===grupo(s)):fluxo
+  $('num').textContent=(l.indexOf(s)+1)+' / '+l.length
+  history.replaceState(null,'','#'+s)
+}
+const passo=n=>{
+  if($('sis').classList.contains('on'))fecha()
+  const g=grupo(atual),l=g?todos.filter(x=>grupo(x)===g):fluxo,i=l.indexOf(atual)+n
+  ir(g?l[(i+l.length)%l.length]:l[Math.max(0,Math.min(l.length-1,i))])
+}
+const TELAS={crm:['Sistema de <span class="y">acompanhamento</span>','../crm.html?semtarefas'],metricas:['As métricas <span class="y">do escritório</span>','../metricas.html?semtarefas']}
+const abre=k=>{$('sis-t').innerHTML=TELAS[k][0];$('sis-f').src=TELAS[k][1];$('sis').classList.add('on');$('sis').setAttribute('aria-hidden','false');$('fechar').focus()}
+const fecha=()=>{$('sis').classList.remove('on');$('sis').setAttribute('aria-hidden','true');focus()}
+const volta=()=>$('sis').classList.contains('on')?fecha():grupo(atual)&&ir('pilar1')
+palco.addEventListener('click',e=>{
+  const v=e.target.closest('video')
+  if(v){if(!v.classList.contains('tocando')){v.classList.add('tocando');v.controls=true;v.play()}return}
+  const t=e.target.closest('[data-tela]');if(t)return abre(t.dataset.tela)
+  if(e.target.closest('a'))return
+  const u=e.target.closest('[data-url]');if(u)return void open(u.dataset.url,'_blank','noopener')
+  const a=e.target.closest('[data-ir]');if(a)ir(a.dataset.ir)
+})
+$('fechar').onclick=fecha;$('ant').onclick=()=>passo(-1);$('prox').onclick=()=>passo(1)
+const cheia=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
+$('cheia').onclick=cheia
+const tecla=k=>{
+  if(['ArrowRight','PageDown'].includes(k))passo(1)
+  else if(['ArrowLeft','PageUp'].includes(k))passo(-1)
+  else if(k==='Escape')volta()
+  else if(k==='f'||k==='F')cheia()
+  else if(k==='Home')ir(fluxo[0])
+  else return false
+  return true
+}
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('video'))return
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('[data-ir]')){e.preventDefault();return ir(e.target.closest('[data-ir]').dataset.ir)}
+  if(e.key===' '&&!e.target.closest?.('button,a')){e.preventDefault();return passo(1)}
+  if(tecla(e.key))e.preventDefault()
+})
+// o CRM repassa as setas para a apresentacao
+addEventListener('message',e=>{if(e.source===$('sis-f').contentWindow&&typeof e.data?.deckKey==='string')tecla(e.data.deckKey)})
+let x0=null
+addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true})
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60)passo(d<0?1:-1)},{passive:true})
+let tm;const mexe=()=>{document.body.classList.add('mexeu');clearTimeout(tm);tm=setTimeout(()=>document.body.classList.remove('mexeu'),2200)}
+addEventListener('mousemove',mexe);addEventListener('touchstart',mexe,{passive:true})
+// ?escritorio=Nome aparece na capa
+const n=new URLSearchParams(location.search).get('escritorio')
+if(n){$('para').textContent=n.slice(0,60);$('preparado').hidden=false}
+ir(todos.includes(location.hash.slice(1))?location.hash.slice(1):fluxo[0])
+addEventListener('hashchange',()=>ir(location.hash.slice(1)))
+}
+</script>
+</body>
+</html>
